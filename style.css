@@ -176,3 +176,13 @@ html[lang=en] .c-quote p{font-size:31px}html[lang=en] .tag,html[lang=en] .pill{w
 
 .glu{white-space:nowrap}.bk .tbl tr>:first-child{white-space:nowrap}
 @media(max-width:480px){.bk .tbl th,.bk .tbl td{padding:10px}}
+.tcs{display:grid;gap:0 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}.tcs a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);line-height:1.45;min-height:44px;height:100%;align-content:start}.tcs i{font-style:normal;font-weight:800;color:var(--c);min-width:1.6em}.tcs b{display:block;font-size:16px}.tcs small{display:block;color:var(--sub);font-size:14px;line-height:1.55;margin-top:2px}.tcs a:hover b{text-decoration:underline}
+@container main (max-width:619px){.tcs small{display:none}}
+.grp li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.grp span{display:flex;flex-wrap:wrap;gap:6px}.grp a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:12px;background:var(--t);font-weight:700}.grp a:hover{outline:2px solid var(--c)}
+@container main (max-width:480px){.grp li{grid-template-columns:minmax(0,1fr)}}
+.try{border-left:3px solid var(--c);padding:.1em 0 .1em .9em;line-height:1.7;font-size:.96em}.try b{display:flex;align-items:center;gap:6px;font-size:14px;color:light-dark(#40544b,#b9ccc3)}.try .i{color:var(--c);width:16px;height:16px}
+.bk .tx h2.lb{grid-template-columns:minmax(0,1fr);gap:.1em}.bk .tx h2.lb i{font-size:.66em}
+.ptt{background:var(--t);border-radius:18px;padding:clamp(18px,3cqi,30px);margin:3.4em 0 -.6em;max-width:none}.ptt small{font-size:14px;font-weight:700;color:light-dark(#40544b,#b9ccc3)}.ptt b{display:block;font-size:clamp(21px,3cqi,28px);font-weight:800;letter-spacing:-.03em;line-height:1.3}.ptt p{margin:.4em 0 0!important;font-size:.95em;line-height:1.7}
+.rl .tp{display:block;font-size:13px;line-height:1.4;padding:14px 10px 4px;color:var(--ink)}
+.tcs .w{grid-column:1/-1}
+.sec .dl .x{color:var(--link);font-weight:600;font-size:.92em;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap;margin-left:.3em}
