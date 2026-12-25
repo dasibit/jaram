@@ -1,0 +1,373 @@
+{
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const man = n => n >= 1e4 ? (n / 1e4 >= 100 ? Math.round(n / 1e4).toLocaleString() : (n / 1e4).toFixed(n < 1e5 ? 1 : 0)) + '만' : n.toLocaleString();
+const hms = s => s >= 3600 ? `${Math.floor(s / 3600)}시간 ${Math.floor(s % 3600 / 60)}분` : s >= 60 ? `${Math.floor(s / 60)}분 ${s % 60 ? s % 60 + '초' : ''}`.trim() : s + '초';
+const sec = t => t.split(':').reduce((a, b) => a * 60 + +b, 0);
+const day = d => d.replace(/-/g, '. ');
+
+/* 부: 색은 어디서나 같은 뜻 */
+const PARTS = [['채널 읽기', '1부', 'n', 'tg'], ['마음', '2부', 'g', 'tg'], ['행동', '3부', 'b', 'tb'], ['돈', '4부', 'o', 'to'], ['사업', '5부', 'p', 'tp'], ['AI 시대', '6부', 'a', 'ta'], ['사람과 삶', '7부', 'v', 'tv'], ['다시 일어서기', '8부', 'r', 'tr'], ['마무리', '9부', 'n', 'tg']];
+const P = Object.fromEntries(PARTS.map(p => [p[0], { name: p[0], no: p[1], c: `var(--${p[2]})`, s: `var(--${p[2]}s)`, t: `var(--${p[3]})` }]));
+const CAT = { M: ['마음가짐', '마음'], H: ['습관과 집중', '행동'], W: ['돈', '돈'], B: ['사업 전략', '사업'], C: ['수익 사례', '사업'], A: ['AI 활용', 'AI 시대'], F: ['미래 전망', 'AI 시대'], P: ['관계와 설득', '사람과 삶'], L: ['삶과 행복', '사람과 삶'], K: ['버티기와 회복', '다시 일어서기'] };
+const VERD = { ok: ['근거 있음', 'ok'], mid: ['주의해서 볼 것', 'mid'], no: ['확인 안 됨', 'no2'], op: ['의견', 'op'] };
+const ASK = { 2: '태도 마음가짐 긍정 불평 남탓 억울', 3: '이유 목적 정체성 꿈 의미 방향 뭔지 좋아하는', 4: '두려 두렵 무서 실패 불안 자신감 용기 걱정 비판 눈치 망설 시작', 5: '잠재의식 시각화 끌어당김 상상 명상', 6: '목표 계획 새해 다짐', 7: '집중 시간 바쁘 바쁨 산만 휴대폰 핸드폰 거절 타임박스', 8: '습관 미루 게으 아침 의지 중독 작심삼일 운동 정리 루틴', 9: '공부 배움 배우 연습 재능 독서 책 자격증 실력', 10: '돈 월급 부자 가난 저축 수입 절약', 11: '투자 빚 주식 대출 집 부동산 사기 비상금 코인', 12: '창업 사업 아이템 아이디어 부업 고객 퇴사', 13: '판매 영업 설득 협상 세일즈 팔', 14: '유튜브 콘텐츠 마케팅 브랜드 블로그 인스타 홍보 조회수', 15: '직원 위임 가격 자동화 시스템 혼자 사장', 16: '월천 수익인증 앱 성공담 강의 온라인', 17: 'ai 인공지능 챗gpt 클로드 프롬프트 보안 도구', 18: 'ai가 걱정 불안 미래 일자리 취업 실직 진로 직업 아이 자녀 위기 해고 ai', 19: '인간관계 관계 친구 상사 동료 대화 말 싸움 화 가스라이팅 거절 사람', 20: '행복 외로 쉼 쉬 의미 은퇴 죽음 가족 허무', 21: '노력 재능 실력 제자리 성적 정체기 수험 시험', 22: '포기 버티 버텨 그만 그만두 끈기 퇴사 슬럼프 한계 계속', 23: '지쳤 지친 지쳐 힘들 힘든 번아웃 우울 무기력 위로 피곤 쉬고', 24: '비교 늦었 늦은 뒤처 자존감 부러 열등 남들 나이 속도', 25: '외로 혼자 응원 가족 친구 부모 믿어', 26: '실천 30일 계획 시작' };
+const CHIPS = ['자꾸 미루게 돼요', '너무 지쳤어요', '돈이 안 모여요', '남과 비교하게 돼요', '시작이 두려워요', 'AI가 걱정돼요'];
+/* 30일 계획: [할 일, 장, 한 줄 도움말] */
+const WEEKS = ['첫째 주 · 하나를 고른다', '둘째 주 · 매일 작게 한다', '셋째 주 · 밖으로 내보낸다', '넷째 주 · 남길 것을 정한다'];
+const PLAN = [
+['가장 큰 고민 하나를 한 문장으로 적기', 1, '여러 개라면 지금 잠을 설치게 하는 것 하나만'], ["'나는 ___하는 사람이다' 채우기", 3, '결과가 아니라 매일 하는 일로'], ["목표를 '무엇을, 얼마나, 언제까지'로 고치기", 6, '숫자와 날짜가 없으면 다시'], ["'만약 ___하면, 바로 ___한다' 만들기", 6, '이미 매일 하는 일 뒤에 붙이기'], ['방해물 하나 치우고 도구 하나 올려 두기', 8, '의지보다 환경이 먼저'], ['하지 않을 일 세 가지 적기', 7, '좋은 일도 지금이 아니면 목록 밖으로'], ['한 주 돌아보고 너무 어려우면 반으로 줄이기', 8, '줄이는 것은 포기가 아닙니다'],
+['정한 시간에 15분 하기', 8, '같은 시간, 같은 장소에서'], ['15분 하고, 했다고 표시하기', 6, '결과 말고 행동에 표시'], ['휴대폰을 다른 방에 두고 15분', 7, '알림을 끄는 것만으로도 좋습니다'], ['어제보다 하나만 다르게 해 보기', 9, '못하는 부분을 작게 잘라서'], ["'문제' 대신 '상황'이라고 말해 보기", 2, '말이 바뀌면 질문이 바뀝니다'], ['두려운 것을 적고 최악과 대비를 나란히 쓰기', 4, '적으면 작아집니다'], ['빠진 날이 있으면 오늘 바로 돌아오기', 8, '두 번 연달아 빠지지 않기'],
+['엉망인 첫 버전 만들기', 4, '완성이 아니라 보여 줄 수 있는 것'], ['한 사람에게 보여 주기', 4, '해 본 적 있는 사람이면 더 좋습니다'], ['설명하기 전에 질문 세 개 하기', 13, '상대의 말을 다시 확인하기'], ['받은 의견 가운데 하나만 고르기', 9, '모두 고치려 하지 않기'], ['고른 하나를 고쳐서 다시 보여 주기', 9, '빨리 다시 내보내기'], ['배운 것 한 가지를 글로 남기기', 14, '자주 받는 질문 하나에 답하기'], ['한 주 돌아보기: 무엇이 예상과 달랐나', 4, '기대, 차이, 다음 세 줄로'],
+['하루 동안 한 일을 15분 단위로 적기', 7, '판단하지 말고 적기만'], ['되풀이되는 일 하나를 AI에게 설명해 보기', 17, '맥락, 목적, 기준을 함께'], ['새는 돈 한 곳 막기', 10, '쓰지 않는 구독부터'], ['비상금이 몇 달 치인지 계산하기', 11, '생활비로 나눠 보기'], ['불안하게 한 예측에 다섯 질문 던지기', 18, '누가, 언제까지, 무엇을 근거로'], ['연락하고 싶은 사람에게 먼저 안부 보내기', 20, '짧아도 괜찮습니다'], ['도움 준 사람에게 고맙다고 말하기', 25, '무엇이 고마웠는지 구체적으로'], ['계속할 것, 줄일 것, 그만둘 것 하나씩 정하기', 7, '한 줄씩만'], ['다음 30일의 첫날 정하기', 26, '이번에 남긴 것 하나로 이어 가기']];
+
+/* 이 브라우저에만 남기는 기록 */
+const KEY = 'm883', mem = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+mem.read ??= {}; mem.todo ??= {}; mem.plan ??= {}; mem.size ??= 1; mem.seen ??= [];
+if (!(mem.v >= 2)) { const m = mem.read; if (m[21] != null) { m[26] = m[21]; delete m[21]; } for (const k of Object.keys(mem.todo)) if (k.startsWith('21-')) { mem.todo['26' + k.slice(2)] = mem.todo[k]; delete mem.todo[k]; } mem.seen = mem.seen.map(n => n === 21 ? 26 : n); mem.v = 2; } /* 1판의 21장(30일 계획)은 26장이 되었다 */
+mem.ch ??= 'all';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
+
+let B, V, R, PP, SS, ST, CC, K = {}, C = {}, where = {}, notes = {}, refIn = {}, todos = [];
+const main = $('#main'), view = $('#view'), home = $('#home');
+const cOf = k => k[0] === 'a' ? '2' : '1', num = k => +k.replace(/\D/g, ''), long = k => k[0] === 'v' || k[1] === 'w', pre = k => k.replace(/\d/g, '');
+const CN = { 1: '학과', 2: 'AWAKE' }, bare = k => num(k) + (long(k) ? '번 영상' : '번 쇼츠'), vname = k => (cOf(k) === '2' ? 'AWAKE ' : '') + bare(k), vfull = k => CN[cOf(k)] + ' ' + bare(k);
+const cb = k => `<span class="cb c${cOf(k)}">${CN[cOf(k)]}</span>`;
+const yt = (id, t) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}${t ? '&t=' + t + 's' : ''}`;
+const pt = n => P[C[n].part];
+const pc = n => Math.round(mem.read[n] || 0);
+const tag = n => `<a class="tag" style="background:${pt(n).t};color:var(--ink)" href="#ch${n}">${n}장 ${esc(C[n].t.length > 15 ? C[n].t.split(/[,:]/)[0] : C[n].t)}</a>`;
+
+/* 본문 기호를 화면으로 */
+function md(s, ch) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\[\[(\d+)\|(.+?)\]\]/g, (_, n, t) => `<a class="x" href="#ch${n}" data-from>${t}</a>`)
+    .replace(/\{((?:v|s|aw|as)\d+)\}/g, (_, k) => `<a class="pill ${long(k) ? '' : 's'}" href="#${k}" data-k="${k}" aria-label="${vfull(k)}">${cOf(k) === '2' ? '<i>A</i>' : ''}${bare(k)}</a>`)
+    .replace(/\[\^([^\]]+)\]/g, (_, r) => { const i = notes[ch].indexOf(r) + 1; return `<button class="fn" data-n="${r}" aria-label="주석 ${i}">${i}</button>`; });
+}
+function noteHTML(r) {
+  if (r.includes('@')) { const [k, t] = r.split('@'), v = K[k]; return `<a href="#${k}">${vfull(k)}</a> 「${esc(v.t)}」 <a href="${yt(v.id, sec(t))}" target="_blank" rel="noopener">${t} 지점 보기</a>`; }
+  const x = R[r]; return `${esc(x.t)} <a href="${esc(x.u)}" target="_blank" rel="noopener">원문</a>${x.g === 'b' ? ' (서지 정보만 확인)' : ''}`;
+}
+
+/* 차트 */
+const tip = $('#tip');
+function showTip(e, h) { tip.innerHTML = h; tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX - w / 2)) + 'px'; tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 14) + 'px'; }
+document.addEventListener('pointermove', e => { const t = e.target.closest?.('[data-tip]'); if (t) showTip(e, esc(t.dataset.tip)); else if (!e.target.closest?.('#area')) tip.hidden = true; });
+const groups = (st = ST) => PARTS.slice(1, 8).map(([n]) => { const cs = st.cats.filter(c => CAT[c[0]][1] === n); return { n, c: P[n].c, k: cs.map(c => c[0]), cnt: cs.reduce((a, c) => a + c[2], 0), v: cs.reduce((a, c) => a + c[3], 0) }; });
+function hbar(label, val, max, txt, c, tp) { return `<span>${esc(label)}</span><div class="t" data-tip="${esc(tp || label + ' ' + txt)}"><i style="width:${val / max * 74}%;background:${c}"></i><em>${esc(txt)}</em></div>`; }
+function mix(i) {
+  const row = (l, st, f) => { const gs = groups(st), t = gs.reduce((a, g) => a + g[f], 0); return `<div class="hb"><span>${l}</span><div class="sg">${gs.map(g => g[f] ? `<i data-tip="${l} · ${g.n} ${Math.round(g[f] / t * 100)}% (${f === 'v' ? man(g.v) + ' 회' : g.cnt + '편'})" style="flex:${g[f]};background:${g.c}"></i>` : '').join('')}</div></div>`; };
+  const gs = groups(SS.all), tb = f => ['1', '2'].map(c => { const q = groups(SS[c]), t = q.reduce((a, g) => a + g[f], 0); return q.map(g => (g[f] / t * 100).toFixed(1) + '%'); });
+  const [a, b] = tb('cnt'), [c, d] = tb('v');
+  return `<figure class="fig"><figcaption>두 채널은 무엇을 이야기하나</figcaption><div class="key">${gs.map(g => `<span><i class="dot" style="background:${g.c}"></i>${g.n}</span>`).join('')}</div><p class="sm">영상 수</p>${row('학과', SS[1], 'cnt')}${row('AWAKE', SS[2], 'cnt')}<p class="sm">조회수</p>${row('학과', SS[1], 'v')}${row('AWAKE', SS[2], 'v')}<details class="toc"><summary>숫자로 보기</summary><div class="tbl"><table><tr><th>주제</th><th>학과 편수</th><th>AWAKE 편수</th><th>학과 조회수</th><th>AWAKE 조회수</th></tr>${gs.map((g, i) => `<tr><td>${g.n}</td><td>${a[i]}</td><td>${b[i]}</td><td>${c[i]}</td><td>${d[i]}</td></tr>`).join('')}</table></div></details><p class="cap">막대 하나가 그 채널의 100%입니다.</p></figure>`;
+}
+function chart(id) {
+  if (id === 'two') return mix();
+  if (id === 'cats') {
+    const cs = [...SS.all.cats].sort((a, b) => b[3] - a[3]), mv = cs[0][3], mc = Math.max(...cs.map(c => c[2]));
+    return `<figure class="fig"><figcaption>주제별 조회수 비율과 영상 수</figcaption>${cs.map(c => `<div class="hb"><span>${c[1]}</span><div class="t" data-tip="${c[1]}: 조회수 ${man(c[3])} 회"><i style="width:${c[3] / mv * 70}%;background:var(--g)"></i><em>${(c[3] / SS.all.total * 100).toFixed(1)}%</em></div><span></span><div class="t" data-tip="${c[1]}: 영상 ${c[2]}편"><i style="width:${c[2] / mc * 70}%;height:8px;background:light-dark(#b5c9be,#4b665a)"></i><em style="color:var(--sub)">${c[2]}편</em></div></div>`).join('')}<p class="cap">진한 막대는 조회수 비율, 옅은 막대는 편수입니다. 두 채널의 일반 영상과 쇼츠를 모두 합쳤습니다.</p></figure>`;
+  }
+  if (id === 'years') {
+    const gs = groups(SS[1]);
+    return `<figure class="fig"><figcaption>학과는 해마다 어떤 주제를 올렸나 (일반 영상)</figcaption><div class="key">${gs.map(g => `<span><i class="dot" style="background:${g.c}"></i>${g.n}</span>`).join('')}</div>${SS[1].years.map(([y, , , c]) => { const q = gs.map(g => g.k.reduce((a, k) => a + (c[k] || 0), 0)), t = q.reduce((a, b) => a + b, 0); return `<div class="hb"><span>${y}년 <small style="color:var(--sub)">${t}편</small></span><div class="sg">${q.map((n, i) => n ? `<i data-tip="${y}년 ${gs[i].n} ${n}편 (${Math.round(n / t * 100)}%)" style="flex:${n};background:${gs[i].c}"></i>` : '').join('')}</div></div>`; }).join('')}<details class="toc"><summary>숫자로 보기</summary><div class="tbl"><table><tr><th>연도</th>${gs.map(g => `<th>${g.n}</th>`).join('')}</tr>${SS[1].years.map(([y, , , c]) => `<tr><td>${y}</td>${gs.map(g => `<td>${g.k.reduce((a, k) => a + (c[k] || 0), 0)}</td>`).join('')}</tr>`).join('')}</table></div></details></figure>`;
+  }
+  if (id === 'titles') {
+    const m = Math.max(...SS.titles.flatMap(t => [t[1], t[2]]));
+    return `<figure class="fig"><figcaption>제목에 들어간 말과 조회수 중앙값 (학과)</figcaption>${SS.titles.map(([t, a, b]) => `<div style="margin-bottom:14px"><p style="margin:0 0 5px;font-weight:600;font-size:14px">${esc(t)}</p><div class="hb" style="margin:0">${hbar('있을 때', a, m, man(a) + ' 회', 'var(--g)')}${hbar('없을 때', b, m, man(b) + ' 회', 'light-dark(#b5c9be,#4b665a)')}</div></div>`).join('')}<p class="cap">조회수가 공개된 일반 영상 기준입니다. 올린 시기가 달라 제목의 효과라고 단정할 수 없습니다.</p></figure>`;
+  }
+  return `<figure class="fig"><figcaption>새 구독 앱 100개를 줄 세우면</figcaption>${[['월 1천 달러를 넘긴 앱', 17], ['월 1만 달러를 넘긴 앱', 4.6]].map(([l, n]) => `<div style="margin-bottom:14px"><p style="margin:0 0 6px;font-size:15px"><b>${l}</b> 약 ${n}%</p><div style="display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:400px" role="img" aria-label="100개 중 약 ${n}개">${Array.from({ length: 100 }, (_, i) => `<i style="aspect-ratio:1;border-radius:3px;background:${i < Math.floor(n) ? 'var(--p)' : i < n ? 'linear-gradient(90deg,var(--p) 60%,light-dark(#dfe8e3,#2a4035) 60%)' : 'light-dark(#dfe8e3,#2a4035)'}"></i>`).join('')}</div></div>`).join('')}<p class="cap">RevenueCat, 2026년 보고서. 매출 기준이며 이익이 아닙니다.</p></figure>`;
+}
+
+/* 홈 */
+function area() {
+  const el = $('#area'), W = el.clientWidth, H = el.clientHeight; if (!W) return;
+  const D = ST.years.filter(y => y[0] > '2019'), top = Math.max(...D.map(d => d[2])), st = [2e6, 5e6, 1e7, 2e7].find(x => top / x <= 4.2) || 2e7, mx = Math.ceil(top / st) * st, tk = Array.from({ length: mx / st + 1 }, (_, i) => i * st), L = 50, Bm = 24, Tm = 10, x = i => L + 10 + i * (W - L - 24) / (D.length - 1), y = v => Tm + (H - Tm - Bm) * (1 - v / mx), pts = D.map((d, i) => [x(i), y(d[2])]);
+  let p = `M${pts[0]}`; for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i], m = (a + c) / 2; p += `C${m},${b} ${m},${d} ${c},${d}`; }
+  el.innerHTML = `<svg role="img" aria-label="올린 해별 조회수. ${D.map(d => `${d[0]}년 ${man(d[2])}`).join(', ')}"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--g)" stop-opacity=".32"/><stop offset="1" stop-color="var(--g)" stop-opacity=".02"/></linearGradient></defs>${tk.map(v => `<path d="M${L} ${y(v)}H${W}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v ? (v / 1e4).toLocaleString() + '만' : 0}</text>`).join('')}<path d="${p}V${H - Bm}H${pts[0][0]}Z" fill="url(#ag)"/><path d="${p}" fill="none" stroke="var(--g)" stroke-width="2.4"/>${D.map((d, i) => `<text x="${x(i)}" y="${H - 5}" text-anchor="middle">${W < 330 ? "'" + d[0].slice(2) : d[0]}</text>`).join('')}<path id="cx" stroke="var(--g)" stroke-dasharray="3 3"/><circle id="cd" r="5.5" fill="var(--card)" stroke="var(--g)" stroke-width="2.6"/></svg>`;
+  const set = i => { $('#cx').setAttribute('d', `M${pts[i][0]} ${pts[i][1]}V${H - Bm}`); $('#cd').setAttribute('cx', pts[i][0]); $('#cd').setAttribute('cy', pts[i][1]); $('#areaTop').innerHTML = `<div class="big"><b>${man(D[i][2])} 회</b><span>${D[i][0]}년에 올린 ${D[i][1]}편 · 전체의 ${Math.round(D[i][2] / ST.total * 100)}%</span></div>${mem.ch === '1' ? '' : '<p class="cap" style="margin:0">2026년은 AWAKE 쇼츠 세 편이 약 ' + man(V.filter(v => /^as[123]$/.test(v.k)).reduce((a, v) => a + v.v, 0)) + ' 회를 차지합니다.</p>'}`; };
+  set(D.length - 1);
+  el.onpointermove = e => { const r = el.getBoundingClientRect(); set(Math.max(0, Math.min(D.length - 1, Math.round((e.clientX - r.left - L - 10) / ((W - L - 24) / (D.length - 1)))))); };
+  el.onpointerleave = () => set(D.length - 1);
+}
+function donut() {
+  const gs = groups(), r = 52, c = 2 * Math.PI * r; let o = 0;
+  const arcs = gs.map(g => { const f = g.v / ST.total, s = `<circle r="${r}" cx="66" cy="66" fill="none" stroke="${g.c}" stroke-width="17" stroke-dasharray="${f ? Math.max(.6, f * c - 2.5) : 0} ${c}" stroke-dashoffset="${-o * c}" transform="rotate(-90 66 66)" data-tip="${g.n}: ${man(g.v)} 회, 영상 ${g.cnt}편"/>`; o += f; return s; }).join('');
+  const t = [...gs].sort((a, b) => b.v - a.v)[0], pct = v => Math.round(v / ST.total * 100);
+  $('#donut').innerHTML = `<div class="dn"><svg viewBox="0 0 132 132" role="img" aria-label="${gs.map(g => g.n + ' ' + pct(g.v) + '%').join(', ')}">${arcs}<text x="66" y="68" text-anchor="middle" font-size="25" font-weight="800">${pct(t.v)}%</text><text x="66" y="85" text-anchor="middle" font-size="${t.n.length > 5 ? 11.5 : 13}">${t.n}</text></svg><div class="lg">${gs.filter(g => g.cnt).map(g => `<a href="#videos-${PARTS.find(p => p[0] === g.n)[2]}"><i style="background:${g.c}"></i><span>${g.n}</span><b>${pct(g.v) ? pct(g.v) + '%' : '1% 미만'}</b></a>`).join('')}</div></div>`;
+}
+const ini = n => n.replace(/^(.).*\s(.).*$/, '$1$2').slice(0, 2), AV = ['g', 'b', 'o', 'p', 'a', 'v'];
+const avc = i => `var(--${AV[i % 6]}s)`;
+const isDone = t => mem.todo[t.id];
+const tdRow = (id, on, label, sub, kind) => `<div class="td"><input type="checkbox" id="${id}" data-${kind} ${on ? 'checked' : ''}><div><label for="${id}">${esc(label)}</label>${sub}</div></div>`;
+let today = null;
+function progress() {
+  const done = B.filter(c => pc(c.n) >= 95).length, avg = B.reduce((a, c) => a + pc(c.n), 0) / B.length;
+  $('#me').innerHTML = `<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15.5" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="19" cy="19" r="15.5" fill="none" stroke="var(--g)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${avg / 100 * 97.4} 98" transform="rotate(-90 19 19)" ${avg ? '' : 'opacity="0"'}/><text x="19" y="23.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${done}</text></svg><span>${done} / ${B.length}장</span>`;
+  const last = mem.seen.find(n => pc(n) < 95), nx = last || B.find(c => pc(c.n) < 95)?.n || 1, st = mem.seen.length > 0;
+  $('#ctaText').textContent = st ? `${nx}장 '${C[nx].t}' ${pc(nx) ? '이어서 읽어 볼까요?' : '차례예요.'}` : '첫 장부터 천천히 시작해 보세요.';
+  $('#ctaBtn').href = $('#heroGo').href = '#ch' + nx; $('#ctaBtn').firstChild.textContent = st ? '이어 읽기 ' : '읽기 시작 ';
+  $('#heroGo').firstChild.textContent = st ? `${nx}장 이어 읽기 ` : '1장부터 읽기 ';
+  return { done, avg, st };
+}
+function drawHome() {
+  const { done, avg, st } = progress(), nN = new Set(Object.values(notes).flat()).size, nC = B.reduce((a, c) => a + c.checks.length, 0);
+  const cv = V.filter(v => mem.ch === 'all' || cOf(v.k) === mem.ch);
+  $('#chs').innerHTML = [['all', '모든 채널', SS.all, '함께 보기'], ...CC.map(c => [String(c.n), c.name, SS[c.n], c.tag])].map(c => `<button type="button" data-ch="${c[0]}" aria-pressed="${mem.ch === c[0]}"><span class="ca c${c[0]}" aria-hidden="true">${c[0] === 'all' ? ic('list') : c[0] === '1' ? '학' : 'A'}</span><span><b>${esc(c[1])}</b><small>${c[2].n.toLocaleString()}편 · ${esc(c[3])}</small></span></button>`).join('') + `<a class="chm" href="#channels">채널 비교 ${ic('r')}</a>`;
+  $('#stats').innerHTML = [['tg', 'g', 'play', '정리한 영상', ST.n.toLocaleString() + '편', `일반 ${ST.long} · 쇼츠 ${ST.short}`], ['tv', 'v', 'eye', '모은 조회수', man(ST.total), `1위 ${man(cv[0].v)} 회`], ['tp', 'p', 'check', '사실 확인', nC + '건', '근거와 의견 구분'], ['tg', 'g', 'note', '주석', nN + '개', '누르면 출처로 이동']].map(s => `<div class="stat" style="background:var(--${s[0]})"><i style="background:var(--${s[1]}s)">${ic(s[2])}</i><div><span>${s[3]}</span><b>${s[4]}</b><span>${s[5]}</span></div></div>`).join('');
+  const pk = B[1 + Math.floor(Date.now() / 864e5) % (B.length - 2)];
+  $('#pick').href = '#ch' + pk.n; $('#pick').innerHTML = `<small>오늘 펼칠 장</small><b>${esc(pk.t)}</b><small>${pk.n}장 · 약 ${pk.min}분</small>`;
+  donut();
+  const hp = PP.map((p, i) => ({ p, i, k: p.k.filter(k => mem.ch === 'all' || cOf(k) === mem.ch) })).sort((a, b) => b.k.length - a.k.length).slice(0, 7);
+  $('#hppl').innerHTML = hp.map(({ p, i, k }) => `<a class="pp" href="#person-${i + 1}"><span class="av" style="background:${avc(i)}">${esc(ini(p.n))}</span><span><b>${esc(p.n)}</b><small>영상 ${k.length}편 · ${man(k.reduce((a, x) => a + K[x].v, 0))} 회</small></span></a>`).join('');
+  $('#projT').textContent = st ? '이어 읽을 장' : '먼저 읽을 장';
+  const seen = mem.seen.filter(n => pc(n) < 95), rest = [23, 8, 10, 21, ...B.map(c => c.n)].filter(n => pc(n) < 95 && !seen.includes(n)), four = [...new Set([...seen, ...rest])].slice(0, 4);
+  $('#proj').innerHTML = (four.length ? four : [1, 2, 3, 4]).map(n => `<a class="pj" href="#ch${n}"><span class="no" style="background:${pt(n).s}">${n}</span><b>${esc(C[n].t)}</b><small>${pt(n).name} · 약 ${C[n].min}분</small><span class="bar"><i style="width:${pc(n)}%;background:${pt(n).c}"></i></span><small>${pc(n) ? pc(n) + '% 읽음' : '아직 안 읽음'}</small></a>`).join('');
+  $('#quick').innerHTML = [['#ch1', 'list', '처음부터', 'g', 'tg'], ['#videos', 'search', '영상 찾기', 'v', 'tv'], ['#checks', 'check', '사실 확인', 'b', 'tb'], ['#plan', 'plan', '30일 계획', 'o', 'to'], ['#ch23', 'sprout2', '지친 날에', 'r', 'tr'], ['', 'dice', '아무 장이나', 'a', 'ta']].map(q => `<${q[0] ? `a href="${q[0]}"` : 'button id="rnd"'} style="background:var(--${q[4]})"><i style="background:var(--${q[3]}s)">${ic(q[1])}</i>${q[2]}</${q[0] ? 'a' : 'button'}>`).join('');
+  $('#rnd').onclick = () => { location.hash = 'ch' + (2 + Math.floor(Math.random() * (B.length - 2))); };
+  today ??= todos.filter(t => !isDone(t)).slice(0, 4);
+  $('#todo').innerHTML = today.length ? today.map(t => tdRow('h' + t.id, isDone(t), t.x, `<a class="tag" style="margin-top:5px;background:${pt(t.n).t}" href="#ch${t.n}">${t.n}장 ${pt(t.n).name}</a>`, 'todo="' + t.id + '"')).join('') : '<p>모든 실천 항목을 마쳤습니다. 30일 계획으로 이어 가 보세요.</p>';
+  const tot = B.reduce((a, c) => a + c.min, 0), rd = B.reduce((a, c) => a + c.min * pc(c.n) / 100, 0), pm = PARTS.map(p => [p[0], B.filter(c => c.part === p[0])]);
+  $('#time').innerHTML = `<div class="tm"><div><b>${Math.floor(tot / 60)}시간 ${tot % 60}분</b><small>1분에 500자 기준</small><span class="bar"><i style="width:${rd / tot * 100}%"></i></span><small>${rd ? `약 ${Math.round(rd)}분 읽음` : '아직 읽기 전'}</small></div><ul>${pm.slice(1, 8).map(([n, cs]) => `<li><a href="#ch${cs[0].n}"><i class="dot" style="background:${P[n].c}"></i><span>${n}</span><small>${cs.length}장 · ${cs.reduce((a, c) => a + c.min, 0)}분</small></a></li>`).join('')}</ul></div>`;
+  const g = (l, a, b, c, h) => `<a class="gl" href="${h}" style="display:block"><div>${l}<span>${a} / ${b}</span></div><span class="bar"><i style="width:${a / b * 100}%;background:${c}"></i></span></a>`;
+  $('#goal').innerHTML = g(B.length + '장 읽기', done, B.length, 'var(--g)', '#contents') + g('실천 항목', todos.filter(isDone).length, todos.length, 'var(--b)', '#plan') + g('30일 계획', Object.values(mem.plan).filter(Boolean).length, 30, 'var(--o)', '#plan') + '<p class="cap">기록은 이 브라우저에만 저장됩니다.</p>';
+  $('#docs').innerHTML = [['channels', 'chan', 'g', '채널', '두 채널 비교와 소개'], ['videos', 'play', 'v', '영상 사전', V.length.toLocaleString() + '편 요약과 관련 장'], ['checks', 'check', 'b', '사실 확인', `주장 ${nC}건의 근거`], ['people', 'people', 'p', '인물', `${PP.length}명(팀)이 나온 영상`], ['notes', 'note', 'o', '주석과 출처', `연구 자료 ${Object.keys(R).length}건`]].map(d => `<a class="dc" href="#${d[0]}"><i style="background:var(--${d[2]}s)">${ic(d[1])}</i><span><b>${d[3]}</b><small>${d[4]}</small></span></a>`).join('');
+  area();
+}
+$('#chs').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (!b) return; mem.ch = b.dataset.ch; ST = SS[mem.ch]; cd = null; save(); drawHome(); cal(); $(`#chs [data-ch="${mem.ch}"]`).focus({ preventScroll: true }); });
+/* 달력 */
+let cm = [2026, 11], cd = null; const byDay = {}, onDay = d => (byDay[d] || []).filter(v => mem.ch === 'all' || cOf(v.k) === mem.ch);
+function cal() {
+  const [y, m] = cm, f = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(), id = d => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, a = y * 12 + m;
+  $('#cal').innerHTML = `<div class="cm"><button class="ic" data-m="-1" aria-label="이전 달" ${a <= 2019 * 12 + 7 ? 'disabled' : ''}>${ic('l')}</button><span aria-live="polite">${y}년 ${m + 1}월</span><button class="ic" data-m="1" aria-label="다음 달" ${a >= 2026 * 12 + 11 ? 'disabled' : ''}>${ic('r')}</button></div><div class="cg">${[...'일월화수목금토'].map(d => `<span>${d}</span>`).join('')}${'<em></em>'.repeat(f)}${Array.from({ length: n }, (_, i) => { const vs = onDay(id(i + 1)); return vs.length ? `<button data-d="${id(i + 1)}" aria-pressed="${cd === id(i + 1)}" aria-label="${m + 1}월 ${i + 1}일, 영상 ${vs.length}편">${i + 1}<u>${vs.slice(0, 4).map(v => `<i style="background:${P[CAT[v.c][1]].c}"></i>`).join('')}</u></button>` : `<em>${i + 1}</em>`; }).join('')}</div>${cd ? `<div class="day">${onDay(cd).map(v => `<a href="#${v.k}">${esc(v.t)}<br><small>${CN[cOf(v.k)]} · ${v.x === 'm' ? '회원 전용' : man(v.v) + ' 회'} · ${CAT[v.c][0]}</small></a>`).join('')}</div>` : `<p class="cap">점은 그날 올라온 영상, 색은 주제입니다. 날짜를 눌러 보세요.</p>`}`;
+}
+$('#cal').addEventListener('click', e => { const m = e.target.closest('[data-m]'), d = e.target.closest('[data-d]'); if (m) { const a = cm[0] * 12 + cm[1] + +m.dataset.m; cm = [Math.floor(a / 12), a % 12]; cd = null; cal(); $(`#cal [data-m="${m.dataset.m}"]`)?.focus(); } else if (d) { cd = cd === d.dataset.d ? null : d.dataset.d; cal(); $(`#cal [data-d="${d.dataset.d}"]`)?.focus(); } });
+
+/* 찾기 */
+const norm = s => s.toLowerCase().replace(/\s+/g, '');
+const hi = (s, q) => { const i = s.toLowerCase().indexOf(q.toLowerCase()); return i < 0 || !q ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
+const plain = s => s.replace(/\[\^[^\]]+\]/g, '').replace(/\{((?:v|s|aw|as)\d+)\}/g, (_, k) => vname(k)).replace(/\[\[\d+\|(.+?)\]\]/g, '$1').replace(/\*\*/g, '');
+let SX = [];
+function find(q) {
+  const n = norm(q), out = { ch: [], v: [], p: [], c: [] }; if (!n) return out;
+  for (const c of B) if (norm(c.t + c.one).includes(n)) out.ch.push([`ch${c.n}`, `${c.n}장 ${c.t}`, c.one, 2]);
+  for (const s of SX) { const a = s.h && norm(s.h).includes(n), i = s.x.toLowerCase().indexOf(q.toLowerCase()); if (a || i >= 0) out.ch.push([s.id, `${s.n}장 · ${s.h || '시작하며'}`, i >= 0 ? (i > 24 ? '…' : '') + s.x.slice(Math.max(0, i - 24), i + 50) + '…' : s.x.slice(0, 70) + '…', a ? 1 : 0]); }
+  out.ch.sort((a, b) => b[3] - a[3]);
+  out.v = V.filter(v => norm(v.t).includes(n)); const s2 = V.filter(v => !out.v.includes(v) && norm(v.s).includes(n)); out.v.push(...s2);
+  out.c = CC.filter(c => norm(c.name + c.alias).includes(n));
+  out.p = PP.map((p, i) => [p, i]).filter(([p]) => norm(p.n).includes(n));
+  return out;
+}
+const q = $('#q'), hits = $('#hits'); let hot = -1;
+function drawHits() {
+  const s = q.value.trim(); hot = -1; if (!s || !B) { hits.hidden = true; q.setAttribute('aria-expanded', false); return; }
+  const f = find(s), sec1 = (t, a) => a.length ? `<h3>${t}</h3>${a.join('')}` : '';
+  hits.innerHTML = (sec1('채널', f.c.map(c => `<a href="#channels">${hi(c.name, s)}<small>${SS[c.n].n}편 · ${esc(c.tag)}</small></a>`)) + sec1('책 본문', f.ch.slice(0, 5).map(c => `<a href="#${c[0]}">${hi(c[1], s)}<small>${hi(c[2], s)}</small></a>`)) + sec1('인물', f.p.slice(0, 3).map(([p, i]) => `<a href="#person-${i + 1}">${hi(p.n, s)}<small>${esc(p.r)} · 영상 ${p.k.length}편</small></a>`)) + sec1(`영상 ${f.v.length}편`, f.v.slice(0, 6).map(v => `<a href="#${v.k}">${hi(v.t, s)}<small>${vfull(v.k)} · ${v.x === 'm' ? '회원 전용' : man(v.v) + ' 회'}</small></a>`)) + (f.v.length > 6 ? `<a href="#videos" data-all><b>영상 사전에서 모두 보기</b></a>` : '')) || `<h3 style="padding:14px 10px">'${esc(s)}'에 맞는 내용이 없습니다. 더 짧은 말로 찾아보세요.</h3>`;
+  hits.hidden = false; q.setAttribute('aria-expanded', true);
+}
+q.addEventListener('input', drawHits); q.addEventListener('focus', drawHits);
+q.addEventListener('keydown', e => { const a = $$('a', hits); if (e.key === 'Escape') { hits.hidden = true; q.setAttribute('aria-expanded', false); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hot = (hot + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.classList.toggle('on', i === hot)); a[hot]?.scrollIntoView({ block: 'nearest' }); } else if (e.key === 'Enter' && a.length) { e.preventDefault(); a[Math.max(0, hot)].click(); } });
+hits.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (a.hasAttribute('data-all')) { Object.assign(F, { q: q.value.trim(), n: '', c: '', t: '', h: '', s: 'v', p: 0 }); if (location.hash === '#videos') { e.preventDefault(); route(); } } hits.hidden = true; q.setAttribute('aria-expanded', false); q.blur(); });
+
+/* 고민 찾기 */
+function ask(s) {
+  const t = s.trim(), o = $('#askOut'); if (!t) { o.innerHTML = ''; return; }
+  if (/죽고\s*싶|자살|자해|살기\s*싫|사라지고\s*싶|끝내고\s*싶/.test(t)) { o.innerHTML = '<p>많이 힘드신 것 같아요. 이 책보다 사람의 도움이 먼저입니다. 자살예방 상담전화 <b>109</b>는 24시간 받습니다. 지금 위험하다면 119나 112에 바로 연락하세요. 믿을 만한 사람에게 지금 마음을 말해 주는 것도 좋습니다.</p>'; return; }
+  const low = t.toLowerCase(), w = low.split(/\s+/).filter(x => x.length > 1), sc = B.map(c => { let n = 0; for (const k of (ASK[c.n] || '').split(' ')) if (k.length > 1 ? low.includes(k) : new RegExp(`(^|\\s)${k}($|\\s|이|을|를|은|는|에|도)`).test(low)) n += 5; for (const x of w) { const r = x.length > 2 ? x.slice(0, -1) : x; if (c.t.includes(r)) n += 3; if (c.one.includes(r)) n += 2; n += Math.min(2, SX.filter(s => s.n === c.n && ((s.h || '') + s.x).includes(r)).length * .5); } return [n, c]; }).filter(x => x[0] >= 1).sort((a, b) => b[0] - a[0]).filter((x, i, l) => x[0] >= l[0][0] * .45).slice(0, 3);
+  o.innerHTML = sc.length ? sc.map(([, c]) => `<a href="#ch${c.n}"><b>${c.n}장 ${esc(c.t)}</b><small>${esc(c.one)}</small></a>`).join('') : '<p>딱 맞는 장을 찾지 못했습니다. 돈, 습관, 관계, 불안처럼 짧은 말로 다시 적어 보세요.</p>';
+}
+$('#askChips').innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
+$('#askChips').onclick = e => { const b = e.target.closest('button'); if (b && B) { $('#askQ').value = b.textContent; ask(b.textContent); } };
+$('#ask').onsubmit = e => { e.preventDefault(); if (B) ask($('#askQ').value); };
+
+/* 화면들 */
+const crumb = (h, p) => `<header><h1 tabindex="-1">${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
+function vContents() {
+  return `<div class="pg">${crumb('목차', '아홉 부, 스물여섯 장입니다. 순서대로 읽어도 되고 필요한 곳부터 펼쳐도 됩니다. 장마다 관련된 장으로 가는 링크가 있습니다.')}${PARTS.map(([n]) => `<section class="part"><h2><i class="dot" style="background:${P[n].c}"></i>${P[n].no} ${n}<small>약 ${B.filter(c => c.part === n).reduce((a, c) => a + c.min, 0)}분</small></h2><div class="cts">${B.filter(c => c.part === n).map(c => `<article class="card ct"><a href="#ch${c.n}"><span class="no" style="background:${P[n].s};margin:0">${c.n}</span><span><b>${esc(c.t)}</b><small>약 ${c.min}분${pc(c.n) ? ` · ${pc(c.n)}% 읽음` : ''}</small></span></a><p>${esc(c.one)}</p><ol>${c.sec.map((s, i) => `<li><a href="#ch${c.n}-${i + 1}">${esc(s)}</a></li>`).join('')}</ol></article>`).join('')}</div></section>`).join('')}</div>`;
+}
+function vChapter(n) {
+  const c = C[n], p = pt(n); let si = 0;
+  const body = c.b.map(([k, x]) => k === 'h' ? `<h2 id="s${++si}" tabindex="-1">${esc(x)}</h2>` : k === 'p' ? `<p>${md(x, n)}</p>` : k === 'u' ? `<ul class="li">${x.map(l => `<li>${md(l, n)}</li>`).join('')}</ul>` : k === 't' ? `<div class="tbl"><table><thead><tr>${x[0].map(h => `<th>${md(h, n)}</th>`).join('')}</tr></thead><tbody>${x.slice(1).map(r => `<tr>${r.map(d => `<td>${md(d, n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : chart(x)).join('');
+  const core = V.filter(v => (where[v.k] || []).some(w => w[0] === n)), rel = V.filter(v => v.h.includes(n)), pr = C[n - 1], nx = C[n + 1];
+  const back = B.filter(b => b.n !== n && b.links.has(n) && !c.go.some(g => g[0] === b.n));
+  const vl = a => `<ul class="vl">${a.map(v => `<li><a href="#${v.k}" data-from><b>${esc(v.t)}</b><small>${CN[cOf(v.k)]} · ${v.x === 'm' ? '회원 전용' : man(v.v) + ' 회'}</small></a></li>`).join('')}</ul>`;
+  return `<div class="ch" style="--c:${p.c};--t:${p.t}"><div><article class="sheet"><div class="chh"><div class="k"><span class="no" style="background:${p.s}">${n}</span>${p.no} ${p.name}</div><h1 tabindex="-1">${esc(c.t)}</h1><p class="one">${md(c.one, n)}</p><div class="m"><span>약 ${c.min}분</span><span>본문에 나온 영상 ${core.length}편</span><span>주석 ${notes[n].length}개</span></div></div>
+  <div class="tx" id="tx">${body}${n === 26 ? '<p><a class="btn" href="#plan" style="color:#fff">30일 계획표에 표시하기</a></p>' : ''}</div>
+  ${c.checks.length ? `<section class="sec" id="fact"><h2 tabindex="-1">사실 확인<small>영상 속 주장을 따로 찾은 자료와 맞춰 봤습니다</small></h2>${c.checks.map(k => `<div class="ck"><span class="tag ${VERD[k[0]][1]}">${VERD[k[0]][0]}</span><b>${md(k[1], n)}</b><p>${md(k[2], n)}</p></div>`).join('')}</section>` : ''}
+  <section class="sec"><h2>해 보기</h2>${c.todo.map((t, i) => tdRow(`t${n}-${i}`, mem.todo[`${n}-${i}`], plain(t), '', `todo="${n}-${i}"`)).join('')}</section>
+  <section class="sec"><h2>이어 읽기</h2><div class="gos">${c.go.map(([g, w]) => `<a href="#ch${g}" data-from><b>${g}장 ${esc(C[g].t)}</b><small>${esc(w)}</small></a>`).join('')}</div>${back.length ? `<p style="margin-top:16px;font-size:15px">이 장을 언급한 곳: ${back.map(b => `<a class="tag" style="background:${pt(b.n).t}" href="#ch${b.n}" data-from>${b.n}장 ${esc(b.t)}</a>`).join(' ')}</p>` : ''}</section>
+  <section class="sec"><h2>본문에서 다룬 영상<small>조회수 순</small></h2>${vl(core.slice(0, 8))}${core.length > 8 ? `<details class="toc"><summary>나머지 ${core.length - 8}편 펼치기</summary>${vl(core.slice(8))}</details>` : ''}${rel.length ? `<p style="margin-top:12px"><a class="btn ghost" href="#videos-ch${n}">이 장과 관련된 영상 ${rel.length}편 모두 보기</a></p>` : ''}</section>
+  <section class="sec" id="nts"><h2>주석</h2><ol class="nt">${notes[n].map((r, i) => `<li data-r="${r}"><button data-up="${r}" aria-label="본문의 주석 ${i + 1} 자리로">${i + 1}</button><span>${noteHTML(r)}</span></li>`).join('')}</ol></section></article>
+  <nav class="pn" aria-label="앞뒤 장">${pr ? `<a href="#ch${pr.n}"><small>이전 장</small><b>${esc(pr.t)}</b></a>` : ''}${nx ? `<a href="#ch${nx.n}"><small>다음 장</small><b>${esc(nx.t)}</b></a>` : ''}</nav></div>
+  <aside class="rl"><div class="card"><details class="toc" ${innerWidth > 1240 ? 'open' : ''}><summary>이 장의 순서</summary>${c.sec.map((s, i) => `<a class="tl" href="#ch${n}-${i + 1}">${esc(s)}</a>`).join('')}<a class="tl" href="#fact" data-jump="fact">사실 확인</a><a class="tl" href="#nts" data-jump="nts">주석</a></details><button class="done r2" id="doneBtn" style="margin-top:10px" aria-pressed="${pc(n) >= 95}">${pc(n) >= 95 ? '다 읽었어요' : '다 읽음으로 표시'}</button></div><div class="card r2"><h2>연결된 장</h2>${[...c.links].filter(x => x !== n).sort((a, b) => a - b).map(g => `<a class="tl" href="#ch${g}" data-from>${g}장 ${esc(C[g].t)}</a>`).join('')}</div></aside></div>`;
+}
+/* 영상 사전 */
+const F = { n: '', q: '', c: '', t: '', h: '', s: 'v', p: 0 }, PER = 30;
+const chLinks = v => { const w = where[v.k]; if (w?.length) { const s = new Map(); w.forEach(([n, i]) => { if (!s.has(n)) s.set(n, i); }); return [...s].map(([n, i]) => `<a class="tag" style="background:${pt(n).t}" href="#ch${n}${i ? '-' + i : ''}">${n}장 ${esc(C[n].t)}</a>`).join(''); } return v.h.map(n => `<a class="tag" style="background:${pt(n).t}" href="#ch${n}">${n}장 ${esc(C[n].t)}</a>`).join(''); };
+const flag = v => v.x === 'm' ? '<span class="tag mid">회원 전용 · 제목과 설명 기준</span>' : v.x === 'n' ? '<span class="tag op">자막 없음 · 제목과 설명 기준</span>' : '';
+const views = v => v.x === 'm' ? '조회수 비공개' : man(v.v) + ' 회';
+function vVideos() {
+  return `<div class="pg">${crumb('영상 사전', `두 채널의 영상 ${V.length.toLocaleString()}편을 모두 요약했습니다. 번호는 각 채널의 일반 영상과 쇼츠 안에서의 조회수 순위이며, 본문에서 쓰는 번호와 같습니다.`)}<div class="flt"><div class="chips" id="fn" role="group" aria-label="채널">${[['', '모든 채널', SS.all.n], ...CC.map(c => [String(c.n), c.name, SS[c.n].n])].map(c => `<button data-n1="${c[0]}" aria-pressed="${F.n === c[0]}">${esc(c[1])} ${c[2].toLocaleString()}</button>`).join('')}</div><div class="r"><input id="fq" type="search" placeholder="제목과 요약에서 찾기" aria-label="영상 찾기" value="${esc(F.q)}"><select id="fs" aria-label="순서">${[['v', '인기순'], ['n', '최신순'], ['o', '오래된 순'], ['l', '긴 영상순']].map(o => `<option value="${o[0]}" ${F.s === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select><select id="ft" aria-label="종류">${[['', '일반과 쇼츠'], ['v', '일반 영상만'], ['s', '쇼츠만'], ['m', '회원 전용만']].map(o => `<option value="${o[0]}" ${F.t === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select><select id="fh" aria-label="관련된 장"><option value="">모든 장</option>${B.map(c => `<option value="${c.n}" ${+F.h === c.n ? 'selected' : ''}>${c.n}장 ${esc(c.t)}</option>`).join('')}</select></div><div class="chips" id="fc"><button data-c="" aria-pressed="${!F.c}">모든 주제</button>${SS.all.cats.map(c => `<button data-c="${c[0]}" aria-pressed="${F.c === c[0]}"><i class="dot" style="background:${P[CAT[c[0]][1]].c}"></i>${c[1]}</button>`).join('')}</div></div><div id="cat"></div></div>`;
+}
+function drawCat(top) {
+  const n = norm(F.q), cs = F.c.length > 1 ? F.c.split('') : [F.c];
+  const a = V.filter(v => (!F.c || cs.includes(v.c)) && (!F.n || cOf(v.k) === F.n) && (!F.t || (F.t === 'm' ? v.x === 'm' : long(v.k) === (F.t === 'v'))) && (!F.h || v.h.includes(+F.h)) && (!n || norm(v.t + v.s).includes(n)));
+  a.sort({ v: (a, b) => b.v - a.v, n: (a, b) => b.d < a.d ? -1 : 1, o: (a, b) => a.d < b.d ? -1 : 1, l: (a, b) => b.l - a.l }[F.s]);
+  const pn = Math.ceil(a.length / PER); F.p = Math.min(F.p, Math.max(0, pn - 1)); const any = F.n || F.q || F.c || F.t || F.h;
+  const pages = [...new Set([0, F.p - 1, F.p, F.p + 1, pn - 1])].filter(i => i >= 0 && i < pn);
+  $('#cat').innerHTML = `<div class="cnt"><span aria-live="polite">${a.length.toLocaleString()}편${pn > 1 ? ` 가운데 ${F.p * PER + 1}~${Math.min(a.length, F.p * PER + PER)}번째` : ''}</span>${any ? '<button id="fx">조건 지우기</button>' : ''}</div><div class="cat">${a.slice(F.p * PER, F.p * PER + PER).map(v => `<article class="card vi"><div class="rk"><b>${num(v.k)}</b><small>${long(v.k) ? '영상' : '쇼츠'}</small></div><div><h3><a href="#${v.k}" data-from>${hi(v.t, F.q)}</a></h3><div class="mt">${cb(v.k)}<span>${views(v)}</span><span>${day(v.d)}</span><span>${hms(v.l)}</span><span>${CAT[v.c][0]}</span></div><p>${hi(v.s, F.q)}</p><div class="ls">${flag(v)}${chLinks(v)}<a class="yt" href="${yt(v.id)}" target="_blank" rel="noopener">유튜브 ${ic('out')}</a></div></div></article>`).join('') || '<p class="wait">조건에 맞는 영상이 없습니다. 검색어를 줄이거나 조건을 지워 보세요.</p>'}</div>${pn > 1 ? `<nav class="pgn" aria-label="쪽 이동"><button data-p="${F.p - 1}" ${F.p ? '' : 'disabled'} aria-label="이전 쪽">${ic('l')}</button>${pages.map((i, j) => (j && i - pages[j - 1] > 1 ? '<span>…</span>' : '') + `<button data-p="${i}" ${i === F.p ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('')}<button data-p="${F.p + 1}" ${F.p < pn - 1 ? '' : 'disabled'} aria-label="다음 쪽">${ic('r')}</button></nav>` : ''}`;
+  if (top) scrollTo(0, 0);
+}
+function vVideo(k) {
+  const v = K[k], i = num(k), pv = K[pre(k) + (i - 1)], nx = K[pre(k) + (i + 1)], ps = PP.map((p, j) => [p, j]).filter(([p]) => p.k.includes(k));
+  const sim = V.filter(x => x !== v && x.c === v.c).map(x => [(x.h.some(h => v.h.includes(h)) ? 2 : 0) + (ps.some(([p]) => p.k.includes(x.k)) ? 3 : 0) + (where[x.k] ? 1 : 0) + (cOf(x.k) === cOf(k) ? 0 : .5), x]).sort((a, b) => b[0] - a[0] || b[1].v - a[1].v).slice(0, 6).map(x => x[1]);
+  const at = [...new Set(Object.values(notes).flat().filter(r => r.startsWith(k + '@')))].sort((a, b) => sec(a.split('@')[1]) - sec(b.split('@')[1]));
+  const w = where[k] || [], ws = [...new Map(w.map(x => [x.join('-'), x])).values()];
+  return `<div class="v1"><article class="sheet"><div class="ls" style="display:flex;gap:7px;flex-wrap:wrap"><span class="tag" style="background:${P[CAT[v.c][1]].t}">${bare(k)}</span>${cb(k)}<span class="tag" style="background:var(--soft)">${CAT[v.c][0]}</span>${flag(v)}</div><h1 tabindex="-1">${esc(v.t)}</h1><p class="sum">${esc(v.s)}</p><div class="fx"><div><small>조회수</small><b>${views(v)}</b></div><div><small>올린 날</small><b>${day(v.d)}</b></div><div><small>길이</small><b>${hms(v.l)}</b></div><div><small>채널 안 ${long(k) ? '일반 영상' : '쇼츠'} 순위</small><b>${i}위</b></div></div><p><a class="btn" href="${yt(v.id)}" target="_blank" rel="noopener">유튜브에서 보기 ${ic('out')}</a></p>${at.length ? `<p style="margin-top:16px;font-size:15px">책에서 근거로 쓴 지점: ${at.map(r => { const t = r.split('@')[1]; return `<a class="yt" style="text-decoration:underline;margin-right:8px" href="${yt(v.id, sec(t))}" target="_blank" rel="noopener">${t}</a>`; }).join(' ')}</p>` : ''}</article>
+  <section class="card nb"><h2>${ws.length ? '이 영상을 다룬 곳' : '함께 읽을 장'}</h2><div class="gos">${ws.length ? ws.map(([n, s]) => `<a href="#ch${n}${s ? '-' + s : ''}"><b>${s ? esc(C[n].sec[s - 1]) : s === 0 ? '시작하는 글' : '사실 확인'}</b><small>${n}장 ${esc(C[n].t)}</small></a>`).join('') : v.h.map(n => `<a href="#ch${n}"><b>${n}장 ${esc(C[n].t)}</b><small>${esc(C[n].one)}</small></a>`).join('')}</div>${ps.length ? `<div class="chips" style="margin-top:14px">${ps.map(([p, j]) => `<a href="#person-${j + 1}">${ic('people')}${esc(p.n)}</a>`).join('')}</div>` : ''}</section>
+  <section class="card nb"><h2>비슷한 영상</h2><ul class="vl">${sim.map(x => `<li><a href="#${x.k}"><b>${esc(x.t)}</b><small>${CN[cOf(x.k)]} · ${views(x)}</small></a></li>`).join('')}</ul></section>
+  <nav class="pn" aria-label="앞뒤 영상">${pv ? `<a href="#${pv.k}"><small>${i - 1}위</small><b>${esc(pv.t)}</b></a>` : ''}${nx ? `<a href="#${nx.k}"><small>${i + 1}위</small><b>${esc(nx.t)}</b></a>` : ''}</nav></div>`;
+}
+function vPeople() {
+  return `<div class="pg">${crumb('인물', '두 편 이상에 나온 사람과 연구팀입니다. 학과는 제목과 요약에 이름이 있는 영상을, AWAKE는 설명란의 출연자 목록까지 셌습니다. 실제보다 적을 수 있습니다.')}<div class="pg2">${PP.map((p, i) => `<article class="card pe" id="p${i + 1}" tabindex="-1"><div class="hd"><span class="av" style="background:${avc(i)}">${esc(ini(p.n))}</span><div><h2>${esc(p.n)}</h2><small>${esc(p.r)}</small></div></div><small>영상 ${p.k.length}편 · 조회수 ${man(p.v)} 회</small><div class="ls" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${p.h.map(n => `<a class="tag" style="background:${pt(n).t}" href="#ch${n}" data-from>${n}장 ${esc(C[n].t)}</a>`).join('')}</div><ul class="vl">${p.k.slice(0, 2).map(k => `<li><a href="#${k}" data-from><b>${esc(K[k].t)}</b><small>${CN[cOf(k)]} · ${views(K[k])}</small></a></li>`).join('')}</ul>${p.k.length > 2 ? `<details><summary>나머지 ${p.k.length - 2}편</summary><ul class="vl">${p.k.slice(2).map(k => `<li><a href="#${k}" data-from><b>${esc(K[k].t)}</b><small>${CN[cOf(k)]} · ${views(K[k])}</small></a></li>`).join('')}</ul></details>` : ''}</article>`).join('')}</div></div>`;
+}
+let ckF = '';
+function vChecks() {
+  const all = B.flatMap(c => c.checks.map(k => [c, k]));
+  return `<div class="pg">${crumb('사실 확인', '영상에 나온 말 가운데 따져 볼 만한 주장을 골라 자료와 맞춰 봤습니다. 의견으로 분류한 것은 맞고 틀림을 가릴 수 없는 조언입니다.')}<div class="chips" id="ckf" style="margin-bottom:14px"><button data-v="" aria-pressed="${!ckF}">모두 ${all.length}</button>${Object.entries(VERD).map(([k, v]) => `<button data-v="${k}" aria-pressed="${ckF === k}">${v[0]} ${all.filter(a => a[1][0] === k).length}</button>`).join('')}</div>${B.filter(c => c.checks.some(k => !ckF || k[0] === ckF)).map(c => `<section class="card nb"><h2><a href="#ch${c.n}" data-from>${c.n}장 ${esc(c.t)}</a></h2>${c.checks.filter(k => !ckF || k[0] === ckF).map(k => `<div class="ck"><span class="tag ${VERD[k[0]][1]}">${VERD[k[0]][0]}</span><b>${md(k[1], c.n)}</b><p>${md(k[2], c.n)}</p></div>`).join('')}</section>`).join('')}</div>`;
+}
+function vPlan() {
+  const cut = [7, 14, 21, 30]; let d = 0;
+  return `<div class="pg">${crumb('30일 실천 계획', '하나만 골라 30일 동안 해 보세요. 표시는 이 브라우저에만 저장됩니다. 계획을 세운 까닭은 26장에 있습니다.')}<div class="card" style="margin-bottom:14px"><div class="gl" style="padding:0"><div>해낸 날<span id="plN"></span></div><span class="bar"><i id="plB"></i></span></div></div><div class="wks">${WEEKS.map((w, i) => { const s = d; d = cut[i]; return `<section class="card wk"><h2>${w}</h2>${PLAN.slice(s, d).map((p, j) => tdRow('pl' + (s + j + 1), mem.plan[s + j + 1], `${s + j + 1}일 · ${p[0]}`, `<small>${esc(p[2])} · <a href="#ch${p[1]}" data-from>${p[1]}장</a></small>`, `plan="${s + j + 1}"`)).join('')}</section>`; }).join('')}</div><section class="card nb" style="margin-top:14px"><h2>장마다 나온 실천 항목</h2>${B.map(c => c.todo.map((t, i) => tdRow(`a${c.n}-${i}`, mem.todo[`${c.n}-${i}`], plain(t), `<a class="tag" style="background:${pt(c.n).t};margin-top:4px" href="#ch${c.n}" data-from>${c.n}장</a>`, `todo="${c.n}-${i}"`)).join('')).join('')}</section></div>`;
+}
+const planBar = () => { const n = Object.values(mem.plan).filter(Boolean).length; if ($('#plN')) { $('#plN').textContent = `${n} / 30`; $('#plB').style.width = n / 30 * 100 + '%'; } };
+function vNotes() {
+  const rs = Object.values(R), li = r => `<div class="rf"><span class="tag ${r.g === 'c' ? 'ok' : 'op'}">${r.g === 'c' ? '웹에서 확인' : '서지 정보만'}</span> ${esc(r.t)} <a href="${esc(r.u)}" target="_blank" rel="noopener">원문 보기</a> ${(refIn[r.k] || []).map(n => `<a class="tag" style="background:${pt(n).t};color:var(--ink);text-decoration:none" href="#ch${n}" data-from>${n}장</a>`).join(' ')}</div>`;
+  return `<div class="pg">${crumb('주석과 출처', '무엇을 보고 썼는지, 무엇을 확인하지 못했는지 적었습니다.')}<section class="card nb"><h2>이 책을 만든 방법</h2><p>2026년 12월 25일에 공개되어 있던 유튜브 채널 두 곳의 영상을 대상으로 했습니다.</p><ul class="dl"><li><b>동기부여학과</b> 일반 영상 506편과 쇼츠 377편. 채널에 표시된 편수는 895편이지만 목록에 나오는 영상은 883편입니다. 회원 전용 ${V.filter(v => v.x === 'm').length}편과 자막이 없거나 거의 없는 ${V.filter(v => v.x === 'n').length}편은 제목과 설명만 보고 정리했습니다.</li><li><b>짧은명언:AWAKE</b> 일반 영상 119편과 쇼츠 21편. 채널에 표시된 140편과 같고 모두 자막이 있습니다. 10분이 넘는 11편 가운데 10편은 앞서 올린 장면을 다시 엮은 모음이라 요약도 겹칩니다.</li></ul><p>요약은 자막을 바탕으로 썼습니다. 자막은 대부분 자동으로 만들어진 것이라 숫자나 이름이 틀렸을 수 있습니다. 여러 사람의 말을 이어 붙인 AWAKE 영상은 누가 한 말인지 자막에 나오지 않아, 설명란의 출연자 목록과 말의 내용으로 짐작한 곳이 있습니다. 확실하지 않으면 이름을 쓰지 않았습니다.</p><p>요약은 일부를 자막과 다시 대조해 고쳤지만 ${V.length.toLocaleString()}편 전부를 두 번 확인하지는 못했습니다. 중요한 내용은 영상에서 직접 확인하세요.</p><p>AI(클로드)가 정리하고 썼습니다. 주제 분류와 관련 장 연결은 글쓴 쪽의 판단입니다. 영상 속 수입, 매출, 효과는 말한 사람의 주장이며 따로 감사받은 숫자가 아닙니다. 투자, 건강, 법률 결정은 전문가와 상의하세요.</p></section><section class="card nb"><h2>연구와 통계 자료 ${rs.length}건</h2><p>'웹에서 확인'은 해당 페이지의 초록이나 본문 일부를 확인한 자료이고, '서지 정보만'은 잘 알려진 논문이지만 이번에 원문을 다시 열어 보지 못한 자료입니다.</p>${rs.sort((a, b) => a.g < b.g ? 1 : -1).map(li).join('')}</section><section class="card nb"><h2>장별 주석</h2>${B.filter(c => notes[c.n].length).map(c => `<details><summary>${c.n}장 ${esc(c.t)} · ${notes[c.n].length}개</summary><ol class="nt">${notes[c.n].map((r, i) => `<li><b>${i + 1}</b><span>${noteHTML(r)}</span></li>`).join('')}</ol></details>`).join('')}</section></div>`;
+}
+
+/* 채널 */
+const CMP = [
+['노력', '오래보다 방향. 큰 지렛대가 되는 일부터 고른다', '양을 채우고 끝까지 간다. 노력은 내 책임이다', '양과 방법을 함께 점검한다', [21, 9]],
+['실패', '빨리 실패하고 빨리 배운다', '해 보지 않은 것이 실패다. 실패도 과정이다', '잃어도 되는 만큼 시도하고, 그만둘 기준도 정한다', [4, 22]],
+['습관', '의지보다 환경을 바꾼다', '나와 한 작은 약속을 지킨다', '환경을 먼저 바꾸고 약속은 작게 잡는다', [8]],
+['시간', '하지 않을 일을 정하고 돈으로 시간을 산다', '오늘 할 세 가지를 30분 칸에 넣는다', '줄인 다음에 칸에 넣는다', [7]],
+['돈', '자산, 현금흐름, 부의 삼각형', '벌고 모으고 쓰고 불리고 지키는 다섯 능력', '규칙적인 돈부터 만들고 지키는 힘을 기른다', [10, 11]],
+['AI', '도구로 부리고 사업 기회를 찾는다', '사람만 할 수 있는 일이 무엇인지 묻는다', '맡길 일과 맡기지 않을 일을 나눈다', [17, 18]],
+['사람', '앞선 사람에게 배운다', '힘들 때 믿어 준 사람을 기억한다', '배울 사람과 기댈 사람은 다를 수 있다', [19, 25]],
+['쉼', '성과를 위해 쉬는 시간을 계획한다', '지친 날에는 할 수 있는 만큼만 한다', '지쳤다면 쓴소리보다 회복이 먼저다', [23, 20]]];
+function vChannels() {
+  return `<div class="pg">${crumb('채널', '이 서재에 담은 유튜브 채널입니다. 같은 주제를 어떻게 다르게 말하는지 나란히 놓았습니다.')}<div class="chg">${CC.map(c => { const s = SS[c.n], t = V.filter(v => cOf(v.k) === String(c.n)).slice(0, 3); return `<section class="card cc"><div class="hd"><span class="ca c${c.n}" aria-hidden="true">${c.n === 1 ? '학' : 'A'}</span><div><h2>${esc(c.name)}</h2><small>${esc(c.handle)} · ${day(s.first)}부터</small></div></div><p>${esc(c.d)}</p><div class="fx"><div><small>정리한 영상</small><b>${s.n}편</b></div><div><small>조회수 합계</small><b>${man(s.total)}</b></div><div><small>재생 시간</small><b>약 ${s.hours}시간</b></div></div><h3>많이 본 영상</h3><ul class="vl">${t.map(v => `<li><a href="#${v.k}" data-from><b>${esc(v.t)}</b><small>${bare(v.k)} · ${views(v)}</small></a></li>`).join('')}</ul><h3>이 채널을 많이 다룬 장</h3><div class="ls" style="display:flex;flex-wrap:wrap;gap:6px">${c.go.map(n => `<a class="tag" style="background:${pt(n).t}" href="#ch${n}" data-from>${n}장 ${esc(C[n].t)}</a>`).join('')}</div><p class="ac"><a class="btn" href="#videos-c${c.n}">영상 ${s.n}편 보기</a><a class="btn ghost" href="${esc(c.url)}" target="_blank" rel="noopener">유튜브 채널 ${ic('out')}</a></p></section>`; }).join('')}</div>
+  <section class="card nb">${mix()}</section>
+  <section class="card nb"><h2>같은 주제, 다른 말</h2><p>두 채널의 주장을 한 줄씩 줄이고 이 책의 정리를 붙였습니다. 자세한 근거는 각 장에 있습니다.</p><div class="tbl cmp"><table><thead><tr><th>주제</th><th>동기부여학과</th><th>AWAKE</th><th>이 책의 정리</th></tr></thead><tbody>${CMP.map(r => `<tr><td><b>${r[0]}</b></td><td data-l="동기부여학과">${r[1]}</td><td data-l="AWAKE">${r[2]}</td><td data-l="이 책의 정리">${r[3]} ${r[4].map(n => `<a class="tag" style="background:${pt(n).t}" href="#ch${n}" data-from>${n}장</a>`).join(' ')}</td></tr>`).join('')}</tbody></table></div></section></div>`;
+}
+
+/* 길 찾기 */
+const pos = {}; let cur = null, linked = false, ret = null, first = true;
+const NAV = [['home', 'home', '홈'], ['contents', 'list', '목차', 26], ['channels', 'chan', '채널', 2], ['videos', 'play', '영상 사전', '1,023'], ['people', 'people', '인물'], ['checks', 'check', '사실 확인'], ['plan', 'plan', '실천 계획'], ['notes', 'note', '주석과 출처']];
+$('#nav').innerHTML = NAV.map(n => `<a href="#${n[0]}" data-nav="${n[0]}">${ic(n[1])}${n[2]}${n[3] ? `<span>${n[3]}</span>` : ''}</a>`).join('');
+function route() {
+  const h = location.hash.slice(1) || 'home', m = h.match(/^ch(\d+)(?:-(\d+))?$/), link = linked; linked = false; closePop(); closeSide();
+  let nav = h, html = null, after = null, jump = null;
+  if (m && C[m[1]]) { const n = +m[1]; nav = 'contents'; jump = m[2] ? 's' + m[2] : null; if (cur?.n !== n) { html = vChapter(n); after = () => { mem.seen = [n, ...mem.seen.filter(x => x !== n)].slice(0, 8); save(); }; } cur = { n, h }; document.title = `${n}장 ${C[n].t} · 자람 서재`; }
+  else {
+    if (K[h]) { nav = 'videos'; html = vVideo(h); }
+    else if (/^videos(-|$)/.test(h)) { nav = 'videos'; const x = h.slice(7); if (/^c[12]$/.test(x)) Object.assign(F, { n: x[1], q: '', c: '', t: '', h: '', s: 'v', p: 0 }); else if (/^ch\d+$/.test(x)) Object.assign(F, { n: '', q: '', c: '', t: '', h: x.slice(2), s: 'v', p: 0 }); else if (x) { const p = PARTS.find((p, i) => i && p[2] === x); if (p) Object.assign(F, { n: mem.ch === 'all' ? '' : mem.ch, q: '', t: '', h: '', p: 0, c: Object.keys(CAT).filter(k => CAT[k][1] === p[0]).join('') }); } html = vVideos(); after = () => drawCat(); }
+    else if (/^people$|^person-\d+$/.test(h)) { nav = 'people'; html = vPeople(); if (h !== 'people') jump = 'p' + h.slice(7); }
+    else if (h === 'contents') html = vContents(); else if (h === 'channels') html = vChannels(); else if (h === 'checks') html = vChecks(); else if (h === 'plan') { html = vPlan(); after = planBar; } else if (h === 'notes') html = vNotes(); else nav = 'home';
+    cur = { h }; document.title = '자람 서재';
+  }
+  home.hidden = nav !== 'home'; view.hidden = nav === 'home';
+  if (nav === 'home') { drawHome(); view.innerHTML = ''; } else if (html != null) { view.innerHTML = html; after?.(); }
+  $$('#nav a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const bk = $('#back'); if (ret && ret.h !== h) { bk.hidden = false; bk.href = '#' + ret.h; bk.innerHTML = `${ic('l')}${esc(ret.l)}`; } else { bk.hidden = true; ret = null; }
+  progress();
+  const back = !link && pos[h] != null;
+  if (back) scrollTo(0, pos[h]); else if (jump && $('#' + jump)) $('#' + jump).scrollIntoView(); else if (!first || html) scrollTo(0, 0);
+  if (!first && link) (jump && $('#' + jump) || $('#view h1') || main).focus({ preventScroll: true });
+  first = false; spy();
+}
+addEventListener('hashchange', route);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && !e.defaultPrevented && B) {
+    if (a.dataset.jump) { e.preventDefault(); $('#' + a.dataset.jump).scrollIntoView(); return; }
+    if (a.dataset.k && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); popVideo(a); return; }
+    const to = a.getAttribute('href').slice(1); if (cur) pos[cur.h] = scrollY;
+    if (a.id === 'back') { ret = null; linked = false; } else { linked = true; const from = cur?.n; if ((a.hasAttribute('data-from') || a.closest('#pop')) && !(from && to.match(new RegExp(`^ch${from}(-|$)`)))) ret = { h: cur.h, l: from ? `${from}장 읽던 곳으로` : K[cur.h] ? '보던 영상으로' : '보던 목록으로' }; else if (!a.closest('.v1,.pn')) ret = null; }
+    if ('#' + to === (location.hash || '#home')) { e.preventDefault(); route(); }
+  }
+});
+/* 읽은 만큼 기록하고 현재 절 표시 */
+let tick = 0;
+function spy() {
+  const tx = $('#tx'); if (!cur?.n || !tx) return;
+  const r = tx.getBoundingClientRect(), f = Math.max(0, Math.min(100, (innerHeight - r.top) / r.height * 100)), n = cur.n;
+  if (f > (mem.read[n] || 0) && scrollY > 40) { mem.read[n] = f > 97 ? 100 : f; save(); progress(); const b = $('#doneBtn'); if (b && pc(n) >= 95) { b.setAttribute('aria-pressed', true); b.textContent = '다 읽었어요'; } }
+  let i = 0; $$('#tx h2').forEach((h, j) => { if (h.getBoundingClientRect().top < 150) i = j + 1; }); $$('.rl .tl[href^="#ch' + n + '-"]').forEach((a, j) => j + 1 === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; spy(); }); }, { passive: true });
+
+/* 쪽지 창 */
+const pop = $('#pop'); let opener = null;
+function openPop(el, html) { opener?.classList.remove('on'); opener = el; el.classList.add('on'); pop.innerHTML = `<button class="ic cl" aria-label="닫기">${ic('x')}</button>` + html; pop.hidden = false; const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight; pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left - 30)) + 'px'; pop.style.top = (r.bottom + h + 14 < innerHeight ? r.bottom + 8 : Math.max(12, r.top - h - 8)) + 'px'; $('.cl', pop).onclick = () => { const o = opener; closePop(); o?.focus({ preventScroll: true }); }; }
+function closePop() { pop.hidden = true; opener?.classList.remove('on'); opener = null; }
+function popVideo(a) { const k = a.dataset.k, v = K[k]; openPop(a, `<b>${esc(v.t)}</b><small>${vfull(k)} · ${views(v)} · ${day(v.d)} · ${hms(v.l)}</small><p>${esc(v.s)}</p><div class="ac"><a class="btn" href="#${k}">자세히</a><a class="btn ghost" href="${yt(v.id)}" target="_blank" rel="noopener">유튜브 ${ic('out')}</a></div>`); }
+function popNote(b) { const r = b.dataset.n; if (r.includes('@')) { const [k, t] = r.split('@'), v = K[k]; openPop(b, `<b>${esc(v.t)}</b><small>주석 ${b.textContent} · ${vfull(k)}의 ${t} 지점</small><p>${esc(v.s)}</p><div class="ac"><a class="btn" href="${yt(v.id, sec(t))}" target="_blank" rel="noopener">${t}부터 보기 ${ic('out')}</a><a class="btn ghost" href="#${k}">영상 정리</a></div>`); } else { const x = R[r]; openPop(b, `<b>주석 ${b.textContent}</b><small>${x.g === 'c' ? '웹에서 확인한 자료' : '서지 정보만 확인한 자료'}</small><p>${esc(x.t)}</p><div class="ac"><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">원문 보기 ${ic('out')}</a><a class="btn ghost" href="#notes">모든 출처</a></div>`); } }
+document.addEventListener('click', e => {
+  const f = e.target.closest('.fn'), up = e.target.closest('[data-up]');
+  if (f) { opener === f ? closePop() : popNote(f); return; }
+  if (up) { const t = $$('.fn', view).find(x => x.dataset.n === up.dataset.up); t?.scrollIntoView({ block: 'center' }); t?.focus({ preventScroll: true }); return; }
+  if (!e.target.closest('#pop') && !e.target.closest('[data-k]')) closePop();
+  if (!e.target.closest('.find')) { hits.hidden = true; q.setAttribute('aria-expanded', false); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!pop.hidden) { const o = opener; closePop(); o?.focus({ preventScroll: true }); } closeSide(true); } });
+
+/* 표시와 조건 */
+document.addEventListener('change', e => {
+  const t = e.target; if (t.dataset.todo) { const on = t.checked; on ? mem.todo[t.dataset.todo] = 1 : delete mem.todo[t.dataset.todo]; save(); $$(`[data-todo="${t.dataset.todo}"]`).forEach(x => x.checked = on); if (!home.hidden) { const id = t.id; drawHome(); $('#' + id)?.focus(); } }
+  if (t.dataset.plan) { t.checked ? mem.plan[t.dataset.plan] = 1 : delete mem.plan[t.dataset.plan]; save(); planBar(); }
+  const m = { fs: 's', ft: 't', fh: 'h' }[t.id]; if (m) { F[m] = t.value; F.p = 0; drawCat(); }
+});
+let wait; view.addEventListener('input', e => { if (e.target.id === 'fq') { clearTimeout(wait); wait = setTimeout(() => { F.q = e.target.value.trim(); F.p = 0; drawCat(); }, 160); } });
+view.addEventListener('click', e => {
+  const c = e.target.closest('#fc button'), p = e.target.closest('[data-p]'), v = e.target.closest('#ckf button');
+  const fn = e.target.closest('#fn button'); if (fn) { F.n = fn.dataset.n1; F.p = 0; $$('#fn button').forEach(b => b.setAttribute('aria-pressed', b === fn)); drawCat(); }
+  if (c) { F.c = c.dataset.c; F.p = 0; $$('#fc button').forEach(b => b.setAttribute('aria-pressed', b === c)); drawCat(); }
+  if (p && !p.disabled) { F.p = +p.dataset.p; drawCat(true); }
+  if (v) { ckF = v.dataset.v; view.innerHTML = vChecks(); $(`#ckf [data-v="${ckF}"]`).focus(); }
+  if (e.target.closest('#fx')) { Object.assign(F, { n: '', q: '', c: '', t: '', h: '', p: 0 }); view.innerHTML = vVideos(); drawCat(); $('#fq').focus(); }
+  const d = e.target.closest('#doneBtn'); if (d) { const on = pc(cur.n) < 95; mem.read[cur.n] = on ? 100 : 0; save(); d.setAttribute('aria-pressed', on); d.textContent = on ? '다 읽었어요' : '다 읽음으로 표시'; progress(); }
+});
+
+/* 메뉴, 글자, 밝기 */
+const side = $('#side'), veil = $('#veil'), mb = $('#menuBtn');
+function closeSide(f) { if (!side.classList.contains('open')) return; side.classList.remove('open'); veil.hidden = true; mb.setAttribute('aria-expanded', false); if (f === true) mb.focus(); }
+mb.onclick = () => { side.classList.add('open'); veil.hidden = false; mb.setAttribute('aria-expanded', true); $('#nav a').focus(); }; veil.onclick = () => closeSide(true);
+const SZ = [16, 17, 19, 21], size = () => document.documentElement.style.setProperty('--fs', SZ[mem.size] + 'px'); size();
+$('#sizeBtn').onclick = e => { mem.size = (mem.size + 1) % 4; size(); save(); $('#sizeBtn').setAttribute('aria-label', `글자 크기 바꾸기, 지금 ${SZ[mem.size]}`); };
+$('#themeBtn').onclick = () => { const r = document.documentElement, dk = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; r.dataset.theme = dk ? 'light' : 'dark'; };
+
+/* 그림 속 책등: 부로 가는 링크 */
+$('#spines').innerHTML = PARTS.slice(1, 8).reverse().map(([n], i) => { const w = [88, 84, 98, 90, 106, 96, 112][i], x = 26 + (112 - w) / 2 + [-4, 4, -3, 5, -2, 3, 0][i], y = 108 + i * 14; return `<a href="#ch${{ 마음: 2, 행동: 6, 돈: 10, 사업: 12, 'AI 시대': 17, '사람과 삶': 19, '다시 일어서기': 21 }[n]}" aria-label="${n}"><rect x="${x}" y="${y}" width="${w}" height="13" rx="2.5" fill="${P[n].s}"/><path d="M${x + 7} ${y}v13M${x + w - 7} ${y}v13" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + 10.2}" text-anchor="middle">${n}</text></a>`; }).join('');
+
+/* 자료 읽기 */
+const get = f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
+Promise.all(['book.json', 'videos.json', 'refs.json', 'people.json', 'stat.json', 'channels.json'].map(get)).then(([b, v, r, p, s, cc]) => {
+  B = b; V = [...v].sort((a, b) => b.v - a.v); R = Object.fromEntries(r.map(x => [x.k, x])); PP = p; SS = s; CC = cc; if (!SS[mem.ch]) mem.ch = 'all'; ST = SS[mem.ch];
+  v.forEach(x => { K[x.k] = x; (byDay[x.d] ??= []).push(x); });
+  for (const c of B) {
+    C[c.n] = c; c.sec = []; c.links = new Set(c.go.map(g => g[0])); notes[c.n] = []; c.min = Math.max(1, Math.round(c.len / 500));
+    let si = 0, sx = { n: c.n, id: 'ch' + c.n, h: '', x: '' }; SX.push(sx);
+    const scan = (t, w) => { for (const m of t.matchAll(/\{((?:v|s|aw|as)\d+)\}|\[\^([^\]]+)\]|\[\[(\d+)\|/g)) { const k = m[1] || (m[2]?.includes('@') ? m[2].split('@')[0] : null); if (k) (where[k] ??= []).push([c.n, w]); if (m[2]) { if (!notes[c.n].includes(m[2])) notes[c.n].push(m[2]); if (!m[2].includes('@')) { const a = refIn[m[2]] ??= []; if (!a.includes(c.n)) a.push(c.n); } } if (m[3]) c.links.add(+m[3]); } };
+    scan(c.one, 0);
+    for (const [k, x] of c.b) { if (k === 'h') { c.sec.push(x); si++; sx = { n: c.n, id: `ch${c.n}-${si}`, h: x, x: '' }; SX.push(sx); } else if (k !== 'c') { const t = Array.isArray(x) ? x.flat().join(' ') : x; scan(t, si); sx.x += plain(t) + ' '; } }
+    c.checks.forEach(k => scan(k[1] + k[2], null)); c.todo.forEach((t, i) => todos.push({ id: `${c.n}-${i}`, n: c.n, x: plain(t) }));
+  }
+  cal(); route();
+  new ResizeObserver(() => { if (!home.hidden) area(); }).observe($('#area'));
+}).catch(e => { $('#stats').innerHTML = '<p>책 내용을 불러오지 못했습니다. 새로 고침해 주세요.</p>'; console.error(e); });
+}

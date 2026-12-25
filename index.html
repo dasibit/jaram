@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>자람 서재</title>
+<meta name="claude:search" content="동기부여·자기계발 유튜브 채널의 영상을 요약하고 분석해 한 권으로 엮은 한국어 웹 서재입니다. 동기부여학과 883편과 짧은명언 AWAKE 140편을 담았습니다. 26개 장을 읽고, 주석과 상호 링크를 따라가고, 채널을 비교하고, 영상 사전에서 영상을 찾고, 30일 실천 계획을 표시합니다. 초록색 대시보드 모양이며 채널 선택, 달력, 차트, 할 일 카드가 있습니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.4-3.4 2.6-5 5.5-5s5.1 1.6 5.5 5M15.5 5.8a3 3 0 0 1 0 5.5M17 14.3c2 .5 3.3 2 3.6 4.7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-2.8 7.3-7 9-4.2-1.7-7-4.7-7-9V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6zM14 3.5V8.5h5M9 13h7M9 16.5h5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12C5 7.5 8.3 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.8 6.5-9.5 6.5S5 16.5 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V9M17 20V5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5c4-2.5 7 2 12 0v8.5c-5 2-8-2.5-12 0"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15.5 3.8A8.5 8.5 0 0 1 20.2 8.5h-4.7z"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/></symbol>
+<symbol id="i-chan" viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="11" rx="3"/><path d="M7 5h11a3 3 0 0 1 3 3v8M8.5 11.5l3.5 2-3.5 2z"/></symbol>
+<symbol id="i-sprout2" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 48 48"><path d="M24 44V22" fill="none" stroke="#1b6b45" stroke-width="3.5" stroke-linecap="round"/><path d="M24 25C10 26 4 18 3 8c12-1 21 4 21 17z" fill="#1f8a55"/><path d="M24 21C24 9 32 3 45 4c0 12-8 18-21 17z" fill="#59c08a"/></symbol>
+</defs></svg>
+
+<div class="app">
+<div class="veil" id="veil" hidden></div>
+<nav class="side" id="side" aria-label="책 메뉴">
+  <a class="logo" href="#home"><svg><use href="#i-sprout"/></svg><span><b>자람 서재</b><small>동기부여·자기계발</small></span></a>
+  <div id="nav"></div>
+  <div class="cta">
+    <svg class="twig" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 108C28 78 34 50 30 8" fill="none" stroke="#1b6b45" stroke-width="2.2"/><g fill="#4fae7c"><path d="M31 30C40 28 50 20 52 8 40 8 31 16 31 30z"/><path d="M31 52C22 50 11 43 9 30c12 0 21 8 22 22z"/><path d="M31 72c9-1 20-8 22-20-12-1-21 7-22 20z"/><path d="M30 92C20 90 11 83 8 72c12-1 21 7 22 20z"/></g></svg>
+    <p id="ctaText">첫 장부터 천천히 시작해 보세요.</p>
+    <a class="btn" id="ctaBtn" href="#ch1">읽기 시작 <svg class="i"><use href="#i-r"/></svg></a>
+  </div>
+</nav>
+
+<div class="right">
+<header class="top">
+  <button class="ic menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="side"><svg class="i"><use href="#i-menu"/></svg></button>
+  <div class="find" role="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="찾아보기" aria-label="책 전체에서 찾기" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <div id="hits" class="hits" hidden></div>
+  </div>
+  <button class="ic" id="sizeBtn" aria-label="글자 크기 바꾸기"><b aria-hidden="true">가<small>가</small></b></button>
+  <button class="ic" id="themeBtn" aria-label="밝기 바꾸기"><svg class="i"><use href="#i-moon"/></svg></button>
+  <a class="me" id="me" href="#contents" aria-label="읽은 장"></a>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="home" class="home">
+  <section class="hero">
+    <div class="scene"><svg viewBox="0 0 330 250" preserveAspectRatio="xMinYMax slice" role="img" aria-label="창가 책상 위에 주제별 책 일곱 권이 쌓여 있고, 펼친 책에서 새싹이 자라는 그림">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset="1" stop-color="#fdf3d2"/></linearGradient></defs>
+      <rect x="26" y="14" width="128" height="142" rx="10" fill="#fff"/><rect x="33" y="21" width="114" height="128" rx="6" fill="url(#sky)"/>
+      <circle cx="108" cy="70" r="17" fill="#ffd46b"/><path d="M33 116c22-22 44-20 62-6s36 10 52-4v43H33z" fill="#8ccba2"/><path d="M33 130c30-12 58-2 72 2s28 2 42-6v23H33z" fill="#57ab7b"/>
+      <path d="M90 21v128M33 84h114" stroke="#fff" stroke-width="5"/>
+      <rect x="0" y="206" width="330" height="44" fill="#c99a68"/><rect x="0" y="206" width="330" height="6" fill="#dcb283"/>
+      <path d="M176 206c-2-34 4-60 2-92M178 150c-20-2-30-16-30-34 18 0 30 12 30 34zM178 132c0-20 12-32 32-34 0 20-12 34-32 34zM177 176c-16 0-28-10-30-26 16 0 29 10 30 26z" fill="#3f9a69" stroke="#2c7a50" stroke-width="2"/>
+      <path d="M158 178h38l-5 28h-28z" fill="#e88b61"/><rect x="155" y="173" width="44" height="9" rx="3" fill="#f3a07a"/>
+      <g id="spines"></g>
+      <g transform="translate(212 150)"><path d="M0 46c18-9 36-9 52 0 16-9 34-9 52 0v11c-18-8-36-8-52 1-16-9-34-9-52-1z" fill="#1b6b45"/><path d="M4 42c16-8 34-8 48 1v12c-14-9-32-9-48-2zM100 42c-16-8-34-8-48 1v12c14-9 32-9 48-2z" fill="#fffdf6"/><path d="M12 43c10-4 22-4 32 0M12 48c10-4 22-4 32 0M60 43c10-4 22-4 32 0M60 48c10-4 22-4 32 0" stroke="#cfd8cf" stroke-width="1.5" fill="none"/><path d="M52 44V14" stroke="#2c7a50" stroke-width="3.2" stroke-linecap="round"/><path d="M52 24C40 25 33 18 32 8c12 0 20 6 20 16zM52 18C52 6 60 0 72 0c0 12-8 19-20 18z" fill="#4db37e"/></g>
+    </svg></div>
+    <div class="hi">
+      <p class="pre">동기부여·자기계발 영상 읽기</p>
+      <h1>자람 서재</h1>
+      <p class="lead">두 채널의 영상 1,023편을 하나씩 요약하고, 사실을 확인하고, 한 권으로 이었습니다.</p>
+      <p class="go"><a class="btn" id="heroGo" href="#ch1">1장부터 읽기 <svg class="i"><use href="#i-r"/></svg></a><a class="btn ghost" href="#videos">영상 사전</a></p>
+    </div>
+    <div class="wx">
+      <div class="dt"><svg class="i"><use href="#i-plan"/></svg><span><b>2026년 12월 25일</b><small>조회수와 영상 목록 기준일</small></span></div>
+      <a class="pick" id="pick" href="#ch4"></a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="c-chs" aria-label="채널 고르기"><div id="chs" role="group" aria-label="채널"></div></section>
+
+  <section class="card c-area"><h2><svg class="i"><use href="#i-chart"/></svg>올린 해별 조회수</h2><div id="areaTop"></div><div class="plot" id="area"></div></section>
+  <section class="card c-donut"><h2><svg class="i"><use href="#i-pie"/></svg>주제별 조회수</h2><div id="donut"></div></section>
+  <section class="card c-ppl"><h2><svg class="i"><use href="#i-people"/></svg>자주 나온 인물<a class="more" href="#people">모두 보기</a></h2><div id="hppl"></div></section>
+  <section class="card c-quick"><h2><svg class="i"><use href="#i-flag"/></svg>바로 가기</h2><div id="quick"></div></section>
+  <section class="card c-proj"><h2><svg class="i"><use href="#i-list"/></svg><span id="projT">먼저 읽을 장</span><a class="more" href="#contents">목차 보기</a></h2><div id="proj"></div></section>
+
+  <div class="rail">
+  <section class="card c-cal"><h2><svg class="i"><use href="#i-plan"/></svg>영상이 올라온 날</h2><div id="cal"></div></section>
+  <section class="card c-todo"><h2><svg class="i"><use href="#i-check"/></svg>오늘의 실천<a class="more" href="#plan">30일 계획</a></h2><div id="todo"></div></section>
+  <section class="c-ask">
+    <svg class="pal" viewBox="0 0 90 84" aria-hidden="true"><path d="M45 20V6" stroke="#8fe0b5" stroke-width="3" stroke-linecap="round"/><path d="M45 12C37 13 31 8 31 1c8 0 14 4 14 11zM45 9c0-7 6-11 14-10 0 7-6 12-14 10z" fill="#5fcb95"/><path d="M8 26c14-7 26-6 37 1 11-7 23-8 37-1v44c-14-6-26-5-37 2-11-7-23-8-37-2z" fill="#eafaf1"/><path d="M45 27v45" stroke="#b6dcc7" stroke-width="2"/><circle cx="28" cy="46" r="4" fill="#0e3b2c"/><circle cx="62" cy="46" r="4" fill="#0e3b2c"/><path d="M39 55c4 4 8 4 12 0" stroke="#0e3b2c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="21" cy="54" r="3.5" fill="#f7b9a8"/><circle cx="69" cy="54" r="3.5" fill="#f7b9a8"/></svg>
+    <h2>무엇이 고민인가요?</h2><p>한 줄로 적으면 책에서 읽을 곳을 찾아 줍니다.</p>
+    <div class="chips" id="askChips"></div>
+    <form id="ask"><input id="askQ" type="text" placeholder="예: 자꾸 미루게 돼요" aria-label="고민 적기" autocomplete="off"><button aria-label="찾기"><svg class="i"><use href="#i-r"/></svg></button></form>
+    <div id="askOut" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <section class="card c-time"><h2><svg class="i"><use href="#i-clock"/></svg>읽는 시간</h2><div id="time"></div></section>
+  <section class="card c-goal"><h2><svg class="i"><use href="#i-flag"/></svg>나의 진행</h2><div id="goal"></div></section>
+  <section class="card c-docs"><h2><svg class="i"><use href="#i-note"/></svg>부록</h2><div id="docs"></div></section>
+  <section class="c-quote"><p>천천히 가도<br>자라고 있어요</p>
+    <svg viewBox="70 0 150 180" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M150 180C146 130 158 90 140 30" stroke="#2f6b49" stroke-width="4" fill="none"/><g fill="#2f7d53"><path d="M144 60c-30 2-52-14-58-44 30-2 54 14 58 44z"/><path d="M152 110c-34 6-62-8-72-38 34-6 62 8 72 38z"/><path d="M149 150c-26 8-54 0-68-24 26-10 56-2 68 24z"/></g><g fill="#4c9b6e"><path d="M146 52c0-30 18-48 48-52 2 30-16 50-48 52z"/><path d="M152 92c8-28 28-40 58-36-6 28-26 42-58 36z"/><path d="M150 136c14-26 36-34 62-24-12 26-34 36-62 24z"/></g></svg>
+  </section>
+</div>
+<div id="view" hidden></div>
+</main>
+<footer class="foot">유튜브 채널 '동기부여학과'와 '짧은명언:AWAKE'의 공개 영상을 읽고 쓴 비공식 정리본입니다. 영상 속 수입과 효과는 말한 사람의 주장입니다.</footer>
+</div>
+</div>
+
+<div id="pop" class="pop" role="dialog" aria-label="자세히 보기" hidden></div>
+<a id="back" class="back" hidden></a>
+<div id="tip" class="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
