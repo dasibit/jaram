@@ -109,7 +109,7 @@
 {"k":"purp","t":"Alimujiang 외 (2019), JAMA Network Open 2(5). 50세가 넘은 미국인 6,985명. 삶의 목적 점수가 가장 낮은 집단의 사망 위험이 가장 높은 집단의 2.43배였다. 처음에 만성질환이 없던 사람만 놓고 다른 조건까지 맞추면 차이가 뚜렷하지 않았다.","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6632139/","g":"c"},
 {"k":"askhelp","t":"Flynn & Lake (2008), If you need help, just ask, Journal of Personality and Social Psychology 95(1). 도움을 부탁하는 사람은 상대가 들어줄 가능성을 많게는 50%까지 낮게 어림했다.","u":"https://pubmed.ncbi.nlm.nih.gov/18605856/","g":"c"},
 {"k":"chobit","t":"뱅고어 데일리 뉴스에 실린 스펜서 존슨 부고 (2017). 94쪽짜리 이 책이 44개 언어로 옮겨져 2,800만 부 넘게 팔렸다고 적었다. 2018년에 3,000만 부에 가깝다고 쓴 곳도 있다.","u":"https://www.bangordailynews.com/2017/07/09/news/spencer-johnson-who-found-sweet-smell-of-success-in-who-moved-my-cheese-dies-at-78/","g":"c"},
-{"k":"chk","t":"오픈 라이브러리의 한국어판 기록. 진명출판사, 2000년 초판, 123쪽. 옮긴이 이름은 교보문고 표기를 따랐다.","u":"https://openlibrary.org/ia/nuganaechijurulo0000john/daisy","g":"c"},
+{"k":"chk","t":"오픈 라이브러리의 한국어판 기록. 진명출판사, 2000년 초판. 쪽수는 123쪽으로 적혀 있어 알라딘(128쪽)과 조금 다르다. 옮긴이 이름은 교보문고 표기를 따랐다.","u":"https://openlibrary.org/ia/nuganaechijurulo0000john/daisy","g":"c"},
 {"k":"chlib","t":"서울도서관의 영어판 기록. Putnam, 1998년, 94쪽. 앞글, 시카고 모임, 이야기, 토론으로 짜여 있다.","u":"https://lib.seoul.go.kr/search/detail/CATTOT000000294629","g":"c"},
 {"k":"chseq","t":"매일신문 (2019). 뒷이야기 『내 치즈는 어디에서 왔을까?』 소개. 독자가 가장 많이 물은 것이 헴의 뒷일이었다고 전한다. 저자가 아일랜드 왕립외과대학에서 의학박사를 받았다고 적었다.","u":"https://www.imaeil.com/page/view/2019010222361714112","g":"c"},
 {"k":"chrun","t":"업무 관리 회사 런(Runn)의 책 요약(영어). 영상에 나오지 않는 3장 토론을 정리할 때 썼다.","u":"https://runn.io/blog/who-moved-my-cheese-summary","g":"c"},
@@ -139,5 +139,7 @@
 {"k":"wattles","t":"구텐베르크 프로젝트의 월리스 워틀스, The Science of Getting Rich (1910). 감사하기와 '확실한 방식으로 생각하기'를 다룬 꼭지가 이미 들어 있다.","u":"https://gutenberg.org/ebooks/59844","g":"c"},
 {"k":"oprah","t":"오프라 윈프리 쇼 소개 글. 번이 딸에게 워틀스의 책을 받은 날을 이야기한다.","u":"https://www.oprah.com/spirit/_75","g":"c"},
 {"k":"seck","t":"교보문고의 한국어판 정보와 목차. 김우열 옮김, 살림Biz. 종이책은 2007년 6월 18일에 나왔다.","u":"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000003104781","g":"c"},
-{"k":"sece","t":"오픈 라이브러리의 영어판 기록과 목차. 쪽수는 다른 도서 기록의 표기.","u":"https://openlibrary.org/books/OL24749492M","g":"c"}
+{"k":"sece","t":"오픈 라이브러리의 영어판 기록과 목차. 쪽수는 다른 도서 기록의 표기.","u":"https://openlibrary.org/books/OL24749492M","g":"c"},
+{"k":"alas","t":"알라딘의 『시크릿』 쪽 (2026년 12월 25일). 한 줄 평 407개와 서평 368편 가운데 별점이 있는 769개는 별 다섯 367, 넷 191, 셋 109, 둘 44, 하나 58. 평균 3.99점.","u":"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=927185","g":"c"},
+{"k":"alac","t":"알라딘의 『누가 내 치즈를 옮겼을까?』 2000년판 쪽 (2026년 12월 25일). 한 줄 평 13개와 서평 450편 가운데 별점이 있는 460개는 별 다섯 152, 넷 185, 셋 82, 둘 21, 하나 20. 평균 3.93점.","u":"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=226139","g":"c"}
 ]
