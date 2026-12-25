@@ -461,7 +461,7 @@ $('#themeBtn').onclick = () => { const r = document.documentElement, dk = r.data
 const spines = () => $('#spines').innerHTML = [...TOP].reverse().map(([n], i) => { const w = [92, 88, 84, 98, 90, 106, 96, 112][i], x = 26 + (112 - w) / 2 + [2, -4, 4, -3, 5, -2, 3, 0][i], y = 94 + i * 14; return `<a href="#ch${{ 마음: 2, 행동: 6, 돈: 10, 사업: 12, 'AI 시대': 17, '사람과 삶': 19, '다시 일어서기': 21, '배움과 돌봄': 26 }[n]}" aria-label="${T(n)}"><rect x="${x}" y="${y}" width="${w}" height="13" rx="2.5" fill="${P[n].s}"/><path d="M${x + 7} ${y}v13M${x + w - 7} ${y}v13" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + 10.2}" text-anchor="middle">${EN ? { 마음: 'Mind', 행동: 'Action', 돈: 'Money', 사업: 'Business', 'AI 시대': 'AI', '사람과 삶': 'People', '다시 일어서기': 'Recovery', '배움과 돌봄': 'Learning' }[n] : n}</text></a>`; }).join('');
 
 /* 자료 읽기 */
-const get = f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json(); }), RAW = {};
+const get = f => fetch(f + '?v=20b5a612').then(r => { if (!r.ok) throw Error(f); return r.json(); }), RAW = {};
 const load = l => RAW[l] ??= Promise.all((l === 'en' ? ['book.en.json', 'videos.en.json', 'refs.en.json', 'people.en.json', 'channels.en.json', 'books.en.json'] : ['book.json', 'videos.json', 'refs.json', 'people.json', 'stat.json', 'channels.json', 'books.json']).map(get)).catch(e => { delete RAW[l]; throw e; });
 let base = null;
 function setup([b, v, r, p, s, cc, bk]) {
