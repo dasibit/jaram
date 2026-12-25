@@ -4,7 +4,7 @@
 
 - 웹페이지: https://dasibit.github.io/jaram/
 - English: https://dasibit.github.io/jaram/?lang=en (화면 맨 위의 `한국어 / English`로도 바꿀 수 있습니다)
-- 담은 채널: 동기부여학과, 짧은명언:AWAKE, 하와이 대저택, 스터디언 (계속 추가 중)
+- 담은 채널: 동기부여학과, 짧은명언:AWAKE, 하와이 대저택, 스터디언, 토니 로빈스 (계속 추가 중)
 
 ## 파일
 
