@@ -3,6 +3,7 @@
 동기부여·자기계발 유튜브 채널의 영상을 하나씩 요약하고, 사실을 확인하고, 한 권의 책처럼 엮은 웹페이지입니다.
 
 - 웹페이지: https://dasibit.github.io/jaram/
+- English: https://dasibit.github.io/jaram/?lang=en (화면 맨 위의 `한국어 / English`로도 바꿀 수 있습니다)
 - 담은 채널: 동기부여학과, 짧은명언:AWAKE, 하와이 대저택, 스터디언 (계속 추가 중)
 
 ## 파일
@@ -14,6 +15,7 @@
 | `videos.json` | 영상별 요약 |
 | `people.json`, `channels.json`, `stat.json` | 인물, 채널, 통계 |
 | `refs.json` | 연구와 통계 자료 출처 |
+| `*.en.json` | 위 자료의 영어 번역. 영어를 고를 때만 불러옵니다 |
 
 빌드 과정 없이 파일을 그대로 올리면 열립니다. 내 컴퓨터에서 볼 때는 이 폴더에서 `python3 -m http.server`를 실행한 뒤 `http://localhost:8000`을 엽니다.
 
