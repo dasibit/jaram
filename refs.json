@@ -46,5 +46,21 @@
 {"k":"real","t":"Dijkstra & Fleming (2023), Nature Communications 14:1627. 상상과 지각의 신호는 뇌에서 섞이며, 신호의 세기가 문턱을 넘는지로 현실을 가린다. 상상이 아주 생생하면 헷갈릴 수 있지만 평소에는 구분한다.","u":"https://www.nature.com/articles/s41467-023-37322-1","g":"c"},
 {"k":"compare","t":"Gerber, Wheeler & Suls (2018), A social comparison theory meta-analysis 60+ years on, Psychological Bulletin 144(2). 사람들은 주로 자기보다 나은 쪽을 비교 상대로 골랐고, 비교한 뒤 자기 평가와 기분은 대체로 상대와 반대 방향으로 움직였다.","u":"https://doi.org/10.1037/bul0000127","g":"c"},
 {"k":"contagion","t":"Shalizi & Thomas (2011), Homophily and contagion are generically confounded, Sociological Methods & Research 40(2). 관찰 자료만으로는 닮은 사람끼리 모인 것인지 서로 영향을 준 것인지 가려내기 어렵다.","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3328971","g":"c"},
-{"k":"miss","t":"유니버시티 칼리지 런던의 습관 연구를 소개한 글. 새 행동을 한 번 빠뜨려도 습관이 되는 속도에는 큰 영향이 없었다.","u":"https://scienceblog.com/?p=605335","g":"c"}
+{"k":"miss","t":"유니버시티 칼리지 런던의 습관 연구를 소개한 글. 새 행동을 한 번 빠뜨려도 습관이 되는 속도에는 큰 영향이 없었다.","u":"https://scienceblog.com/?p=605335","g":"c"},
+{"k":"mind","t":"Barnes 외 (2023), Trial of the MIND Diet for Prevention of Cognitive Decline in Older Persons, NEJM 389(7). 치매 가족력이 있는 65세 이상 604명을 3년 동안 살핀 무작위 시험. MIND 식단을 한 쪽과 열량만 조금 줄인 쪽의 인지 변화에 유의한 차이가 없었다.","u":"https://pubmed.ncbi.nlm.nih.gov/37466280/","g":"c"},
+{"k":"exdep","t":"Noetel 외 (2024), Effect of exercise for depression, BMJ 384:e075847. 시험 218건, 우울증이 있는 14,170명을 모은 분석. 걷기와 조깅, 요가, 근력운동 등에서 우울 증상이 줄었다. 심리치료와 약물치료에 더해 고려할 수 있다고 정리했다.","u":"https://www.eurekalert.org/news-releases/1034295","g":"c"},
+{"k":"exdep2","t":"같은 연구의 근거 수준. 비뚤림 위험이 낮은 시험은 한 건뿐이었고, 결과의 확실성은 걷기와 조깅이 낮음, 나머지 운동은 매우 낮음으로 평가됐다.","u":"https://researchers.mq.edu.au/en/publications/effect-of-exercise-for-depression-systematic-review-and-network-m/","g":"c"},
+{"k":"test","t":"Roediger & Karpicke (2006), Test-enhanced learning, Psychological Science 17(3). 5분 뒤 시험에서는 되풀이해 읽은 쪽이 나았지만, 이틀 뒤와 일주일 뒤에는 스스로 떠올려 본 쪽이 훨씬 많이 기억했다. 되풀이해 읽은 쪽은 자신감만 더 높았다.","u":"https://pubmed.ncbi.nlm.nih.gov/16507066/","g":"c"},
+{"k":"upf","t":"Hall 외 (2019), Cell Metabolism 30(1). 성인 20명이 병원에 머물며 두 식단을 2주씩 먹은 무작위 시험. 초가공식품을 먹을 때 하루 약 508kcal를 더 먹었고 몸무게가 평균 0.9kg 늘었다.","u":"https://pubmed.ncbi.nlm.nih.gov/31105044/","g":"c"},
+{"k":"langer","t":"JSTOR Daily. 랭어는 1959년처럼 꾸민 집에서 한 실험을 동료 평가 학술지에 낸 적이 없다. 결과는 책의 한 장과 대중서로 알려졌다.","u":"https://daily.jstor.org/is-age-really-just-number","g":"c"},
+{"k":"glym","t":"Miao 외 (2024), Brain clearance is reduced during sleep and anesthesia, Nature Neuroscience 27. 쥐 실험에서 뇌의 물질 배출이 잠잘 때 오히려 줄었다고 보고했다.","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11156584","g":"c"},
+{"k":"glym2","t":"위 연구에 대한 반론(2025). 측정 방법에 문제가 있어 잠잘 때 배출이 줄어든다는 결론을 뒷받침하지 못한다고 지적한다. 논쟁은 이어지고 있다.","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12340669","g":"c"},
+{"k":"sleep7","t":"미국수면의학회와 수면연구학회 합의문(2015). 18~60세 성인은 꾸준히 7시간 이상 자는 것이 좋다. 7시간보다 적게 자는 것은 비만, 당뇨, 고혈압, 우울 등 나쁜 건강 결과와 함께 나타난다.","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/","g":"c"},
+{"k":"distance","t":"Kross 외 (2014), Self-talk as a regulatory mechanism, Journal of Personality and Social Psychology 106(2). 나를 \"나\" 대신 내 이름으로 부르며 돌아보면 나와 거리를 두게 되고, 사람들 앞에 서는 스트레스를 더 잘 다루었다.","u":"https://pubmed.ncbi.nlm.nih.gov/24467424/","g":"c"},
+{"k":"hand","t":"Van der Weel & Van der Meer (2024), Frontiers in Psychology 14:1219945. 대학생 36명의 뇌파에서 손으로 쓸 때 뇌 영역 사이의 연결이 자판을 칠 때보다 넓게 나타났다.","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10853352/","g":"c"},
+{"k":"hand2","t":"Pinet & Longcamp (2025), 같은 학술지의 논평. 이 실험은 학습을 재지 않았고 자판 조건도 자연스럽지 않아, 손글씨가 학습을 돕는다는 결론은 조심스럽게 보아야 한다고 지적한다.","u":"https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1517235/full","g":"c"},
+{"k":"hrmax","t":"Tanaka 외 (2001), Age-predicted maximal heart rate revisited, Journal of the American College of Cardiology 37(1). 건강한 성인의 최대 심박수는 208 - 0.7 × 나이에 더 가까웠다.","u":"https://pubmed.ncbi.nlm.nih.gov/11153730/","g":"c"},
+{"k":"hrmax2","t":"PLOS ONE에 실린 비교 연구. 나이로 어림한 최대 심박수는 실제 값과 흔히 분당 11~12회 안팎까지 벌어진다.","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3935487","g":"c"},
+{"k":"whoact","t":"세계보건기구 신체활동 지침(2020). 18~64세 성인은 큰 근육을 모두 쓰는 근력운동을 일주일에 이틀 이상 할 것을 유산소 운동과 함께 권한다.","u":"https://www.ncbi.nlm.nih.gov/books/NBK566048/","g":"c"},
+{"k":"advance","t":"보건복지부. 19세 이상이면 누구나 지정된 등록기관에서 상담한 뒤 사전연명의료의향서를 쓸 수 있고, 언제든지 바꾸거나 철회할 수 있다.","u":"https://mohw.go.kr/menu.es?mid=a10703040200","g":"c"}
 ]
