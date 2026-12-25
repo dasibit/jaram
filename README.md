@@ -13,6 +13,7 @@
 | `index.html`, `style.css`, `app.js` | 화면 |
 | `book.json` | 책 본문과 사실 확인 |
 | `videos.json` | 영상별 요약 |
+| `books.json` | 책 정리: 『불변의 법칙』, 『퓨처 셀프』 |
 | `people.json`, `channels.json`, `stat.json` | 인물, 채널, 통계 |
 | `refs.json` | 연구와 통계 자료 출처 |
 | `*.en.json` | 위 자료의 영어 번역. 영어를 고를 때만 불러옵니다 |

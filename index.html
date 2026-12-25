@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>자람 서재</title>
-<meta name="claude:search" content="동기부여·자기계발 유튜브 채널의 영상을 요약하고 분석해 한 권으로 엮은 한국어 웹 서재입니다. 동기부여학과, 짧은명언 AWAKE, 하와이 대저택, 스터디언의 영상 2,023편을 담았습니다. 32개 장을 읽고, 주석과 상호 링크를 따라가고, 채널을 비교하고, 영상 사전에서 영상을 찾고, 30일 실천 계획을 표시합니다. 화면 위쪽 단추로 한국어와 영어를 바꿉니다. Also in English: all 32 chapters and every video summary, with a language switch in the top bar.">
+<meta name="claude:search" content="동기부여·자기계발 유튜브 채널의 영상을 요약하고 분석해 한 권으로 엮은 한국어 웹 서재입니다. 동기부여학과, 짧은명언 AWAKE, 하와이 대저택, 스터디언의 영상 2,023편을 담았습니다. 32개 장을 읽고, 주석과 상호 링크를 따라가고, 채널을 비교하고, 영상 사전에서 영상을 찾고, 30일 실천 계획을 표시합니다. 책 메뉴에는 『불변의 법칙』(Same as Ever)과 『퓨처 셀프』(Be Your Future Self Now)를 핵심, 사실 확인, 7일 실천으로 정리했습니다. 위쪽 단추로 한국어와 영어를 바꿉니다. Also in English: all chapters, book digests and video summaries, with a language switch in the top bar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=3b5d5c96">
+<link rel="stylesheet" href="style.css?v=ab9f9328">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
 <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.4-3.4 2.6-5 5.5-5s5.1 1.6 5.5 5M15.5 5.8a3 3 0 0 1 0 5.5M17 14.3c2 .5 3.3 2 3.6 4.7"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-2.8 7.3-7 9-4.2-1.7-7-4.7-7-9V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></symbol>
@@ -97,6 +98,8 @@
   <section class="card c-quick"><h2><svg class="i"><use href="#i-flag"/></svg><span data-en="Shortcuts">바로 가기</span></h2><div id="quick"></div></section>
   <section class="card c-proj"><h2><svg class="i"><use href="#i-list"/></svg><span id="projT">먼저 읽을 장</span><a class="more" href="#contents" data-en="Contents">목차 보기</a></h2><div id="proj"></div></section>
 
+  <section class="card c-bks"><h2><svg class="i"><use href="#i-book"/></svg><span data-en="Books, one at a time">한 권씩 깊게 읽는 책</span><a class="more" href="#books" data-en="See both">모두 보기</a></h2><div id="hbks" class="bks"></div></section>
+
   <div class="rail">
   <section class="card c-cal"><h2><svg class="i"><use href="#i-plan"/></svg><span data-en="When videos were posted">영상이 올라온 날</span></h2><div id="cal"></div></section>
   <section class="card c-todo"><h2><svg class="i"><use href="#i-check"/></svg><span data-en="Today's practice">오늘의 실천</span><a class="more" href="#plan" data-en="30-day plan">30일 계획</a></h2><div id="todo"></div></section>
@@ -118,13 +121,13 @@
 </div>
 <div id="view" hidden></div>
 </main>
-<footer class="foot" data-en="An unofficial digest written from the public videos of the YouTube channels Motivation Class (동기부여학과), AWAKE (짧은명언:AWAKE), Hawaii's Palace (하와이 대저택) and Studian (스터디언). Income and effects in the videos are the speakers' claims.">유튜브 채널 동기부여학과, 짧은명언:AWAKE, 하와이 대저택, 스터디언의 공개 영상을 읽고 쓴 비공식 정리본입니다. 영상 속 수입과 효과는 말한 사람의 주장입니다.</footer>
+<footer class="foot" data-en="An unofficial digest written from the public videos of the YouTube channels Motivation Class (동기부여학과), AWAKE (짧은명언:AWAKE), Hawaii's Palace (하와이 대저택) and Studian (스터디언). Income and effects in the videos are the speakers' claims. Videos and sources used for the books are listed at the end of each one.">유튜브 채널 동기부여학과, 짧은명언:AWAKE, 하와이 대저택, 스터디언의 공개 영상을 읽고 쓴 비공식 정리본입니다. 영상 속 수입과 효과는 말한 사람의 주장입니다. 책 정리에 쓴 영상과 자료는 각 책의 아래쪽에 적었습니다.</footer>
 </div>
 </div>
 
 <div id="pop" class="pop" role="dialog" aria-label="자세히 보기" data-en-al="Details" hidden></div>
 <a id="back" class="back" hidden></a>
 <div id="tip" class="tip" hidden></div>
-<script src="app.js?v=5fc86032"></script>
+<script src="app.js?v=d9ae46be"></script>
 </body>
 </html>
