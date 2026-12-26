@@ -172,7 +172,7 @@ function drawHome() {
   $('#time').innerHTML = `<div class="tm"><div><b>${L(`${Math.floor(tot / 60)}시간 ${tot % 60}분`, `${Math.floor(tot / 60)}h ${tot % 60}m`)}</b><small>${L('1분에 500자 기준', 'at 220 words a minute')}</small><span class="bar"><i style="width:${rd / tot * 100}%"></i></span><small>${rd ? L(`약 ${Math.round(rd)}분 읽음`, `about ${Math.round(rd)} min read`) : L('아직 읽기 전', 'Not started')}</small></div><ul>${pm.slice(1, 11).map(([n, cs]) => `<li><a href="#ch${cs[0].n}"><i class="dot" style="background:${P[n].c}"></i><span>${T(n)}</span><small>${L(`${cs.length}장 · ${cs.reduce((a, c) => a + c.min, 0)}분`, `${cs.reduce((a, c) => a + c.min, 0)} min`)}</small></a></li>`).join('')}</ul></div>`;
   const g = (l, a, b, c, h) => `<a class="gl" href="${h}" style="display:block"><div>${l}<span>${a} / ${b}</span></div><span class="bar"><i style="width:${a / b * 100}%;background:${c}"></i></span></a>`;
   $('#goal').innerHTML = g(L(B.length + '장 읽기', `Read ${B.length} chapters`), done, B.length, 'var(--g)', '#contents') + g(L('실천 항목', 'Practice items'), todos.filter(isDone).length, todos.length, 'var(--b)', '#plan') + g(L('30일 계획', '30-day plan'), Object.values(mem.plan).filter(Boolean).length, 30, 'var(--o)', '#plan') + `<p class="cap">${L('기록은 이 브라우저에만 저장됩니다.', 'Your progress is saved only in this browser.')}</p>`;
-  $('#docs').innerHTML = [['channels', 'chan', 'g', L('채널', 'Channels'), L('여섯 채널 비교와 소개', 'The six, side by side')], ['videos', 'play', 'v', L('영상 사전', 'Video index'), L(V.length.toLocaleString() + '편 요약과 관련 장', V.length.toLocaleString() + ' summaries')], ['checks', 'check', 'b', L('사실 확인', 'Fact checks'), L(`주장 ${nC}건의 근거`, `Evidence for ${nC} claims`)], ['people', 'people', 'p', L('인물', 'People'), L(`${PP.length}명(팀)이 나온 영상`, `Videos of ${PP.length} people`)], ['notes', 'note', 'o', L('주석과 출처', 'Notes and sources'), L(`연구 자료 ${Object.keys(R).length}건`, `${Object.keys(R).length} studies and data`)]].map(d => `<a class="dc" href="#${d[0]}"><i style="background:var(--${d[2]}s)">${ic(d[1])}</i><span><b>${d[3]}</b><small>${d[4]}</small></span></a>`).join('');
+  $('#docs').innerHTML = [['channels', 'chan', 'g', L('채널', 'Channels'), L('여섯 채널 비교와 소개', 'The six, side by side')], ['videos', 'play', 'v', L('영상 사전', 'Video index'), L(V.length.toLocaleString() + '편 요약과 관련 장', V.length.toLocaleString() + ' summaries')], ['checks', 'check', 'b', L('사실 확인', 'Fact checks'), L(`주장 ${nC}건의 근거`, `Evidence for ${nC} claims`)], ['people', 'people', 'p', L('인물', 'People'), L(`${PP.length}명(팀)이 나온 영상`, `Videos of ${PP.length} people`)], ['notes', 'note', 'o', L('주석과 출처', 'Notes and sources'), L(`연구 자료 ${Object.keys(R).length}건`, `${Object.keys(R).length} studies and data`)], ['nlp/', 'talk', 'g', L('NLP 기법', 'NLP techniques'), L('24가지 그림 안내서', '24, illustrated, in Korean')]].map(d => `<a class="dc" href="${to(d[0])}"><i style="background:var(--${d[2]}s)">${ic(d[1])}</i><span><b>${d[3]}</b><small>${d[4]}</small></span></a>`).join('');
   area();
 }
 $('#chs').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (!b) return; mem.ch = b.dataset.ch; ST = SS[mem.ch]; cd = null; save(); drawHome(); cal(); $(`#chs [data-ch="${mem.ch}"]`).focus({ preventScroll: true }); });
@@ -389,7 +389,9 @@ function vChannels() {
 
 /* 길 찾기 */
 const pos = {}; let cur = null, linked = false, ret = null, first = true;
-const NAV = [['home', 'home', '홈', 'Home'], ['contents', 'list', '목차', 'Contents', 41], ['books', 'book', '책', 'Books', 4], ['channels', 'chan', '채널', 'Channels', 6], ['videos', 'play', '영상 사전', 'Videos', '2,684'], ['people', 'people', '인물', 'People'], ['checks', 'check', '사실 확인', 'Fact checks'], ['plan', 'plan', '실천 계획', '30-day plan'], ['notes', 'note', '주석과 출처', 'Sources']];
+/* 빗금으로 끝나면 따로 만든 페이지, 아니면 이 화면 안의 주소 */
+const to = r => r.endsWith('/') ? r : '#' + r;
+const NAV = [['home', 'home', '홈', 'Home'], ['contents', 'list', '목차', 'Contents', 41], ['books', 'book', '책', 'Books', 4], ['nlp/', 'talk', 'NLP 기법', 'NLP (Korean)', 24], ['channels', 'chan', '채널', 'Channels', 6], ['videos', 'play', '영상 사전', 'Videos', '2,684'], ['people', 'people', '인물', 'People'], ['checks', 'check', '사실 확인', 'Fact checks'], ['plan', 'plan', '실천 계획', '30-day plan'], ['notes', 'note', '주석과 출처', 'Sources']];
 function route() {
   const h = location.hash.slice(1) || 'home', m = h.match(/^ch(\d+)(?:-(\d+))?$/), bm = h.match(/^book-([a-z]+)(?:-(\d+|fact|ask|voice))?$/), link = linked; linked = false; closePop(); closeSide();
   let nav = h, html = null, after = null, jump = null;
@@ -524,7 +526,7 @@ const lb = $('#langBtn');
 function words() {
   document.documentElement.lang = L('ko', 'en');
   for (const [a, f] of [['data-en', (e, s) => { e.textContent = s; }], ['data-en-ph', (e, s) => { e.placeholder = s; }], ['data-en-al', (e, s) => e.setAttribute('aria-label', s)]]) $$(`[${a}]`).forEach(e => { const k = '_' + a; e[k] ??= a === 'data-en' ? e.textContent : a === 'data-en-ph' ? e.placeholder : e.getAttribute('aria-label'); f(e, L(e[k], e.getAttribute(a))); });
-  $('#nav').innerHTML = NAV.map(n => `<a href="#${n[0]}" data-nav="${n[0]}">${ic(n[1])}${L(n[2], n[3])}${n[4] ? `<span>${n[4]}</span>` : ''}</a>`).join('');
+  $('#nav').innerHTML = NAV.map(n => `<a href="${to(n[0])}" data-nav="${n[0]}">${ic(n[1])}${L(n[2], n[3])}${n[4] ? `<span>${n[4]}</span>` : ''}</a>`).join('');
   $('#askChips').innerHTML = L(CHIPS, CHIPSE).map(c => `<button type="button">${c}</button>`).join(''); $('#askOut').innerHTML = ''; $('#askQ').value = '';
   lb.setAttribute('aria-label', L('Switch to English', '한국어로 바꾸기')); lb.lang = L('en', 'ko'); spines();
 }

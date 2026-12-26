@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NLP 기법 그림 안내서 · 자람 서재</title>
+<meta name="description" content="신경언어프로그래밍(NLP) 기법 24가지를 쉬운 비유, 그림, 대화 예시, 연구 근거로 풀어 쓴 안내서">
+<meta name="claude:search" content="신경언어프로그래밍(NLP) 기법 24가지를 쉬운 비유, 그림, 대화 예시, 연구 차트, 1분 연습으로 설명하는 한국어 안내서. 관계와 대화, 언어, 감정과 상태, 습관과 변화, 목표와 관점 다섯 묶음을 위쪽 메뉴로 오간다. 노란 바탕에 파란 사람과 빨간 사람이 마주 앉은 그림으로 시작한다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1a22);--ink:light-dark(#1d1b26,#f3f1ec);--soft:light-dark(#5d5a68,#b9b5c4);--line:light-dark(#dcdae2,#3d3a4a);
+--sun:light-dark(#ffd43b,#51420a);--sun2:light-dark(#fff3c4,#332b10);--panel:light-dark(#f4f3f7,#262431);
+--me:light-dark(#2f5be0,#7f9ffb);--me2:light-dark(#1f42b3,#5a7ee6);--you:light-dark(#ee5a3c,#ff8f75);--you2:light-dark(#c43f24,#dd6a50);
+--gray:light-dark(#a5a2b1,#77738a);--try:light-dark(#22357f,#26325f);--wood:light-dark(#b9814f,#7d5633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}@media(min-width:900px){html{scroll-padding-top:120px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:22px;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}p:last-child{margin-bottom:0}
+small,.src{font-size:14px;line-height:1.55;color:var(--soft)}
+.src{margin-top:12px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+svg{display:block;width:100%;height:auto}
+figure{margin:0}
+/* hero */
+.hero{background:var(--sun);padding-top:clamp(28px,5vw,56px);overflow:hidden}
+.hero .wrap{display:grid;gap:20px}
+.hero p{font-size:18px}
+.scene{max-width:760px;margin:auto;width:100%}
+.says{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-bottom:6px}
+.bub{background:var(--bg);border-radius:20px;padding:12px 16px;font-weight:500;line-height:1.45;position:relative}
+.bub::after{content:"";position:absolute;bottom:-10px;left:36%;border:10px solid transparent;border-top-color:var(--bg);border-bottom:0}
+.bub b{display:block;font-size:14px}
+.bub.me b{color:var(--me)}.bub.you b{color:var(--you2)}
+:root[data-theme=dark] .bub.you b{color:var(--you)}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}.hero .txt{padding-bottom:64px}}
+/* nav */
+nav{background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 10px;min-height:44px;text-decoration:none;font-size:15px;font-weight:500}
+nav a:hover{text-decoration:underline}nav .up{color:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav a[aria-current]{background:var(--ink);color:var(--bg);border-radius:10px}
+#nv1{padding-block:6px}nav .sub{border-top:1px solid var(--line)}nav [hidden]{display:none}
+.gh{background:var(--sun)}.gh .wrap{padding-block:clamp(24px,4vw,48px)}.gh p{margin-top:8px;font-size:18px}
+[data-view][hidden]{display:none}
+.ogh{margin:34px 0 8px}.next{margin-top:26px;text-align:end;max-width:none}.next a{display:inline-block;padding:10px 0;font-weight:700;text-underline-offset:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}.pair b,.pair small{display:block}.pair b{margin-top:6px}
+.quote{font-size:20px;font-weight:700;background:var(--bg);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+.taps{display:flex;flex-wrap:wrap;gap:8px}.taps button{padding:8px 12px;font-size:15px}
+.tp{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:12px;min-height:6.2em;max-width:none}.tp small{display:block;margin-top:6px}
+.pyr .taps{flex-direction:column;align-items:center;gap:4px}.pyr .taps button{text-align:center}
+.stat{font-family:Jua,sans-serif;font-size:64px;line-height:1.1;color:var(--me);margin:6px 0 10px}.stat small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:15px}
+.tv{background:#3a3560;border-radius:16px;padding:14px;height:250px;display:grid;place-items:center;overflow:hidden}.tv svg{width:200px;height:auto}
+.tv .s{transform:scale(.36)}.tv .g{filter:grayscale(1)}.tv .b{filter:blur(4px) opacity(.7)}.tv .g.b{filter:grayscale(1) blur(4px) opacity(.7)}
+.sw{position:relative;aspect-ratio:200/130;border-radius:14px;overflow:hidden;background:#fff}.sw div{position:absolute;inset:0}.sw .pb{transform:scale(.28);transform-origin:96% 94%;outline:6px solid #fff}
+.sw.on .pb{transform:none;outline:0}.sw.on .pa{transform:scale(.1);transform-origin:0 100%;opacity:.4}.sw.off div{opacity:0}
+@media(prefers-reduced-motion:no-preference){.sw div,.tv svg,#tw{transition:transform .35s,opacity .35s}}
+/* bands */
+section{padding-block:clamp(36px,6vw,72px);border-bottom:1px solid var(--line)}
+.two{display:grid;gap:clamp(20px,3vw,40px)}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.over{list-style:none;margin:0;padding:0}
+.over li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:12px 0;border-top:1px solid var(--line)}
+.over li:last-child{border-bottom:1px solid var(--line)}
+.over .no,.head .no{font-family:Jua,sans-serif;color:var(--me)}
+.over .no{font-size:22px;line-height:1.3}
+.over a{font-weight:700;text-underline-offset:3px}
+.over span{display:block}
+.over .tag{font-size:15px;color:var(--soft)}
+@media(min-width:820px){.over li{grid-template-columns:34px minmax(0,4fr) minmax(0,7fr) minmax(0,5fr);align-items:baseline}}
+@media(max-width:819px){.over li>*:nth-child(n+3){grid-column:2}}
+.head{display:flex;gap:16px;align-items:baseline;margin-bottom:22px}
+.head .no{font-size:clamp(48px,8vw,80px);line-height:.9;flex:none;white-space:nowrap}
+.head p{font-size:19px;margin-top:6px}
+.easy{background:var(--sun);border-radius:20px;padding:22px 24px;margin-bottom:clamp(20px,3vw,36px)}
+.easy p{font-size:19px;line-height:1.7;max-width:84ch}
+.fig{background:var(--panel);border-radius:20px;padding:18px;align-self:start}
+.fig figcaption{font-size:14px;line-height:1.55;color:var(--soft);margin-top:12px}
+ol.do{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.do li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;margin-bottom:14px}
+ol.do li::before{content:counter(s);align-self:start;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:Jua,sans-serif;font-size:18px}
+ol.do b{display:block}
+.row{margin-top:clamp(24px,4vw,44px)}
+/* chat */
+.chat{display:grid;gap:8px;margin-bottom:22px}
+.chat h4{margin:0;font-size:16px}
+.chat p{margin:0;padding:10px 15px;border-radius:18px;max-width:88%;line-height:1.5}
+.chat .q{background:color-mix(in srgb,var(--you) 20%,var(--bg));border-bottom-left-radius:4px;justify-self:start}
+.chat .n,.chat .y{justify-self:end;border-bottom-right-radius:4px}
+.chat .n{border:1.5px solid var(--gray);color:var(--soft)}
+.chat .y{background:color-mix(in srgb,var(--me) 20%,var(--bg))}
+.chat p b{display:block;font-size:14px}
+.chat{align-content:start}
+.chat .why{padding:2px 0 0;max-width:none;font-size:15px;line-height:1.55;color:var(--soft)}
+.chat .why::before{content:"왜 좋을까요? ";font-weight:700;color:var(--ink)}
+.exs{display:grid;gap:26px clamp(20px,2.6vw,32px)}.exs .chat{margin:0}
+@media(min-width:640px){.exs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){.exs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.long{display:grid;gap:20px;background:var(--panel);border-radius:20px;padding:22px;margin:30px 0 clamp(24px,4vw,44px)}.long .chat{margin:0}
+@media(min-width:760px){.long{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px}}
+.easy .eg{margin-top:14px;padding-top:14px;border-top:2px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+/* evidence */
+.ev{display:grid;gap:clamp(18px,3vw,40px);border-top:3px solid var(--ink);padding-top:20px}
+@media(min-width:820px){.ev{grid-template-columns:1fr 1fr}}
+.verdict{font-weight:700}
+.chart h4{margin:0 0 4px;font-size:17px;line-height:1.4}
+.chart>small{display:block;margin-bottom:14px}
+.b{margin-bottom:12px}
+.b span{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.5}
+.b span b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.b i{display:block;height:16px;border-bottom:1px solid var(--line);position:relative}
+.b i::before{content:"";display:block;width:var(--w);height:15px;border-radius:0 4px 0 0;background:var(--gray)}
+.b.hi i::before{background:var(--me)}
+.b i[style*="--m"]::after{content:"";position:absolute;left:var(--m);top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.stack{display:flex;gap:2px;height:44px;margin-bottom:10px}
+.stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#fff}
+.key{list-style:none;margin:0;padding:0;font-size:15px}
+.key li{display:flex;gap:8px;align-items:center}.key i{width:14px;height:14px;flex:none}
+.watch{margin-top:22px;padding:14px 18px;border:2px solid var(--you);border-radius:14px}
+.watch b{color:light-dark(#b23417,#ff9c84)}
+/* practice */
+.try{background:var(--try);color:#fff;border-radius:20px;padding:24px;margin-top:clamp(24px,4vw,44px)}
+.try h3{color:#fff}.try p{max-width:70ch}
+button{font:inherit;font-weight:500;line-height:1.45;min-height:44px;padding:9px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:start;white-space:normal}
+button:hover{border-color:var(--me)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.opts{display:grid;gap:8px;margin:12px 0}
+.try .opts button{border-color:transparent}
+.opts button.ok{background:#d6f5dd;color:#0d3b1b}.opts button.no{background:#ffe0d8;color:#5c1a0a}
+.msg{min-height:3.4em;margin-top:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.seg button{text-align:center;padding-inline:6px}
+[aria-pressed=true]{background:var(--me)!important;border-color:var(--me)!important;color:light-dark(#fff,#14131b)!important}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.three b{display:block}.three small{display:block}
+.size{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:4px 10px;margin-top:6px}
+.sz{margin:14px 0 0;font-size:15px;font-weight:700;text-align:center}
+.size i{display:block;margin:auto;border-radius:50%;background:var(--me)}
+.big{width:40px;height:40px}.lil{width:16px;height:16px}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faces>div{position:relative}.faces b{display:block;text-align:center}
+.spot{position:absolute;min-height:0;padding:0;border:3px solid transparent;background:none;border-radius:16px}
+.spot:hover{border-color:var(--gray)}.spot.ok{border-color:var(--you)}
+.ch{display:grid;gap:12px}
+.ch div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.eyes{display:grid;grid-template-columns:1fr minmax(120px,1.3fr) 1fr;gap:8px;align-items:center}
+.eyes button{width:100%;text-align:center;padding-inline:4px;font-size:15px}
+.eyes .col{display:grid;gap:8px}
+.map{display:grid;gap:22px}
+@media(min-width:620px){.map{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.map{grid-template-columns:repeat(5,1fr)}}
+.map ol{margin:0;padding-left:1.9em}.map li{padding:3px 0}.map .later{color:var(--soft)}
+.refs{padding-left:1.4em;font-size:15px;line-height:1.65}.refs li{margin-bottom:8px}
+section:last-of-type{border:0}
+</style>
+</head>
+<body>
+
+<nav aria-label="묶음"><div class="wrap" id="nv1"><a href="../" class="up">← 자람 서재</a><a href="#start" data-g="home">처음</a><a href="#g1" data-g="g1">관계와 대화</a><a href="#g2" data-g="g2">언어</a><a href="#g3" data-g="g3">감정과 상태</a><a href="#g4" data-g="g4">습관과 변화</a><a href="#g5" data-g="g5">목표와 관점</a><a href="#refs" data-g="refs">출처</a></div><div class="wrap sub" data-sub="g1"><a href="#t1">1 라포</a><a href="#t2">2 미러링</a><a href="#t3">3 페이싱과 리딩</a><a href="#t4">4 감각 민감성</a><a href="#t5">5 표상체계</a><a href="#t6">6 눈동자 단서</a></div><div class="wrap sub" data-sub="g2"><a href="#t7">7 메타 모델</a><a href="#t8">8 밀턴 모델</a><a href="#t9">9 리프레이밍</a><a href="#t10">10 슬라이트 오브 마우스</a><a href="#t11">11 메타포</a></div><div class="wrap sub" data-sub="g3"><a href="#t12">12 앵커링</a><a href="#t13">13 앵커 붕괴</a><a href="#t14">14 탁월성의 원</a><a href="#t15">15 하위양식 바꾸기</a><a href="#t16">16 분리와 몰입</a><a href="#t17">17 공포증 빠른 치료</a></div><div class="wrap sub" data-sub="g4"><a href="#t18">18 스위시 패턴</a><a href="#t19">19 6단계 리프레이밍</a><a href="#t20">20 파트 통합</a><a href="#t21">21 타임라인</a></div><div class="wrap sub" data-sub="g5"><a href="#t22">22 목표 설정</a><a href="#t23">23 지각적 위치</a><a href="#t24">24 모델링과 신경논리 수준</a></div></nav>
+
+<header class="hero" data-view="home"><div class="wrap">
+<div class="txt">
+<h1>NLP 기법<br>그림 안내서</h1>
+<p style="margin-top:16px">사람과 잘 통하고, 내 마음을 다루는 연습이에요. 기법마다 쉬운 설명, 그림, 대화 예시 7개, 1분 연습이 있어요.</p>
+<p>대표 기법 <b>24가지</b>를 다섯 묶음에 담았어요. 연구에서 맞지 않은 내용은 맞지 않다고 적었어요.</p>
+</div>
+<div class="scene">
+<div class="says"><div class="bub you"><b>상대</b>요즘 잠을 잘 못 자요.</div><div class="bub me"><b>나</b>잠을 잘 못 주무시는군요. 언제부터 그러셨어요?</div></div>
+<svg id="hero" viewBox="0 0 640 262" role="img" aria-label="두 사람이 탁자에 마주 앉아 서로를 향해 몸을 기울이고 이야기하는 그림"></svg>
+</div>
+</div></header>
+
+
+
+<main>
+<div class="view" data-view="home">
+<section id="start"><div class="wrap">
+<h2>하나만 해 본다면 이것부터</h2>
+<p style="margin:12px 0 0">기법 24가지를 다섯 묶음으로 나눴어요. NLP에는 공식 목록이 없어서 단체마다 이름과 개수가 달라요. 오른쪽 글은 연구로 확인된 정도예요(● 확인됨, ◐ 일부만 확인됨, ○ 확인되지 않음).</p>
+<h3 class="ogh"><a href="#g1">관계와 대화</a></h3>
+<ol class="over">
+<li><span class="no">1</span><a href="#t1">라포</a><span>상대 말에 이어지는 질문을 하나 더 하기</span><span class="tag">● 도움이 된다는 연구가 있음</span></li>
+<li><span class="no">2</span><a href="#t2">미러링</a><span>말 속도만 상대와 비슷하게 맞추기</span><span class="tag">◐ 연구 결과가 엇갈림</span></li>
+<li><span class="no">3</span><a href="#t3">페이싱과 리딩</a><span>제안하기 전에 상대 말을 먼저 되짚기</span><span class="tag">◐ 되짚기만 일부 확인됨</span></li>
+<li><span class="no">4</span><a href="#t4">감각 민감성</a><span>달라진 점이 보이면 짐작하지 말고 묻기</span><span class="tag">◐ 짐작은 약하고 묻기는 정확함</span></li>
+<li><span class="no">5</span><a href="#t5">표상체계</a><span>그림, 말, 체험을 섞어서 설명하기</span><span class="tag">○ 사람을 유형으로 나누는 것은 확인 안 됨</span></li>
+<li><span class="no">6</span><a href="#t6">눈동자 단서</a><span>눈으로 읽지 말고 생각할 시간 주기</span><span class="tag">○ 실험에서 맞지 않음</span></li>
+</ol>
+<h3 class="ogh"><a href="#g2">언어</a></h3>
+<ol class="over">
+<li><span class="no">7</span><a href="#t7">메타 모델</a><span>“항상”, “다들” 같은 말이 나오면 하나만 되묻기</span><span class="tag">◐ 되묻기는 쓸모 있지만 이 방식 자체는 검증이 부족함</span></li>
+<li><span class="no">8</span><a href="#t8">밀턴 모델</a><span>상대의 답을 정하지 말고 여백 있는 말로 묻기</span><span class="tag">◐ 누구에게나 맞는 말처럼 들리는 효과만 확인됨</span></li>
+<li><span class="no">9</span><a href="#t9">리프레이밍</a><span>“이 일이 쓸모 있는 때는 언제일까?” 묻기</span><span class="tag">● 다르게 보기가 감정에 도움이 된다는 연구가 많음</span></li>
+<li><span class="no">10</span><a href="#t10">슬라이트 오브 마우스</a><span>굳은 생각에 “안 그랬던 적은?” 하나만 묻기</span><span class="tag">○ 이 14가지를 시험한 연구는 찾지 못함</span></li>
+<li><span class="no">11</span><a href="#t11">메타포</a><span>어려운 말을 상대가 아는 물건에 빗대기</span><span class="tag">◐ 효과는 있지만 작음</span></li>
+</ol>
+<h3 class="ogh"><a href="#g3">감정과 상태</a></h3>
+<ol class="over">
+<li><span class="no">12</span><a href="#t12">앵커링</a><span>든든했던 순간을 떠올리며 같은 손동작 하기</span><span class="tag">○ 이 방식만 따로 확인한 연구는 부족함</span></li>
+<li><span class="no">13</span><a href="#t13">앵커 붕괴</a><span>불편한 장소에 좋은 경험을 하나씩 더하기</span><span class="tag">◐ 비슷한 방법의 결과가 엇갈림</span></li>
+<li><span class="no">14</span><a href="#t14">탁월성의 원</a><span>중요한 일 전에 한 걸음 들어가는 의식 만들기</span><span class="tag">◐ 짧은 의식이 긴장을 줄인 실험이 있음</span></li>
+<li><span class="no">15</span><a href="#t15">하위양식 바꾸기</a><span>거슬리는 장면을 작게, 멀리 보내기</span><span class="tag">◐ 멀리 보내면 약해진다는 작은 실험이 있음</span></li>
+<li><span class="no">16</span><a href="#t16">분리와 몰입</a><span>힘든 일은 벽에 붙은 파리의 눈으로 돌아보기</span><span class="tag">● 한 걸음 떨어져 보기는 연구가 꽤 있음</span></li>
+<li><span class="no">17</span><a href="#t17">공포증 빠른 치료</a><span>혼자 하지 말고 전문가에게 방법을 물어보기</span><span class="tag">◐ 작은 시험에서 가능성, 표준 치료는 아님</span></li>
+</ol>
+<h3 class="ogh"><a href="#g4">습관과 변화</a></h3>
+<ol class="over">
+<li><span class="no">18</span><a href="#t18">스위시 패턴</a><span>“~하면 ~한다” 계획을 한 줄 쓰기</span><span class="tag">○ 이 방식을 확인한 연구는 찾지 못함</span></li>
+<li><span class="no">19</span><a href="#t19">6단계 리프레이밍</a><span>“이 버릇이 나에게 무엇을 해 주지?” 묻기</span><span class="tag">◐ 대신할 행동 찾기는 확인됨, 6단계 전체는 아님</span></li>
+<li><span class="no">20</span><a href="#t20">파트 통합</a><span>“둘 다 바라는 건 뭐지?”를 종이에 쓰기</span><span class="tag">◐ 비슷한 대화법에 작은 연구가 있음</span></li>
+<li><span class="no">21</span><a href="#t21">타임라인</a><span>1년 뒤의 나에게서 짧은 편지 받기</span><span class="tag">◐ 미래의 나를 떠올리기에는 연구가 있음</span></li>
+</ol>
+<h3 class="ogh"><a href="#g5">목표와 관점</a></h3>
+<ol class="over">
+<li><span class="no">22</span><a href="#t22">목표 설정</a><span>목표 옆에 “언제, 어디서, 얼마나” 적기</span><span class="tag">● 진행을 기록하면 더 잘 이룬다는 연구가 많음</span></li>
+<li><span class="no">23</span><a href="#t23">지각적 위치</a><span>다툰 뒤 “지나가던 사람이 봤다면?” 묻기</span><span class="tag">● 제삼자의 눈으로 보기는 부부 연구가 있음</span></li>
+<li><span class="no">24</span><a href="#t24">모델링과 신경논리 수준</a><span>잘하는 사람에게 “시작할 때 뭐부터 해요?” 묻기</span><span class="tag">◐ 보고 따라 하기는 확인됨, 수준 이론은 근거 약함</span></li>
+</ol>
+
+
+<div class="two row">
+<div>
+<h3>NLP가 뭐예요?</h3>
+<p>신경언어프로그래밍(Neuro-Linguistic Programming)의 줄임말이에요. AI에서 말하는 자연어 처리와는 이름만 같고 다른 분야예요.</p>
+<p>1970년대에 미국의 리처드 밴들러와 존 그린더가 만들었어요. 상담을 잘하는 사람들이 어떻게 말하는지 관찰하고, 누구나 따라 할 수 있게 정리하려고 했어요.</p>
+<h3 style="margin-top:24px">쓰기 전에 하는 약속</h3>
+<p>상대를 <b>이해하려고</b> 써요. 몰래 마음을 움직이려고 쓰면 들켰을 때 믿음을 잃어요. 이렇게 물어보면 쉬워요. “내가 지금 뭘 하는지 상대에게 말해도 괜찮을까?”</p>
+<p>이 안내서는 심리 치료를 대신하지 않아요. 마음이 오래 힘들다면 병원이나 상담 기관을 찾아 주세요.</p>
+</div>
+<div class="chart">
+<h4>NLP를 시험한 연구 44편 중 27편은 NLP의 주장과 맞지 않았어요</h4>
+<small>연구 편수, 1987년에 나온 정리 논문 기준</small>
+<div class="stack" role="img" aria-label="지지 6편, 일부 지지 11편, 지지하지 않음 27편"><i style="flex:6;background:#2f5be0">6</i><i style="flex:11;background:#8a5fc4">11</i><i style="flex:27;background:#c43f24">27</i></div>
+<ul class="key"><li><i style="background:#2f5be0"></i>NLP의 주장을 지지함: 6편</li><li><i style="background:#8a5fc4"></i>일부만 지지함: 11편</li><li><i style="background:#c43f24"></i>지지하지 않음: 27편</li></ul>
+<p class="src">Sharpley(1987)의 집계를 Witkowski 논문에서 확인했어요. 2012년에 건강 효과를 다룬 실험 10편을 모은 검토도 “효과가 있다는 증거가 거의 없다”고 했어요. 다만 연구가 적고 질이 낮아서이지, 효과가 없다고 증명된 것은 아니라고 덧붙였어요.</p>
+</div>
+</div>
+</div></section>
+
+</div>
+<div class="view" id="g1" data-view="g1">
+<div class="gh"><div class="wrap"><h1>관계와 대화</h1><p>상대와 편하게 이어지고, 잘 알아차리는 법</p></div></div>
+<section id="t1"><div class="wrap">
+<div class="head"><span class="no">1</span><div><h2>라포</h2><p>서로 마음 편히 말할 수 있는 상태</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>와이파이가 끊기면 아무리 재미있는 영상도 안 열리죠. 대화도 같아요. 마음이 연결되지 않으면 좋은 말도 들리지 않아요. 그 <b>연결</b>이 라포예요. 그래서 하고 싶은 말보다 연결이 먼저예요.</p><p class="eg"><b>예를 들면</b> 친구가 “나 오늘 혼났어”라고 하면 “왜?”부터 묻지 말고 “에고, 속상했겠다. 무슨 일이었어?”라고 해 보는 거예요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="three">
+<div><svg id="r1" viewBox="0 0 220 190" role="img" aria-label="두 사람이 서로를 향해 몸을 기울인 그림"></svg><b>관심</b><small>몸과 눈이 상대를 향함</small></div>
+<div><svg id="r2" viewBox="0 0 220 190" role="img" aria-label="두 사람이 웃으며 손을 펴고 있는 그림"></svg><b>긍정</b><small>웃음과 끄덕임</small></div>
+<div><svg id="r3" viewBox="0 0 220 190" role="img" aria-label="두 사람이 비슷한 자세로 앉은 그림"></svg><b>호흡</b><small>말과 움직임의 박자가 맞음</small></div>
+</div>
+<p class="sz">처음 만났을 때 중요한 것</p><div class="size"><i class="big"></i><i class="big"></i><i class="lil"></i></div>
+<p class="sz">친해진 뒤 중요한 것</p><div class="size"><i class="big"></i><i class="lil"></i><i class="big"></i></div>
+<figcaption>직접 그린 설명용 그림이에요. 라포를 이루는 세 가지와, 언제 무엇이 더 중요한지를 나타내요. 큰 원이 더 중요하다는 뜻이고 정확한 수치는 아니에요. Tickle-Degnen과 Rosenthal(1990)의 설명을 바탕으로 했어요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>휴대폰을 내려놓고 몸을 돌려요</b>“지금은 당신 차례예요”라는 신호가 돼요.</div></li>
+<li><div><b>상대의 마음을 한마디로 받아요</b>“속상했겠다”, “신났겠네”처럼 짧게요.</div></li>
+<li><div><b>방금 들은 말에서 질문을 하나 만들어요</b>주제를 바꾸지 말고 그 말을 더 파고들어요.</div></li>
+<li><div><b>대답이 끝나면 한 박자 쉬어요</b>상대가 더 말할 틈이 생겨요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>친구와</h4><p class="q">어제 발표 완전히 망쳤어.</p><p class="n"><b>아쉬운 답</b>나도 지난주에 망쳤는데!</p><p class="y"><b>연결되는 답</b>많이 속상했겠다. 어느 부분이 제일 마음에 걸려?</p><p class="why">내 이야기로 넘어가지 않고 친구의 마음에 머물렀어요.</p></div>
+<div class="chat"><h4>회사에서</h4><p class="q">배포가 또 실패했어요.</p><p class="n"><b>아쉬운 답</b>로그는 봤어요?</p><p class="y"><b>연결되는 답</b>또요? 힘 빠지겠네요. 이번엔 어디에서 멈췄어요?</p><p class="why">원인을 따지기 전에 힘든 마음을 먼저 알아줬어요.</p></div>
+<div class="chat"><h4>부모님과 통화할 때</h4><p class="q">요즘 무릎이 좀 아프네.</p><p class="n"><b>아쉬운 답</b>병원 가 보세요.</p><p class="y"><b>연결되는 답</b>많이 불편하시겠어요. 걸을 때 아프세요, 앉아 있을 때 아프세요?</p><p class="why">해결책을 던지기 전에 어떻게 아픈지 궁금해했어요.</p></div>
+<div class="chat"><h4>처음 만난 사람과</h4><p class="q">저는 주말마다 등산해요.</p><p class="n"><b>아쉬운 답</b>아, 네. 저는 게임해요.</p><p class="y"><b>연결되는 답</b>주말마다요? 정말 좋아하시나 봐요. 최근에 간 산 중에 어디가 제일 좋았어요?</p><p class="why">상대가 신나게 말할 수 있는 이야기를 이어 줬어요.</p></div>
+<div class="chat"><h4>문자로</h4><p class="q">나 시험 붙었어!!</p><p class="n"><b>아쉬운 답</b>ㅊㅋ</p><p class="y"><b>연결되는 답</b>우와 드디어!! 결과 보고 제일 먼저 뭐 했어?</p><p class="why">기쁜 일에도 연결이 필요해요. 함께 기뻐하고 더 물었어요.</p></div>
+<div class="chat"><h4>단골손님과</h4><p class="q">오늘은 좀 쌀쌀하네요.</p><p class="n"><b>아쉬운 답</b>네. 뭐 드려요?</p><p class="y"><b>연결되는 답</b>그러게요, 손 시리셨겠어요. 따뜻한 걸로 드릴까요?</p><p class="why">날씨 이야기 한마디도 이어받으면 연결이 돼요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>새로 온 동료와 점심 먹을 때</b></p><p>쉬어 준 덕분에 진짜 고민이 나왔어요. 모르는 말보다 물어보기 어려운 게 문제였어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">아직 모든 게 낯설어요.</p><p class="y"><b>1 몸 돌리기 · 2 마음 받기</b>(휴대폰을 뒤집어 놓고) 첫 주라 긴장되시겠어요.</p><p class="q">네, 특히 회의 때 모르는 말이 많아요.</p><p class="y"><b>3 이어지는 질문</b>어떤 말이 제일 헷갈렸어요?</p><p class="q">‘스프린트’요.</p><p class="y"><b>4 한 박자 쉬기</b>(바로 설명하지 않고 잠깐 기다린다)</p><p class="q">…사실 물어보기가 좀 민망했어요.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">● 이어지는 질문은 호감을 조금 높여요.</p>
+<p>처음 만난 사람들이 15분 동안 채팅한 실험이 있어요(398명). 질문을 많이 하라는 말을 들은 사람을 상대가 더 좋아했어요. 차이가 아주 크지는 않았어요.</p>
+<p>즉석 만남 행사에서도 <b>상대 말에 이어지는 질문</b>을 많이 한 사람이 다시 만나자는 답을 더 받았어요. 다른 종류의 질문은 관계가 없었어요.</p>
+<p class="src">Huang 외(2017)</p>
+</div><div class="watch" style="margin:0;align-self:start"><b>이건 조심하세요</b><p>질문만 줄줄이 하면 취조처럼 느껴져요. 질문 두 개에 내 이야기 하나쯤을 섞어 보세요. 이 비율은 연구 수치가 아니라 감을 잡기 위한 제안이에요.</p></div></div>
+<div class="try" data-quiz="t1"></div>
+<p class="next"><a href="#t2">다음: 2 미러링 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t2"><div class="wrap">
+<div class="head"><span class="no">2</span><div><h2>미러링</h2><p>상대의 자세나 말투를 살짝 닮게 하기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>친한 친구와 걸으면 어느새 <b>발걸음 속도</b>가 비슷해지죠. 미러링은 그 정도예요. 친구의 걸음걸이를 하나하나 흉내 내면 장난치는 줄 알고 기분이 상해요. 닮게 하되, 따라 하는 것처럼 보이지 않아야 해요.</p><p class="eg"><b>예를 들면</b> 할머니가 천천히 말씀하시면 나도 조금 천천히 말하는 거예요. 할머니의 목소리를 흉내 내는 게 아니고요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="seg" role="group" aria-label="따라 하는 정도"><button data-m="0">안 맞춤</button><button data-m="1" aria-pressed="true">살짝</button><button data-m="2">똑같이</button></div>
+<svg id="mir" class="p" viewBox="0 0 440 236" role="img" aria-label="왼쪽 상대의 자세를 오른쪽 내가 따라 하는 정도를 보여 주는 그림"></svg>
+<p id="mirT" aria-live="polite" style="margin-top:12px;min-height:5em"></p>
+<figcaption>위 단추를 눌러 비교해 보세요. 왼쪽 빨간 옷이 상대, 오른쪽 파란 옷이 나예요. 직접 그린 설명용 그림이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>하나만 골라요</b>말 속도, 목소리 크기, 앉은 자세 중 하나면 충분해요.</div></li>
+<li><div><b>2초쯤 늦게 맞춰요</b>바로 따라 하면 티가 나요.</div></li>
+<li><div><b>절반만 따라 해요</b>상대가 두 번 움직이면 한 번만 비슷하게 해요.</div></li>
+<li><div><b>상대의 낱말을 그대로 써요</b>상대가 “오류”라고 하면 나도 “버그” 대신 “오류”라고 해요.</div></li>
+</ol>
+<p class="src">2초와 절반은 Wessler 외(2024)의 실험에서 ‘살짝 따라 하기’로 정한 방식이에요.</p>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>가족과</h4><p class="q">(천천히, 작은 목소리로) 오늘 좀… 지치네.</p><p class="n"><b>아쉬운 답</b>(빠르고 크게) 왜! 무슨 일이야! 빨리 말해 봐!</p><p class="y"><b>맞춘 답</b>(천천히, 작게) 그랬구나… 오늘 길었지.</p><p class="why">말 속도와 크기를 맞추니 지친 사람이 이야기하기 편해요.</p></div>
+<div class="chat"><h4>고객과</h4><p class="q">화면이 하얗게 떠요.</p><p class="n"><b>아쉬운 답</b>렌더링 이슈인 것 같네요.</p><p class="y"><b>맞춘 답</b>화면이 하얗게 뜨는군요. 어느 단추를 누른 뒤였나요?</p><p class="why">고객이 쓴 말을 그대로 써서, 같은 문제를 말하는지 바로 알 수 있어요.</p></div>
+<div class="chat"><h4>아이와</h4><p class="q">(바닥에 앉아) 이거 봐, 개미야!</p><p class="n"><b>아쉬운 답</b>(서서 내려다보며) 어, 그래.</p><p class="y"><b>맞춘 답</b>(옆에 쪼그려 앉아) 와, 개미네! 어디로 가는 걸까?</p><p class="why">키를 낮춘 것만으로 같은 것을 함께 보게 됐어요.</p></div>
+<div class="chat"><h4>문자로</h4><p class="q">안녕하세요. 내일 회의 시간을 여쭙고자 연락드립니다.</p><p class="n"><b>아쉬운 답</b>ㅇㅇ 2시요 ㅋㅋ</p><p class="y"><b>맞춘 답</b>안녕하세요. 내일 회의는 오후 2시입니다.</p><p class="why">글에서는 말투와 길이가 자세를 대신해요.</p></div>
+<div class="chat"><h4>신난 친구와</h4><p class="q">(빠르고 크게) 야, 나 콘서트 표 구했어!</p><p class="n"><b>아쉬운 답</b>(작고 느리게) 아… 그래… 잘됐네.</p><p class="y"><b>맞춘 답</b>(같이 목소리를 높여) 진짜? 어떻게 구했어?</p><p class="why">둘 다 축하하는 말이지만 목소리의 힘이 달라요.</p></div>
+<div class="chat"><h4>회의실에서</h4><p class="q">(의자에 편히 기대어) 편하게 얘기해 봅시다.</p><p class="n"><b>아쉬운 답</b>(허리를 꼿꼿이 세우고) 네! 말씀하십시오!</p><p class="y"><b>맞춘 답</b>(어깨에 힘을 빼며) 네, 좋아요.</p><p class="why">자세를 베낀 것이 아니라 편안한 정도를 맞췄어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>카페에서 친구의 고민을 들을 때</b></p><p>티 나지 않게 속도, 자세, 낱말을 하나씩만 맞췄어요. 한꺼번에 다 맞추면 흉내가 돼요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">(의자에 기대어, 느릿하게) 이직을 할까 말까 모르겠어.</p><p class="y"><b>1 하나만 고르기: 말 속도</b>(천천히) 음… 고민되는구나.</p><p class="q">(몸을 앞으로 기울이며) 사실 면접은 봤거든.</p><p class="y"><b>2 조금 늦게 · 3 절반만</b>(2초쯤 뒤에 나도 살짝 앞으로) 오, 봤구나.</p><p class="q">근데 거긴 안정감이 없어 보여서.</p><p class="y"><b>4 같은 낱말 쓰기</b>안정감이 걸리는구나. 너한테 안정감은 어떤 거야?</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 효과가 있다는 연구와 없다는 연구가 모두 있어요.</p>
+<p><b>1999년, 72명:</b> 몰래 자세를 닮게 한 사람을 조금 더 좋아했어요. 점수는 차트에 있어요.</p>
+<p><b>2016년, 가상현실:</b> 아바타가 고갯짓을 따라 했어요. 계획을 미리 공개하고 다시 한 두 번째 실험(40명)에서는 호감도 믿음도 뚜렷하게 오르지 않았어요.</p>
+<p><b>2024년, 협상 실험 3개:</b> 직접 만났을 때는 살짝 따라 하면 호감이 올랐지만, 똑같이 따라 하면 다시 떨어졌어요. 온라인에서는 살짝 따라 해도 이득이 없었어요.</p>
+<p class="src">Chartrand와 Bargh(1999), Hale과 Hamilton(2016), Wessler 외(2024)</p>
+</div><div class="chart">
+<h4>자세를 닮게 한 사람에게 호감 점수가 0.71점 높았어요</h4>
+<small>상대에 대한 호감, 1점(아주 싫음)에서 9점(아주 좋음). 막대는 1점에서 시작해요.</small>
+<div class="b hi"><span>닮게 함 (37명)<b>6.62</b></span><i style="--w:70.3%"></i></div>
+<div class="b"><span>닮게 하지 않음 (35명)<b>5.91</b></span><i style="--w:61.4%"></i></div>
+<p class="src">Chartrand와 Bargh(1999), 실험 2</p>
+<div class="watch"><b>이건 따라 하지 마세요</b><p>사투리, 말더듬, 다리를 떠는 버릇, 아파서 하는 동작은 놀리는 것으로 보일 수 있어요. 상대가 눈치챈 것 같으면 바로 멈추세요.</p></div>
+</div></div>
+<div class="try" data-quiz="t2"></div>
+<p class="next"><a href="#t3">다음: 3 페이싱과 리딩 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t3"><div class="wrap">
+<div class="head"><span class="no">3</span><div><h2>페이싱과 리딩</h2><p>먼저 맞추고(페이싱), 그다음에 이끌기(리딩)</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>이어달리기에서 바통을 주고받을 때, 두 사람은 잠깐 <b>같은 속도로 함께</b> 뛰어요. 속도가 안 맞으면 바통이 떨어져요. 대화도 상대와 나란히 뛴 다음에야 내 생각이라는 바통을 건넬 수 있어요.</p><p class="eg"><b>예를 들면</b> “그만 놀고 자!” 대신 “더 놀고 싶구나. 이 블록까지만 쌓고 이 닦으러 갈까?”라고 하는 거예요. 앞 문장이 맞추기, 뒤 문장이 이끌기예요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 480 210" role="img" aria-label="파란 선이 빨간 선에 다가가 나란히 가다가 둘이 함께 위로 올라가는 그림">
+<path d="M10 150H300C360 150 390 70 460 52" fill="none" stroke="var(--you)" stroke-width="9" stroke-linecap="round"/>
+<path d="M10 34C70 34 90 132 160 132H296C350 132 380 54 450 34" fill="none" stroke="var(--me)" stroke-width="9" stroke-linecap="round"/>
+<path d="M160 20V178M306 20V178" stroke="var(--gray)" stroke-width="1.5"/>
+<circle cx="10" cy="34" r="10" fill="var(--me)"/><circle cx="10" cy="150" r="10" fill="var(--you)"/>
+<g fill="var(--ink)" font-size="20" font-family="Jua,sans-serif"><text x="28" y="28">나</text><text x="28" y="182">상대</text></g>
+</svg>
+<div class="three" style="margin-top:4px"><div><b>다가가기</b><small>듣고 관찰해요</small></div><div><b>페이싱</b><small>사실과 마음을 되짚어요</small></div><div><b>리딩</b><small>작은 제안을 물어요</small></div></div>
+<figcaption>직접 그린 설명용 그림이에요. 파란 선(나)이 먼저 빨간 선(상대)으로 옮겨 가고, 나란히 간 뒤에 함께 방향을 바꿔요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>사실을 되짚어요</b>“벌써 세 번째 수정이네요.”</div></li>
+<li><div><b>마음을 되짚어요</b>“많이 지치셨겠어요.”</div></li>
+<li><div><b>“맞아요”가 나오는지 기다려요</b>안 나오면 1번으로 돌아가요. 내가 잘못 이해한 거예요.</div></li>
+<li><div><b>작은 제안을 질문으로 건네요</b>“10분만 쉬었다가 같이 볼까요?”</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>아이와</h4><p class="q">숙제 하기 싫어!</p><p class="n"><b>바로 이끌기</b>얼른 하고 놀아.</p><p class="y"><b>맞춘 뒤 이끌기</b>오늘 숙제가 많아서 하기 싫구나. 제일 쉬운 것 하나만 먼저 골라 볼래?</p><p class="why">하기 싫은 마음을 먼저 인정하고, 아주 작은 첫걸음을 물었어요.</p></div>
+<div class="chat"><h4>회의에서</h4><p class="q">이 일정으로는 못 합니다.</p><p class="n"><b>바로 이끌기</b>그래도 해야죠.</p><p class="y"><b>맞춘 뒤 이끌기</b>지금 일정이 너무 빠듯하다는 말씀이죠. 꼭 필요한 기능 두 개만 먼저 내는 건 어떨까요?</p><p class="why">반대를 꺾지 않고, 함께 풀 문제로 바꿨어요.</p></div>
+<div class="chat"><h4>화난 고객과</h4><p class="q">세 번이나 전화했는데 아직도 안 됐어요!</p><p class="n"><b>바로 이끌기</b>고객님, 일단 진정하시고요.</p><p class="y"><b>맞춘 뒤 이끌기</b>세 번이나 전화하셨는데 그대로라니 정말 답답하셨겠어요. 제가 지금 끝까지 확인해도 될까요?</p><p class="why">“진정하세요”는 맞추지 않고 끌어당기는 말이에요.</p></div>
+<div class="chat"><h4>운동을 미루는 친구와</h4><p class="q">운동해야 하는데 너무 귀찮아.</p><p class="n"><b>바로 이끌기</b>의지가 문제야. 그냥 해.</p><p class="y"><b>맞춘 뒤 이끌기</b>퇴근하면 진짜 움직이기 싫지. 오늘은 편의점까지만 같이 걸을래?</p><p class="why">제안이 작을수록 “그래”라고 하기 쉬워요.</p></div>
+<div class="chat"><h4>병원에서 아이와</h4><p class="q">주사 안 맞을래!</p><p class="n"><b>바로 이끌기</b>하나도 안 아파. 빨리 와.</p><p class="y"><b>맞춘 뒤 이끌기</b>주사가 무섭구나. 엄마 손 잡고 맞을까, 인형 안고 맞을까?</p><p class="why">무서움을 인정하고, 맞는 방법은 아이가 고르게 했어요.</p></div>
+<div class="chat"><h4>나 자신에게</h4><p class="q">(속으로) 보고서 시작도 못 했네…</p><p class="n"><b>바로 이끌기</b>난 왜 이 모양이지.</p><p class="y"><b>맞춘 뒤 이끌기</b>시작이 막막하긴 하지. 제목 한 줄만 써 볼까?</p><p class="why">나에게 하는 말도 먼저 맞추고 나서 이끌 수 있어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>휴가 계획이 서로 다를 때</b></p><p>“맞아”를 듣기 전에는 내 바람을 말하지 않았어요. 거절해도 된다는 말도 함께 했어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">이번 휴가는 그냥 집에 있고 싶어.</p><p class="y"><b>1 사실 되짚기</b>이번 달에 출장을 네 번이나 갔지.</p><p class="q">응, 짐 싸는 것도 지겨워.</p><p class="y"><b>2 마음 되짚기</b>짐만 봐도 피곤하겠다. 집에서 푹 쉬고 싶은 거구나.</p><p class="q"><b>3 “맞아”가 나왔어요</b>맞아, 딱 그거야.</p><p class="y"><b>4 작은 제안 묻기</b>그럼 이틀은 집에서 쉬고, 하루만 가까운 데 다녀오는 건 어때? 싫으면 편하게 말해 줘.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ ‘되짚어 말하기’는 일부 확인됐어요.</p>
+<p>맞춘 뒤 이끄는 <b>순서 전체</b>를 시험한 연구는 찾지 못했어요. 확인된 것은 앞부분인 되짚기예요.</p>
+<p>네덜란드 식당에서 종업원이 주문을 손님 말 그대로 되풀이하면 팁이 늘었어요. 다만 되풀이가 팁을 올린 것인지, 되풀이하지 않은 것이 팁을 깎은 것인지는 확실하지 않다고 연구자들도 적었어요.</p>
+<p>상대 말을 내 말로 바꿔 되짚은 실험(180명)에서는 듣는 사람에 대한 호감이 높았어요. ‘이해받았다’는 느낌은 이 실험에서는 차이가 없었고, 2014년의 다른 실험(115명)에서는 질문까지 함께 하자 높아졌어요.</p>
+<p class="src">van Baaren 외(2003), Weger 외(2010, 2014)</p>
+</div><div class="chart">
+<h4>주문을 그대로 되풀이하자 평균 팁이 많았어요</h4>
+<small>손님 한 팀의 평균 팁, 네덜란드 길더(유로를 쓰기 전 돈)</small>
+<p style="margin-bottom:6px"><b>실험 1</b> (59팀)</p>
+<div class="b hi"><span>그대로 되풀이함<b>2.97</b></span><i style="--w:92.8%"></i></div>
+<div class="b"><span>되풀이하지 않음<b>1.76</b></span><i style="--w:55%"></i></div>
+<p style="margin:16px 0 6px"><b>실험 2</b> (약 120팀)</p>
+<div class="b hi"><span>그대로 되풀이함<b>2.73</b></span><i style="--w:85.3%"></i></div>
+<div class="b"><span>되풀이하지 않음<b>1.36</b></span><i style="--w:42.5%"></i></div>
+<p class="src">van Baaren 외(2003). 막대는 0에서 시작해요.</p>
+<div class="watch"><b>이건 조심하세요</b><p>이 기법은 최면 치료사 밀턴 에릭슨의 말하기를 정리하면서 나왔어요. 그래서 슬쩍 유도하는 데 쓰일 수도 있어요. 제안은 꼭 상대가 “아니요”라고 할 수 있는 질문으로 하세요.</p></div>
+</div></div>
+<div class="try" data-quiz="t3"></div>
+<p class="next"><a href="#t4">다음: 4 감각 민감성 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t4"><div class="wrap">
+<div class="head"><span class="no">4</span><div><h2>감각 민감성</h2><p>표정과 목소리의 작은 변화를 알아차리기. ‘캘리브레이션’이라고도 해요.</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>매일 타는 자전거에서 이상한 소리가 나면 바로 알죠. <b>평소 소리</b>를 알기 때문이에요. 사람도 평소 모습을 알아야 달라진 점이 보여요. 하지만 소리가 났다고 어디가 고장인지까지 아는 건 아니에요. 그건 열어 봐야, 사람이라면 물어봐야 알아요.</p><p class="eg"><b>예를 들면</b> 늘 “네!” 하고 크게 답하던 아이가 오늘은 “…네” 한다면, “화났니?”가 아니라 “오늘은 목소리가 작네. 무슨 일 있어?”라고 묻는 거예요.</p></div>
+<div class="two">
+<figure class="fig">
+<p><b>다른 곳 3군데를 찾아 오른쪽 얼굴에서 눌러 보세요.</b></p>
+<div class="faces"><div><svg id="fa" viewBox="0 0 200 230" role="img" aria-label="평소 얼굴"></svg><b>평소</b></div><div><svg id="fb" viewBox="0 0 200 230" role="img" aria-label="지금 얼굴"></svg><span id="spots"></span><b>지금</b></div></div>
+<p id="fT" aria-live="polite" style="margin:12px 0;min-height:3.4em">아직 0곳을 찾았어요.</p>
+<button id="fR">정답 보기</button>
+<figcaption>직접 그린 연습용 얼굴이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>편한 이야기를 할 때 평소 모습을 봐요</b>말 속도, 목소리 크기, 표정이면 돼요.</div></li>
+<li><div><b>달라진 점을 하나만 찾아요</b>“말이 짧아졌다”처럼 눈과 귀로 확인되는 것만요.</div></li>
+<li><div><b>뜻은 비워 둬요</b>“화났다”는 사실이 아니라 짐작이에요.</div></li>
+<li><div><b>본 것을 말하고 물어봐요</b>“아까보다 조용하네. 무슨 생각해?”</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>연인이나 친구와</h4><p class="q">…응, 알겠어.</p><p class="n"><b>짐작하기</b>너 지금 화났지?</p><p class="y"><b>묻기</b>아까보다 말이 줄었네. 내가 놓친 게 있을까?</p><p class="why">“말이 줄었다”는 들은 것이고 “화났다”는 짐작이에요.</p></div>
+<div class="chat"><h4>코드 리뷰에서</h4><p class="q">(잠시 멈춘 뒤) 네, 뭐… 그렇게 할게요.</p><p class="n"><b>짐작하기</b>동의하신 거죠? 넘어갈게요.</p><p class="y"><b>묻기</b>잠깐 멈추셨는데, 걸리는 부분이 있으면 듣고 싶어요.</p><p class="why">멈춘 것을 알아차리고, 속마음을 말할 기회를 줬어요.</p></div>
+<div class="chat"><h4>부모님과 통화할 때</h4><p class="q">응… 밥? 먹었지, 뭐.</p><p class="n"><b>짐작하기</b>또 거르셨죠? 그럴 줄 알았어요.</p><p class="y"><b>묻기</b>오늘은 목소리에 힘이 없으시네요. 어디 불편하세요?</p><p class="why">평소 목소리를 알고 있어서 달라진 것을 알아챘어요.</p></div>
+<div class="chat"><h4>발표할 때</h4><p class="q">(듣던 사람들이 고개를 갸웃한다)</p><p class="n"><b>짐작하기</b>(준비한 대로 계속 읽는다)</p><p class="y"><b>묻기</b>고개를 갸웃하신 분이 계시네요. 예를 하나 더 들어 볼까요?</p><p class="why">왜 갸웃했는지 단정하지 않고 물었어요.</p></div>
+<div class="chat"><h4>문자로</h4><p class="q">(평소엔 이모티콘이 가득한 친구가) ㅇㅋ</p><p class="n"><b>짐작하기</b>왜 화났어?</p><p class="y"><b>묻기</b>오늘은 답이 짧네. 바빠? 나중에 얘기해도 돼.</p><p class="why">글에도 평소 모습이 있어요. 그냥 바쁜 것일 수도 있고요.</p></div>
+<div class="chat"><h4>같이 밥 먹을 때</h4><p class="q">(반쯤 남기고) 잘 먹었어.</p><p class="n"><b>짐작하기</b>맛없었구나? 미안.</p><p class="y"><b>묻기</b>오늘은 반쯤 남겼네. 배가 불러, 아니면 입에 안 맞아?</p><p class="why">남긴 이유는 여러 가지예요. 고를 수 있게 물었어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>팀원과 둘이 이야기할 때</b></p><p>“하기 싫은가 보다”라고 짐작했다면 일정 문제를 놓쳤을 거예요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">주말에 캠핑 다녀왔어요! 아이가 엄청 좋아했어요.</p><p class="y"><b>1 평소 모습 보기</b>재미있었겠네요. (말이 빠르고 손을 많이 쓰는 것을 봐 둔다)</p><p class="q">아, 새 프로젝트요? …괜찮아요.</p><p class="y"><b>2 달라진 점 찾기 · 3 뜻은 비워 두기</b>(속으로) 말이 짧아지고 손이 멈췄네. 이유는 아직 몰라.</p><p class="y"><b>4 본 것을 말하고 묻기</b>새 프로젝트 이야기에서는 말수가 줄어드시네요. 걱정되는 게 있어요?</p><p class="q">사실 다른 일정과 겹쳐서요.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 알아차리기는 출발점이고, 답은 물어봐야 나와요.</p>
+<p>커플 104쌍에게 연인의 의견을 맞히게 했어요. 상대 입장이 되어 <b>상상한</b> 사람은 오히려 더 틀렸고, 5분 동안 <b>직접 물어본</b> 사람은 가장 정확했어요.</p>
+<p>상대의 생각과 느낌을 맞히는 정확도는 처음 본 사이에서 평균 20%, 가까운 친구나 부부도 35% 정도까지라고 해요.</p>
+<p>찡그린 얼굴도 늘 화난 것은 아니에요. 2019년의 큰 검토 논문은 얼굴 움직임만으로 감정을 확실히 알 수 없다고 정리했어요.</p>
+<p class="src">Eyal, Steffel, Epley(2018), Ickes의 연구를 소개한 시카고대 부스 경영대학원 글, Barrett 외(2019)</p>
+</div><div class="chart">
+<h4>물어본 사람이 가장 덜 틀렸어요</h4>
+<small>7단계 의견을 맞힐 때 평균 몇 칸 틀렸는지. 짧을수록 정확해요.</small>
+<div class="b"><span>아무 안내도 받지 않음<b>1.46칸</b></span><i style="--w:81.1%"></i></div>
+<div class="b"><span>상대 입장을 상상함<b>1.71칸</b></span><i style="--w:95%"></i></div>
+<div class="b hi"><span>모든 문항을 직접 물어봄<b>0.88칸</b></span><i style="--w:48.9%"></i></div>
+<p class="src">Eyal 외(2018), 실험 25. 문항의 절반만 물어본 두 그룹도 1.15칸과 1.21칸으로 안내 없는 쪽보다 정확했어요. 막대는 0에서 시작해요.</p>
+<div class="watch"><b>이건 조심하세요</b><p>“방금 눈썹 움직였어”처럼 몸짓을 하나하나 짚으면 감시당하는 느낌을 줘요. 큰 변화 하나만 부드럽게 말하세요.</p></div>
+</div></div>
+<div class="try" data-quiz="t4"></div>
+<p class="next"><a href="#t5">다음: 5 표상체계 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t5"><div class="wrap">
+<div class="head"><span class="no">5</span><div><h2>표상체계</h2><p>생각을 떠올릴 때 쓰는 감각의 통로(눈, 귀, 몸)</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>바다를 떠올려 보세요. <b>파란 물</b>이 보이나요, <b>파도 소리</b>가 들리나요, <b>발밑의 모래</b>가 느껴지나요? 이렇게 생각이 떠오르는 통로가 표상체계예요. NLP는 사람마다 즐겨 쓰는 통로가 정해져 있다고 봤는데, 그 부분은 연구에서 확인되지 않았어요.</p><p class="eg"><b>예를 들면</b> “이 의자 편해요” 한마디로 끝내지 말고, 사진을 보여 주고, “세 시간 앉아도 괜찮았어요”라고 말해 주고, 직접 앉아 보게 하는 거예요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="ch">
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32Q32 6 60 32Q32 58 4 32Z" fill="#fff" stroke="var(--me)" stroke-width="4"/><circle cx="32" cy="32" r="11" fill="var(--me)"/><circle cx="36" cy="28" r="3.5" fill="#fff"/></svg><p><b>눈으로</b><br>“그림이 그려져요”, “앞이 깜깜해요”, “한눈에 들어와요”</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 28C18 10 48 10 48 29C48 42 37 42 36 51C35 61 21 60 20 49" fill="none" stroke="var(--you)" stroke-width="5" stroke-linecap="round"/><path d="M27 29C27 20 39 20 39 29C39 35 32 35 32 41" fill="none" stroke="var(--you)" stroke-width="4" stroke-linecap="round"/></svg><p><b>귀로</b><br>“솔깃하네요”, “귀에 쏙 들어와요”, “말이 자꾸 맴돌아요”</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 34V18a4.5 4.5 0 0 1 9 0V12a4.5 4.5 0 0 1 9 0v5a4.5 4.5 0 0 1 9 0v8a4.5 4.5 0 0 1 9 0v15c0 12-7 19-18 19-9 0-13-4-17-11l-9-14c-3-5 3-9 7-5Z" fill="light-dark(#e9a400,#f2c14e)"/><path d="M26 18V32M35 17V32M44 25V34" stroke="var(--panel)" stroke-width="2.5" stroke-linecap="round"/></svg><p><b>몸으로</b><br>“감이 와요”, “부담스러워요”, “손에 잡히질 않아요”</p></div>
+</div>
+<figcaption>직접 그린 설명용 그림이에요. 말에 섞인 감각 낱말의 예시예요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<p>상대를 “시각형”으로 나누지 말고, <b>설명하는 방법을 늘리는 데</b> 쓰세요.</p>
+<ol class="do">
+<li><div><b>보여 줘요</b>그림 한 장이나 실제 화면으로 시작해요.</div></li>
+<li><div><b>들려줘요</b>짧은 예시를 이야기처럼 말해요.</div></li>
+<li><div><b>해 보게 해요</b>직접 눌러 보거나 써 보게 해요.</div></li>
+<li><div><b>상대가 쓴 표현을 이어받아요</b>“안 그려져요”라고 하면 정말로 그려서 보여 줘요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>길을 알려 줄 때</h4><p class="q">말로만 들으니까 머릿속에 안 그려져.</p><p class="n"><b>아쉬운 답</b>아니, 잘 들어 봐. 다시 말해 줄게.</p><p class="y"><b>이어받은 답</b>그럼 지도에 표시해서 보내 줄게.</p><p class="why">“안 그려진다”는 말에 그림으로 답했어요.</p></div>
+<div class="chat"><h4>기획을 설명할 때</h4><p class="q">아직 감이 안 와요.</p><p class="n"><b>아쉬운 답</b>문서 12쪽에 다 있어요.</p><p class="y"><b>이어받은 답</b>시험판을 한번 눌러 보실래요? 3분이면 감이 오실 거예요.</p><p class="why">“감이 안 온다”는 말에 직접 만져 볼 것을 줬어요.</p></div>
+<div class="chat"><h4>요리를 가르칠 때</h4><p class="q">‘적당히 볶으라’는 게 얼마큼이야?</p><p class="n"><b>아쉬운 답</b>그냥 적당히.</p><p class="y"><b>이어받은 답</b>양파가 투명해지고, 지글지글 소리가 작아지고, 주걱에 닿는 느낌이 부드러워질 때까지야.</p><p class="why">눈, 귀, 몸으로 알 수 있는 신호를 하나씩 줬어요.</p></div>
+<div class="chat"><h4>수학을 가르칠 때</h4><p class="q">분수가 뭔지 모르겠어.</p><p class="n"><b>아쉬운 답</b>책에 있는 뜻을 외워.</p><p class="y"><b>이어받은 답</b>피자를 그려서 똑같이 네 조각으로 나눠 봐. 그중 한 조각이 4분의 1이야.</p><p class="why">그림을 보고, 말로 듣고, 직접 나눠 봤어요.</p></div>
+<div class="chat"><h4>미용실에서</h4><p class="q">머리를 좀 가볍게 하고 싶어요.</p><p class="n"><b>아쉬운 답</b>네, 알겠습니다. (바로 자른다)</p><p class="y"><b>이어받은 답</b>이 사진 정도로 짧게요, 아니면 길이는 두고 숱만 덜어 드릴까요?</p><p class="why">‘가볍게’의 뜻은 사람마다 달라요. 사진으로 확인했어요.</p></div>
+<div class="chat"><h4>여행 이야기를 들을 때</h4><p class="q">거기 진짜 조용해서 좋았어.</p><p class="n"><b>아쉬운 답</b>사진은? 경치는 어땠는데?</p><p class="y"><b>이어받은 답</b>조용한 게 좋았구나. 밤에는 무슨 소리가 들렸어?</p><p class="why">친구가 꺼낸 소리 이야기를 그대로 이어 갔어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>새 직원에게 주문 화면을 알려 줄 때</b></p><p>이 사람이 어떤 유형인지 맞힐 필요가 없었어요. 세 가지를 다 썼으니까요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="y"><b>1 보여 주기</b>이게 주문 화면이에요. 빨간 표시가 밀린 주문이고요.</p><p class="q">아, 표시는 보여요.</p><p class="y"><b>2 들려주기</b>어제 이 표시를 놓쳐서 손님이 한참 기다리셨어요.</p><p class="q">그럼 빨간 게 뜨면 바로 눌러요?</p><p class="y"><b>3 해 보게 하기</b>맞아요. 연습 주문이 있으니 직접 눌러 보세요.</p><p class="q">눌렀는데, 다음 순서가 손에 안 익어요.</p><p class="y"><b>4 표현 이어받기</b>손에 안 익는군요. 그럼 처음부터 한 번 더 같이 눌러 봐요.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">○ 사람마다 정해진 통로가 있다는 주장은 확인되지 않았어요.</p>
+<p><b>1984년, 연구 15편 검토:</b> 눈 움직임이나 스스로 답한 설문으로 그 사람의 통로를 알아낼 수 있다는 근거가 부족했어요.</p>
+<p><b>1988년, 연구 63편 검토:</b> 결론이 비슷했어요. 상대의 감각 낱말에 맞춰 말하면 이롭다는 증거도 뚜렷하지 않았어요.</p>
+<p class="src">Sharpley(1984), Heap(1988). 두 검토의 내용은 Witkowski 논문에 정리된 것을 읽었어요.</p>
+</div><div>
+<h3>“저는 시각형이라서요”는요?</h3>
+<p>학교에서 자주 듣는 <b>학습 유형</b>(시각형, 청각형)도 비슷한 처지예요. 2008년 검토 논문은 유형을 검사해 수업을 맞추는 방법을 뒷받침할 근거가 충분하지 않다고 했어요.</p>
+<p class="src">Pashler 외(2008)</p>
+<div class="watch"><b>이건 조심하세요</b><p>“넌 청각형이니까 그림은 필요 없지?”처럼 사람을 틀에 넣으면 오히려 설명이 줄어들어요.</p></div>
+</div></div>
+<div class="try" id="sort"><h3>1분 연습: 어느 통로의 말일까요?</h3><p id="sQ" style="font-size:20px;font-weight:700"></p><div class="opts" id="sO" style="grid-template-columns:repeat(3,1fr)"></div><p class="msg" id="sM" aria-live="polite"></p><button id="sN">다음 문장</button></div>
+<p class="next"><a href="#t6">다음: 6 눈동자 단서 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t6"><div class="wrap">
+<div class="head"><span class="no">6</span><div><h2>눈동자 접근 단서</h2><p>눈이 향한 쪽을 보면 무슨 생각을 하는지 안다는 주장</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>구름 모양을 보고 내일 시험 점수를 맞히겠다는 말과 비슷해요. 그럴듯하지만 <b>실험해 보니 맞지 않았어요.</b> 그래서 이 기법은 쓰는 법보다 <b>속지 않는 법</b>을 알아 두는 게 더 쓸모 있어요.</p><p class="eg"><b>예를 들면</b> “숙제 했니?”라고 물었을 때 아이가 눈을 위로 굴려도 거짓말이라는 뜻이 아니에요. 떠올리는 중일 수 있어요. 궁금하면 “공책 같이 볼까?”가 훨씬 정확해요.</p></div>
+<div class="two">
+<figure class="fig">
+<p><b>눈 방향을 눌러 NLP의 주장을 확인해 보세요.</b></p>
+<div class="eyes"><div class="col"><button data-e="0">위</button><button data-e="1">옆</button><button data-e="2">아래</button></div><svg id="eye" viewBox="0 0 200 230" role="img" aria-label="눈동자가 고른 방향을 보는 얼굴"></svg><div class="col"><button data-e="3">위</button><button data-e="4">옆</button><button data-e="5">아래</button></div></div>
+<p id="eT" aria-live="polite" style="margin-top:12px;min-height:5em"></p>
+<figcaption>직접 그린 설명용 그림이에요. 오른손잡이를 기준으로 한 NLP의 주장이고 사실로 확인된 내용이 아니에요. ‘왼쪽, 오른쪽’은 그림 속 사람 기준이라 보는 쪽에서는 반대예요.</figcaption>
+</figure>
+<div>
+<h3>대신 이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>눈을 돌리면 3초 기다려요</b>생각하는 중일 수 있어요. 어려운 질문을 받으면 눈이 더 많이 움직인다는 결과가 있어요.</div></li>
+<li><div><b>말을 대신 채우지 않아요</b>침묵도 대답의 일부예요.</div></li>
+<li><div><b>필요하면 시간을 더 줘요</b>“천천히 생각하셔도 돼요.”</div></li>
+<li><div><b>거짓말이 걱정되면 사실을 확인해요</b>눈이 아니라 날짜, 기록, 자료를 봐요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>친구와</h4><p class="q">(위를 보며) 음… 어제 어디 갔더라.</p><p class="n"><b>눈으로 판단</b>눈이 오른쪽으로 갔어. 거짓말이지?</p><p class="y"><b>기다리기</b>(3초 뒤) 천천히 떠올려 봐.</p><p class="why">눈 방향은 증거가 아니에요. 떠올릴 시간을 주는 게 먼저예요.</p></div>
+<div class="chat"><h4>면접에서</h4><p class="q">(시선을 돌리며) 그 장애는 말이죠…</p><p class="n"><b>눈으로 판단</b>지어내는 것 같으니 감점.</p><p class="y"><b>사실을 묻기</b>그때 본 로그나 숫자를 기억나는 만큼 말씀해 주시겠어요?</p><p class="why">눈 대신, 확인할 수 있는 내용을 물었어요.</p></div>
+<div class="chat"><h4>중고 물건을 살 때</h4><p class="q">(눈을 피하며) 고장 난 적은 없어요.</p><p class="n"><b>눈으로 판단</b>눈을 피하네. 사기꾼이다.</p><p class="y"><b>사실을 묻기</b>켜서 10분만 써 봐도 될까요?</p><p class="why">낯선 사람이 어색해서 눈을 피했을 수도 있어요. 물건은 직접 확인하면 돼요.</p></div>
+<div class="chat"><h4>수업에서</h4><p class="q">(천장을 보며) 어… 그게…</p><p class="n"><b>눈으로 판단</b>모르면 앉아.</p><p class="y"><b>기다리기</b>(3초 기다린 뒤) 생각나는 것부터 말해도 돼.</p><p class="why">모르는 것인지 떠올리는 중인지는 기다려 봐야 알아요.</p></div>
+<div class="chat"><h4>화상 회의에서</h4><p class="q">(화면 옆을 계속 보며) 네, 듣고 있어요.</p><p class="n"><b>눈으로 판단</b>딴짓하시네요.</p><p class="y"><b>사실을 묻기</b>혹시 다른 화면에서 자료를 보고 계세요? 저도 같은 쪽을 열게요.</p><p class="why">카메라와 화면의 위치가 달라서 눈이 옆을 향했을 수 있어요.</p></div>
+<div class="chat"><h4>연인과</h4><p class="q">(시선을 내리며) 아니야, 괜찮아.</p><p class="n"><b>눈으로 판단</b>눈 보니까 거짓말이네.</p><p class="y"><b>시간 주기</b>알겠어. 말하고 싶어지면 언제든 들을게.</p><p class="why">눈으로 따지지 않고, 나중에 말할 수 있게 해 뒀어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>친구가 약속에 늦은 이유를 물을 때</b></p><p>눈이 오른쪽 위로 갔지만 지어낸 이야기가 아니었어요. 눈으로 판단했다면 괜히 다퉜을 거예요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">왜 늦었냐고? (오른쪽 위를 본다) 음…</p><p class="y"><b>1 기다리기</b>(3초 기다린다)</p><p class="q">…아, 버스를 한 대 놓쳤어.</p><p class="y"><b>2 대신 채우지 않기</b>응. (끼어들지 않고 더 듣는다)</p><p class="q">그다음 버스도 꽉 차서 못 탔고.</p><p class="y"><b>3 천천히 말하게 하기</b>그랬구나. 숨 좀 돌리고 천천히 말해.</p><p class="y"><b>4 사실로 확인하기</b>다음엔 몇 시 버스를 타야 되는지 시간표를 같이 볼까?</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">○ 실험에서 맞지 않았어요.</p>
+<p><b>2012년, 실험 3개:</b> 거짓말할 때와 참말할 때 눈 방향이 다르지 않았어요. 눈 단서를 배운 사람도 거짓말을 더 잘 찾지 못했어요. 실제 기자회견 영상 52편에서도 차이가 없었어요.</p>
+<p><b>2023년, 31명의 눈을 추적한 작은 연구:</b> 생각할 때 눈은 더 움직였지만, 방향은 NLP의 주장과 달랐어요.</p>
+<p>사실 NLP를 만든 사람들은 이걸로 거짓말을 찾는다고 하지 않았어요. ‘지어낸 장면’을 떠올린다는 주장이 나중에 ‘거짓말’로 퍼졌어요.</p>
+<p class="src">Wiseman 외(2012), Marconi 외(2023)</p>
+</div><div class="chart">
+<h4>눈 단서를 배워도 찍는 것과 비슷했어요</h4>
+<small>영상 32편 중 참말과 거짓말을 맞힌 평균 개수. 세로선은 찍었을 때 기대되는 16개예요.</small>
+<div class="b hi"><span>눈 단서를 배움 (21명)<b>16.33개</b></span><i style="--w:51%;--m:50%"></i></div>
+<div class="b"><span>배우지 않음 (29명)<b>16.59개</b></span><i style="--w:51.8%;--m:50%"></i></div>
+<p class="src">Wiseman 외(2012), 실험 2. 막대는 0에서 시작하고 끝은 32개예요.</p>
+<p>원래 사람은 거짓말을 잘 못 찾아요. 24,483명이 판단한 연구들을 모아 보니 맞힌 비율이 54%였어요.</p>
+<p class="src">Bond와 DePaulo(2006)</p>
+<div class="watch"><b>이건 하지 마세요</b><p>면접, 상담, 다툼에서 눈 방향을 증거로 쓰면 정직한 사람을 거짓말쟁이로 만들 수 있어요.</p></div>
+</div></div>
+<div class="try" data-quiz="t6"></div>
+<p class="next"><a href="#t7">다음: 7 메타 모델 <span aria-hidden="true">→</span></a></p>
+</div></section>
+</div>
+<div class="view" id="g2" data-view="g2">
+<div class="gh"><div class="wrap"><h1>언어</h1><p>말로 생각을 또렷하게 하고, 다르게 보게 하는 법</p></div></div>
+<section id="t7"><div class="wrap">
+<div class="head"><span class="no">7</span><div><h2>메타 모델</h2><p>뭉뚱그린 말을 질문으로 또렷하게 만들기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>흐릿한 사진을 보면 “저게 고양이야, 가방이야?” 하고 묻게 되죠. 말도 흐릿할 때가 많아요. “다들 나를 싫어해”라는 말에는 <b>누가, 언제, 무엇을</b>이 빠져 있어요. 메타 모델은 빠진 조각을 질문으로 채워 사진을 또렷하게 만드는 방법이에요.</p><p class="eg"><b>예를 들면</b> “엄마는 맨날 나만 혼내!”라고 하면 “맨날?” 하고 따지지 말고 “오늘은 어떤 일로 혼났어?”라고 물어요. ‘맨날’이 ‘오늘 일’로 또렷해져요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="pair"><div><svg viewBox="0 0 220 150" role="img" aria-label="안개가 낀 것처럼 흐릿한 집 그림"><defs><filter id="fog"><feGaussianBlur stdDeviation="8"/></filter></defs><g filter="url(#fog)"><rect width="220" height="150" rx="12" fill="#cfe8f6"/><circle cx="184" cy="30" r="15" fill="#ffd43b"/><path d="M0 112q60-22 112-6t108-8V138a12 12 0 0 1-12 12H12A12 12 0 0 1 0 138Z" fill="#6fae62"/><rect x="62" y="68" width="76" height="54" fill="#fff"/><path d="M52 70L100 32L148 70Z" fill="#ee5a3c"/><rect x="92" y="90" width="18" height="32" fill="#7a4e2c"/><rect x="70" y="80" width="15" height="15" fill="#2f5be0"/><rect x="117" y="80" width="15" height="15" fill="#2f5be0"/><path d="M178 122V96" stroke="#7a4e2c" stroke-width="6"/><circle cx="178" cy="86" r="18" fill="#3f8f5a"/></g></svg><b>뭉뚱그린 말</b><small>듣는 사람마다 다르게 그려요</small></div><div><svg viewBox="0 0 220 150" role="img" aria-label="또렷한 집 그림"><rect width="220" height="150" rx="12" fill="#cfe8f6"/><circle cx="184" cy="30" r="15" fill="#ffd43b"/><path d="M0 112q60-22 112-6t108-8V138a12 12 0 0 1-12 12H12A12 12 0 0 1 0 138Z" fill="#6fae62"/><rect x="62" y="68" width="76" height="54" fill="#fff"/><path d="M52 70L100 32L148 70Z" fill="#ee5a3c"/><rect x="92" y="90" width="18" height="32" fill="#7a4e2c"/><rect x="70" y="80" width="15" height="15" fill="#2f5be0"/><rect x="117" y="80" width="15" height="15" fill="#2f5be0"/><path d="M178 122V96" stroke="#7a4e2c" stroke-width="6"/><circle cx="178" cy="86" r="18" fill="#3f8f5a"/></svg><b>또렷한 말</b><small>같은 그림을 보게 돼요</small></div></div>
+<p style="margin-top:16px"><b>흐릿한 말을 눌러 보세요.</b></p><div data-tap="t7"></div>
+<figcaption>직접 그린 설명용 그림이에요. 낱말과 질문은 메타 모델의 대표적인 갈래에서 골라 쉽게 바꿨어요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>흐릿한 낱말을 하나만 골라요</b>“항상, 다들, 못 해, 별로야”가 자주 나와요.</div></li>
+<li><div><b>마음을 먼저 받아요</b>“답답했겠다” 한마디면 돼요. 바로 물으면 따지는 것처럼 들려요.</div></li>
+<li><div><b>“왜?” 대신 “어떤, 언제, 누가”로 물어요</b>왜는 변명을 부르고, 어떤은 장면을 불러요.</div></li>
+<li><div><b>또렷해지면 멈춰요</b>질문은 한두 개면 충분해요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>아이와</h4><p class="q">난 수학은 절대 못 해.</p><p class="n"><b>따지기</b>절대는 무슨. 하면 돼.</p><p class="y"><b>또렷하게 하기</b>속상했구나. 어떤 문제에서 제일 막혔어?</p><p class="why">‘수학 전체’가 ‘이 문제’로 작아졌어요.</p></div>
+<div class="chat"><h4>연인과</h4><p class="q">넌 항상 늦어.</p><p class="n"><b>따지기</b>항상은 아니거든? 지난주엔 일찍 왔잖아.</p><p class="y"><b>또렷하게 하기</b>기다리게 해서 미안해. 오늘 말고 또 언제 많이 힘들었어?</p><p class="why">‘항상’이라는 말과 싸우지 않고 실제 있었던 일을 물었어요.</p></div>
+<div class="chat"><h4>고객과</h4><p class="q">앱이 이상해요.</p><p class="n"><b>따지기</b>어디가요?</p><p class="y"><b>또렷하게 하기</b>불편하셨겠어요. 어떤 단추를 눌렀을 때 그랬나요?</p><p class="why">‘이상해요’가 다시 해 볼 수 있는 장면이 됐어요.</p></div>
+<div class="chat"><h4>회의에서</h4><p class="q">이번 디자인은 좀 별로네요.</p><p class="n"><b>따지기</b>그럼 직접 해 보시든가요.</p><p class="y"><b>또렷하게 하기</b>말씀 고마워요. 색, 글씨, 배치 중에 어디가 제일 걸리세요?</p><p class="why">고를 것을 주니 대답하기 쉬워졌어요.</p></div>
+<div class="chat"><h4>친구와</h4><p class="q">애들이 나 별로 안 좋아하는 것 같아.</p><p class="n"><b>따지기</b>에이, 그럴 리가.</p><p class="y"><b>또렷하게 하기</b>그렇게 느끼면 외롭겠다. 최근에 어떤 일이 있었어?</p><p class="why">덮어 주는 말보다 장면 하나가 더 도움이 돼요.</p></div>
+<div class="chat"><h4>나 자신에게</h4><p class="q">(속으로) 오늘 하루 완전 망했어.</p><p class="n"><b>따지기</b>역시 난 안 돼.</p><p class="y"><b>또렷하게 하기</b>하루 중에 어느 시간이 망한 거지? 회의 30분이었네.</p><p class="why">하루가 아니라 30분이었다는 걸 알게 됐어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>후배가 일을 그만두고 싶다고 할 때</b></p><p>‘다 무시한다’가 ‘어제 회의에서 대답이 없었다’로 바뀌자 도울 방법이 보였어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">여기 사람들은 다 저를 무시해요.</p><p class="y"><b>1 낱말 고르기 · 2 마음 받기</b>(‘다’가 흐릿하네) 그렇게 느꼈으면 정말 힘들었겠다.</p><p class="q">네… 회의 때도 그렇고요.</p><p class="y"><b>3 어떤 장면인지 묻기</b>회의에서 어떤 일이 있었어?</p><p class="q">제 의견에 아무도 대답을 안 했어요. 어제요.</p><p class="y"><b>4 멈추고 함께 보기</b>어제 그 순간이 컸구나. 다음 회의에서는 내가 먼저 받아 볼게.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 말이 생각보다 덜 전해진다는 건 확인됐어요.</p>
+<p>메타 모델의 질문이 상담이나 대화를 더 낫게 만드는지 제대로 시험한 연구는 찾지 못했어요. 1975년 책에서 상담가들의 질문을 정리한 것이에요.</p><p>대신 <b>왜 되물어야 하는지</b>는 연구로 볼 수 있어요. 대학생들이 비꼬는 말과 진지한 말을 이메일로 보냈어요. 보낸 사람은 거의 다 통할 거라 믿었지만, 받은 사람은 절반을 조금 넘게만 맞혔어요.</p>
+<p class="src">Kruger 외(2005)를 소개한 미국심리학회 글</p>
+</div><div class="chart"><h4>보낸 사람의 기대보다 훨씬 덜 전해졌어요</h4><small>이메일 말투(비꼼, 진지함)를 맞힌 비율. 세로선은 찍었을 때의 50%예요.</small>
+<div class="b"><span>보낸 사람의 예상<b>약 78%</b></span><i style="--w:78%;--m:50%"></i></div><div class="b hi"><span>받은 사람이 실제로 맞힘<b>56%</b></span><i style="--w:56%;--m:50%"></i></div><p class="src">대학생 30쌍. 목소리로 전했을 때는 약 75%를 맞혔어요.</p><div class="watch"><b>이건 조심하세요</b><p>모든 말에 “누가? 언제? 확실해?”라고 물으면 심문이 돼요. 상대가 그냥 들어 주길 바라는 날에는 쓰지 마세요.</p></div></div></div>
+<div class="try" data-quiz="t7"></div>
+<p class="next"><a href="#t8">다음: 8 밀턴 모델 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t8"><div class="wrap">
+<div class="head"><span class="no">8</span><div><h2>밀턴 모델</h2><p>일부러 여백을 두어 상대가 스스로 채우게 하기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>색칠 공부 책에는 <b>선만</b> 있고 색은 내가 칠하죠. 밀턴 모델은 선만 그려 주는 말이에요. “편안한 곳을 떠올려 보세요”라고 하면 누구는 바다를, 누구는 내 방을 칠해요. 메타 모델이 흐릿한 말을 또렷하게 한다면, 밀턴 모델은 거꾸로 일부러 비워 둬요.</p><p class="eg"><b>예를 들면</b> 힘들어하는 친구에게 “여행 가!”라고 정해 주는 대신 “너를 조금 쉬게 해 주는 게 뭐가 있을까?”라고 물어요. 답은 친구가 채워요.</p></div>
+<div class="two">
+<figure class="fig">
+<p class="quote">“편안한 곳을 하나 떠올려 보세요.”</p><div class="three"><div><svg viewBox="0 0 120 90" role="img" aria-label="바다 그림"><rect width="120" height="90" rx="10" fill="#bfe3f5"/><circle cx="92" cy="22" r="11" fill="#ffd43b"/><path d="M0 48q15-8 30 0t30 0 30 0 30 0V80a10 10 0 0 1-10 10H10A10 10 0 0 1 0 80Z" fill="#2f7fb8"/><path d="M0 72q30-10 60 0t60-2V80a10 10 0 0 1-10 10H10A10 10 0 0 1 0 80Z" fill="#f2d9a0"/></svg><b>바다</b></div><div><svg viewBox="0 0 120 90" role="img" aria-label="숲 그림"><rect width="120" height="90" rx="10" fill="#dff0d6"/><path d="M28 18l20 44H8ZM62 8l24 54H38ZM96 22l18 40H78Z" fill="#3f8f5a"/><path d="M26 62h5v14h-5zM59 62h6v16h-6zM94 62h5v12h-5z" fill="#7a4e2c"/></svg><b>숲</b></div><div><svg viewBox="0 0 120 90" role="img" aria-label="방 안의 소파 그림"><rect width="120" height="90" rx="10" fill="#f7dcc9"/><rect x="18" y="36" width="70" height="30" rx="9" fill="#ee5a3c"/><rect x="10" y="48" width="86" height="22" rx="8" fill="#c43f24"/><path d="M104 30v44M96 30h16l-4-14h-8Z" stroke="#7a4e2c" stroke-width="3" fill="#ffd43b"/></svg><b>내 방</b></div></div>
+<figcaption>직접 그린 설명용 그림이에요. 같은 말을 들어도 사람마다 다른 그림을 떠올려요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>내가 답을 정해 두지 않아요</b>“이걸 해” 대신 “무엇이 도움이 될까”로 시작해요.</div></li>
+<li><div><b>여백이 있는 낱말을 써요</b>편안한, 나만의, 어떤 식으로든, 조금씩 같은 말이에요.</div></li>
+<li><div><b>기다려요</b>상대가 색을 칠할 시간이 필요해요.</div></li>
+<li><div><b>상대가 채운 말을 그대로 받아요</b>“바다가 떠올랐구나.”</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>쉬고 싶은 친구와</h4><p class="q">요즘 너무 지쳐.</p><p class="n"><b>정해 주기</b>주말에 등산 가. 그게 최고야.</p><p class="y"><b>여백 두기</b>너는 어떨 때 조금 편해져?</p><p class="why">내게 좋은 쉼이 친구에게도 좋은 건 아니에요.</p></div>
+<div class="chat"><h4>아이를 재울 때</h4><p class="q">잠이 안 와.</p><p class="n"><b>정해 주기</b>눈 감고 양을 세.</p><p class="y"><b>여백 두기</b>오늘 좋았던 곳을 마음속으로 천천히 걸어 볼까?</p><p class="why">아이가 자기 장면을 골라서 떠올려요.</p></div>
+<div class="chat"><h4>글쓰기 모임에서</h4><p class="q">무슨 이야기를 써야 할지 모르겠어요.</p><p class="n"><b>정해 주기</b>가족 이야기를 쓰세요.</p><p class="y"><b>여백 두기</b>요즘 자꾸 생각나는 장면이 있다면, 거기서 시작해도 좋아요.</p><p class="why">쓸 거리를 정하는 사람은 글쓴이예요.</p></div>
+<div class="chat"><h4>새 팀원과</h4><p class="q">제가 잘할 수 있을까요?</p><p class="n"><b>정해 주기</b>김 대리처럼만 하세요.</p><p class="y"><b>여백 두기</b>본인만의 방식으로 익숙해지는 때가 올 거예요. 지금 제일 편한 일은 뭐예요?</p><p class="why">비교하지 않고 자기 속도를 찾게 했어요.</p></div>
+<div class="chat"><h4>운동을 가르칠 때</h4><p class="q">어디까지 뻗어야 해요?</p><p class="n"><b>정해 주기</b>(손으로 눌러) 여기까지요.</p><p class="y"><b>여백 두기</b>시원한 느낌이 드는 데까지, 아프지 않을 만큼만요.</p><p class="why">몸마다 다르니 스스로 느끼게 했어요.</p></div>
+<div class="chat"><h4>나 자신에게</h4><p class="q">(속으로) 뭘 해야 기분이 나아지지?</p><p class="n"><b>정해 주기</b>운동해야 해. 아니면 의지가 없는 거야.</p><p class="y"><b>여백 두기</b>지금 나에게 필요한 게 하나 있다면 뭘까?</p><p class="why">명령 대신 질문을 하면 답이 떠오르기 쉬워요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>진로를 고민하는 조카와</b></p><p>“유튜브 해 볼래?”라고 먼저 말했다면 ‘자막’이라는 답은 나오지 않았을 거예요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">뭘 하고 싶은지 모르겠어요.</p><p class="y"><b>1 정해 두지 않기</b>모를 수 있지. 나도 그랬어.</p><p class="y"><b>2 여백 있는 말</b>시간 가는 줄 몰랐던 순간이 있었을까? 작은 거라도.</p><p class="y"><b>3 기다리기</b>(열을 세는 동안 기다린다)</p><p class="q">…영상 자막 만들 때요. 새벽까지 했어요.</p><p class="y"><b>4 그대로 받기</b>자막 만들 때 시간 가는 줄 몰랐구나. 뭐가 그렇게 재미있었어?</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 모호한 말은 ‘딱 내 얘기’로 들려요. 그래서 조심해야 해요.</p>
+<p>밀턴 모델은 최면 치료사 밀턴 에릭슨의 말투를 정리한 것이에요. 이 말투가 사람을 더 잘 바꾼다는 증거는 찾지 못했어요.</p><p>확인된 것은 <b>모호한 말의 힘</b>이에요. 학생 39명에게 “당신만의 성격 분석”이라며 사실은 모두 똑같은 글을 줬더니, 대부분 아주 정확하다고 답했어요. 이것을 바넘 효과라고 해요. 점괘가 잘 맞는 것처럼 느껴지는 까닭이에요.</p>
+<p class="src">Forer의 실험(1948년, 백과사전 글로 확인)</p>
+</div><div class="chart"><h4>모두 똑같은 글을 받고도 “나와 잘 맞는다”고 했어요</h4><p class="stat">4.3<small>5점 만점, 학생 39명의 평균</small></p><p class="src">0점은 아주 안 맞음, 5점은 아주 잘 맞음이에요.</p><div class="watch"><b>이건 조심하세요</b><p>중요한 약속, 돈, 건강 이야기에서는 여백을 두면 안 돼요. “곧 좋은 일이 있을 거예요”처럼 누구에게나 맞는 말로 믿음을 얻으려는 사람도 조심하세요.</p></div></div></div>
+<div class="try" data-quiz="t8"></div>
+<p class="next"><a href="#t9">다음: 9 리프레이밍 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t9"><div class="wrap">
+<div class="head"><span class="no">9</span><div><h2>리프레이밍</h2><p>같은 일을 다른 액자에 넣어 보기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>같은 그림도 <b>액자</b>를 어디에 대느냐에 따라 달라 보여요. 비 오는 날, 소풍 가는 사람에게 액자를 대면 슬픈 그림이고 새싹에 대면 기쁜 그림이에요. 비는 그대로예요. 리프레이밍은 일어난 일은 그대로 두고 액자만 옮기는 거예요.</p><p class="eg"><b>예를 들면</b> 발표 전에 심장이 쿵쿵 뛸 때 “떨린다, 망했다” 대신 “몸이 힘을 모으는 중이구나, 신난다”라고 말해 보는 거예요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="seg" role="group" aria-label="액자 옮기기"><button data-f="0" aria-pressed="true">전체</button><button data-f="1">소풍 액자</button><button data-f="2">새싹 액자</button></div>
+<svg id="rf" viewBox="0 0 480 240" role="img" aria-label="비가 오는 풍경. 왼쪽에는 젖은 소풍 자리와 시무룩한 사람, 오른쪽에는 자라는 새싹"><rect width="480" height="240" fill="#a9b9c9"/><path d="M0 190q120-24 240 0t240-6V240H0Z" fill="#6f9a5b"/><g fill="#7d8fa3"><ellipse cx="110" cy="34" rx="70" ry="22"/><ellipse cx="330" cy="28" rx="90" ry="24"/></g><path d="M40 66l-8 24M90 74l-8 24M150 62l-8 24M200 84l-8 24M250 66l-8 24M300 78l-8 24M352 64l-8 24M410 82l-8 24M452 62l-8 24M60 120l-8 24M176 124l-8 24M268 122l-8 24M330 116l-8 24M438 126l-8 24" stroke="#e8f2fb" stroke-width="4" stroke-linecap="round"/><path d="M40 206h120l-16 22H24Z" fill="#ee5a3c"/><path d="M62 206h16l-4 22H56ZM104 206h16l-6 22H96Z" fill="#fff"/><g transform="translate(196 226) scale(0.95)"><path d="M-8 -36V0M8 -36V0" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-24 -54 -20 -38M15 -72Q24 -54 20 -38" stroke="var(--you2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--you)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -88Q0 -92 5 -88" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g><g transform="translate(300 0)"><path d="M30 214q-4-30 0-52M30 180q-26-4-28-24 26 0 28 24ZM30 172q4-24 30-26-2 26-30 26Z" fill="#2f8f4e" stroke="#2f8f4e" stroke-width="5" stroke-linecap="round"/><path d="M112 212q-2-20 0-34M112 190q-18-2-20-18 18 0 20 18ZM112 184q4-18 22-18-2 18-22 18Z" fill="#2f8f4e" stroke="#2f8f4e" stroke-width="4"/><circle cx="26" cy="150" r="3" fill="#fff"/></g></svg><p id="rfT" aria-live="polite" style="margin-top:12px;min-height:3.4em"></p>
+<figcaption>직접 그린 설명용 그림이에요. 단추를 눌러도 비는 그대로 내려요. 달라지는 것은 보는 자리뿐이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>일어난 일만 한 줄로 적어요</b>“면접에서 떨어졌다.” 느낌은 빼고 적어요.</div></li>
+<li><div><b>지금 액자를 알아차려요</b>“나는 쓸모없다”는 사실이 아니라 액자예요.</div></li>
+<li><div><b>다른 액자를 두 개 찾아요</b>“쓸모 있는 점은?”, “1년 뒤의 나라면 뭐라고 할까?”</div></li>
+<li><div><b>믿어지는 것 하나만 골라요</b>억지로 좋게 꾸민 말은 힘이 없어요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>발표를 앞두고</h4><p class="q">심장이 너무 뛰어.</p><p class="n"><b>원래 액자</b>진정해야 해. 떨면 안 돼.</p><p class="y"><b>바꾼 액자</b>신난다. 몸이 힘을 모으고 있네.</p><p class="why">떨림과 설렘은 몸의 느낌이 비슷해서 옮겨 가기 쉬워요.</p></div>
+<div class="chat"><h4>아이가 말대꾸할 때</h4><p class="q">싫어! 내가 할 거야!</p><p class="n"><b>원래 액자</b>버릇없게 왜 그래.</p><p class="y"><b>바꾼 액자</b>스스로 해 보고 싶구나. 그럼 양말부터 해 볼래?</p><p class="why">고집을 ‘해 보려는 마음’으로 봤어요.</p></div>
+<div class="chat"><h4>실수한 동료와</h4><p class="q">제가 서버를 멈추게 했어요…</p><p class="n"><b>원래 액자</b>조심 좀 하지.</p><p class="y"><b>바꾼 액자</b>덕분에 약한 곳을 찾았네요. 다시 안 멈추게 같이 막아요.</p><p class="why">탓하는 액자에서 고치는 액자로 옮겼어요.</p></div>
+<div class="chat"><h4>버스를 놓쳤을 때</h4><p class="q">(속으로) 아, 10분이나 기다려야 해.</p><p class="n"><b>원래 액자</b>오늘 운이 없네.</p><p class="y"><b>바꾼 액자</b>답장 못 한 문자를 지금 보내면 되겠다.</p><p class="why">10분은 그대로인데 쓰임이 달라졌어요.</p></div>
+<div class="chat"><h4>꼼꼼한 상사와</h4><p class="q">보고서를 또 고치라고 하셨어.</p><p class="n"><b>원래 액자</b>나를 괴롭히는 거야.</p><p class="y"><b>바꾼 액자</b>어디를 중요하게 보시는지 이번에 알게 됐네.</p><p class="why">다음 보고서에 쓸 정보로 바꿨어요.</p></div>
+<div class="chat"><h4>시험에 떨어졌을 때</h4><p class="q">난 머리가 나쁜가 봐.</p><p class="n"><b>원래 액자</b>그래, 포기하자.</p><p class="y"><b>바꾼 액자</b>이번 방법은 나한테 안 맞았어. 문제부터 풀어 볼까?</p><p class="why">‘나’의 문제에서 ‘방법’의 문제로 옮겼어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>면접에서 떨어진 친구와</b></p><p>“더 좋은 데 가려고 그런 거야”라고 하지 않았어요. 친구가 믿을 수 있는 만큼만 액자를 옮겼어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">나 또 떨어졌어. 난 어디서도 안 뽑을 사람인가 봐.</p><p class="y"><b>1 일어난 일만</b>이번 면접이 안 됐구나. 정말 속상하겠다.</p><p class="q">응… 마지막 질문에서 말이 막혔어.</p><p class="y"><b>2 액자 알아차리기</b>‘어디서도’는 너무 크게 들린다. 막힌 건 마지막 질문 하나였네.</p><p class="q">그건 그래. 앞은 괜찮았어.</p><p class="y"><b>3 다른 액자 찾기</b>그럼 다음에 준비할 게 뭔지는 정확히 알게 된 거네?</p><p class="q"><b>4 믿어지는 것 고르기</b>음… 그건 맞아. 그 질문은 준비할 수 있어.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">● 다르게 보기는 감정을 다루는 데 도움이 돼요.</p>
+<p>심리학에서는 ‘인지적 재평가’라고 불러요. 감정 다루는 방법을 비교한 실험 306건을 모아 보니, 다르게 보기는 작거나 중간쯤 되는 도움이 됐어요. NLP가 만든 방법은 아니고, 심리학에서 따로 연구해 왔어요.</p><p>노래방 실험(113명)도 있어요. 부르기 직전에 “나는 신난다”라고 말한 사람이 “나는 불안하다”라고 말한 사람보다 음정과 박자가 잘 맞았어요.</p>
+<p class="src">Webb 외(2012), Brooks(2014)를 소개한 미국심리학회 보도자료</p>
+</div><div class="chart"><h4>“신난다”고 말한 사람이 노래를 더 잘 불렀어요</h4><small>노래방 게임 기계가 잰 정확도</small><div class="b hi"><span>“신난다”<b>80%</b></span><i style="--w:80%"></i></div><div class="b"><span>“차분하다, 화난다, 슬프다”<b>69%</b></span><i style="--w:69%"></i></div><div class="b"><span>“불안하다”<b>53%</b></span><i style="--w:53%"></i></div><p class="src">Brooks(2014). 막대는 0에서 시작해요.</p><div class="watch"><b>이건 조심하세요</b><p>큰 슬픔을 겪은 사람에게 “좋은 점도 있잖아”라고 하면 상처가 돼요. 액자는 상대가 준비됐을 때, 상대가 고르게 하세요. 부당한 일은 다르게 볼 일이 아니라 고쳐야 할 일이에요.</p></div></div></div>
+<div class="try" data-quiz="t9"></div>
+<p class="next"><a href="#t10">다음: 10 슬라이트 오브 마우스 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t10"><div class="wrap">
+<div class="head"><span class="no">10</span><div><h2>슬라이트 오브 마우스</h2><p>굳은 믿음을 여러 방향에서 비춰 보는 14가지 말</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>동전을 앞에서만 보면 동그라미지만 옆에서 보면 <b>얇은 막대</b>예요. 굳은 믿음도 한쪽에서만 본 모양일 때가 많아요. 이 기법은 같은 믿음을 14군데에서 비춰 보는 손전등이에요. 이름은 마술사의 ‘손재주(sleight of hand)’를 ‘말재주’로 바꾼 말장난이에요.</p><p class="eg"><b>예를 들면</b> “난 원래 운동을 못해”라고 하면 “어릴 때 자전거는 어떻게 배웠어?”라고 물어요. 믿음과 다른 기억 하나가 떠올라요.</p></div>
+<div class="two">
+<figure class="fig">
+<p class="quote">“지난번에 떨었으니까, 나는 발표를 못해.”</p><p><b>손전등을 하나씩 눌러 보세요.</b></p><div data-tap="t10"></div>
+<figcaption>14가지의 이름과 순서는 로버트 딜츠의 방식을 정리한 자료를 따랐고, 문장은 새로 지었어요. 다 외울 필요는 없어요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>믿음을 그대로 되짚어요</b>“지난번에 떨어서, 못한다고 느끼는구나.”</div></li>
+<li><div><b>손전등을 하나만 골라요</b>처음엔 반대 예와 작게 쪼개기가 쉬워요.</div></li>
+<li><div><b>질문으로 비춰요</b>“틀렸어”가 아니라 “이런 때는 어땠어?”예요.</div></li>
+<li><div><b>고개를 저으면 멈춰요</b>이기려고 하면 믿음은 더 단단해지기 쉬워요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>운동을 포기한 친구와</h4><p class="q">난 의지가 약해서 안 돼.</p><p class="n"><b>맞서기</b>맞아, 좀 약하긴 하지.</p><p class="y"><b>비춰 보기</b>이 회사는 7년이나 다녔잖아. 그건 뭐라고 불러?</p><p class="why">반대 예: 의지가 있었던 장면을 꺼냈어요.</p></div>
+<div class="chat"><h4>늦었다고 느끼는 어른과</h4><p class="q">이 나이에 무슨 공부야.</p><p class="n"><b>맞서기</b>요즘은 백 세 시대잖아요!</p><p class="y"><b>비춰 보기</b>공부에서 제일 걱정되는 게 나이예요, 외우는 거예요?</p><p class="why">작게 쪼개기: ‘나이’라는 큰 덩어리를 나눴어요.</p></div>
+<div class="chat"><h4>회의에서</h4><p class="q">그건 예전에 해 봤는데 안 됐어요.</p><p class="n"><b>맞서기</b>이번엔 다르다니까요.</p><p class="y"><b>비춰 보기</b>그때 안 된 까닭이 뭐였어요? 지금도 그대로인가요?</p><p class="why">근거 확인: 반대가 정보로 바뀌었어요.</p></div>
+<div class="chat"><h4>엄한 부모님과</h4><p class="q">공부 못하면 끝이야.</p><p class="n"><b>맞서기</b>그건 옛날 생각이에요.</p><p class="y"><b>비춰 보기</b>제가 잘되길 바라시는 거죠? 저도 그걸 이야기하고 싶어요.</p><p class="why">의도: 말 뒤의 걱정을 먼저 봤어요.</p></div>
+<div class="chat"><h4>도움을 못 청하는 동료와</h4><p class="q">부탁하면 무능해 보여요.</p><p class="n"><b>맞서기</b>아니에요, 괜찮아요.</p><p class="y"><b>비춰 보기</b>제가 지난주에 부탁했을 때, 저를 그렇게 보셨어요?</p><p class="why">스스로에게 대 보기: 자기 규칙을 되돌아보게 했어요.</p></div>
+<div class="chat"><h4>나 자신에게</h4><p class="q">(속으로) 거절하면 나쁜 사람이야.</p><p class="n"><b>맞서기</b>그래, 그냥 해 주자.</p><p class="y"><b>비춰 보기</b>늘 다 들어주면 나중에 나는 어떻게 될까?</p><p class="why">결과: 믿음이 데려가는 곳을 봤어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>그림을 그만둔 아이와</b></p><p>“소질 있어!”라고 이기려 들지 않았어요. 아이가 스스로 “색은 예쁘대”까지 갔어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">난 그림에 소질이 없어. 친구가 내 그림 이상하대.</p><p class="y"><b>1 그대로 되짚기</b>이상하다는 말을 듣고, 소질이 없다고 느꼈구나.</p><p class="q">응. 이제 안 그릴 거야.</p><p class="y"><b>2 하나 고르기 · 3 질문으로</b>이상하다고 한 게 그림 전체야, 어느 한 군데야?</p><p class="q">…손가락. 여섯 개 그렸거든.</p><p class="y">아하, 손가락이었구나. 나머지는 뭐래?</p><p class="q">색은 예쁘대.</p><p class="y"><b>4 멈추기</b>(웃으며) 그렇구나. 물감은 여기 둘게.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">○ 이 14가지가 믿음을 바꾼다는 증거는 찾지 못했어요.</p>
+<p>로버트 딜츠가 리처드 밴들러의 말솜씨를 분석해 정리했다고 알려져 있어요. 효과를 비교한 실험은 찾지 못했어요.</p><p>생각이 다른 사람과 대화하는 법은 따로 연구가 있어요. 상대의 말을 <b>귀 기울여 받아들이는 말투</b>를 쓴 사람은 함께 일하고 싶은 사람으로 보였고, 글도 더 설득력 있다는 평가를 받았어요. 말로 이기는 기술보다 이쪽이 근거가 있어요.</p>
+<p class="src">Yeomans 외(2020)</p>
+</div><div class="watch" style="margin:0;align-self:start"><b>이건 조심하세요</b><p>이 기법은 말싸움에서 이기는 무기로 쓰이기 쉬워요. 상대가 “말로는 못 당하겠네”라고 하면 이미 실패한 거예요. 한 대화에 한두 개만 쓰고, 꼭 상대의 답을 들으세요.</p></div></div>
+<div class="try" data-quiz="t10"></div>
+<p class="next"><a href="#t11">다음: 11 메타포 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t11"><div class="wrap">
+<div class="head"><span class="no">11</span><div><h2>메타포</h2><p>이야기와 비유로 전하기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>처음 가는 섬에는 <b>다리</b>가 있어야 건너갈 수 있죠. 비유는 상대가 이미 아는 땅과 처음 보는 섬을 잇는 다리예요. “인터넷 속도는 수도관 굵기 같아요”라고 하면, 수도관을 아는 사람은 바로 건너올 수 있어요.</p><p class="eg"><b>예를 들면</b> 백신이 뭐냐고 묻는 아이에게 “몸속 경찰에게 도둑의 사진을 미리 보여 주는 거야”라고 말해요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 480 190" role="img" aria-label="왼쪽 땅과 오른쪽 섬을 다리가 잇고, 사람이 다리를 건너는 그림"><rect width="480" height="190" rx="12" fill="light-dark(#cfe8f6,#23394a)"/><path d="M0 150q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0V178a12 12 0 0 1-12 12H12A12 12 0 0 1 0 178Z" fill="#2f7fb8"/><path d="M0 92H130L112 190H12A12 12 0 0 1 0 178Z" fill="#8a6a42"/><path d="M0 84H134V98H0Z" fill="#5f9a52"/><path d="M350 92H480V178a12 12 0 0 1-12 12H366Z" fill="#8a6a42"/><path d="M346 84H480V98H346Z" fill="#5f9a52"/><path d="M126 90Q240 40 354 90" fill="none" stroke="#7a4e2c" stroke-width="10"/><path d="M160 76v-26M200 64v-26M240 60v-26M280 64v-26M320 76v-26M130 62Q240 10 350 62" fill="none" stroke="#7a4e2c" stroke-width="4"/><g transform="translate(226 54) scale(0.48)"><path d="M-6 -36L-20 0M6 -36L18 -2" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-13 -72Q-28 -60 -28 -44M13 -72Q26 -62 32 -50" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -91Q0 -86 5 -91" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g></svg><div class="three" style="margin-top:10px"><div><b>아는 것</b><small>수도관이 굵으면 물이 콸콸 나온다</small></div><div><b>다리</b><small>“~와 같아요”</small></div><div><b>새로운 것</b><small>인터넷 선이 넓으면 영상이 바로 뜬다</small></div></div>
+<figcaption>직접 그린 설명용 그림이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>전할 말을 한 줄로 줄여요</b>“백업은 미리 해야 한다.”</div></li>
+<li><div><b>상대가 잘 아는 것을 골라요</b>요리하는 사람에게는 부엌, 아이에게는 놀이터예요.</div></li>
+<li><div><b>닮은 점 하나만 이어요</b>닮은 점이 많으면 오히려 헷갈려요.</div></li>
+<li><div><b>안 닮은 점도 말해요</b>“다만 물과 달리 데이터는 복사할 수 있어요.”</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>부모님께 클라우드를 설명할 때</h4><p class="q">사진이 어디로 올라간다는 거야?</p><p class="n"><b>그대로 설명</b>원격 서버에 저장되는 거예요.</p><p class="y"><b>비유로 설명</b>사진을 은행 금고에 맡기는 거예요. 휴대폰을 잃어버려도 금고에는 있어요.</p><p class="why">은행은 이미 잘 아시는 곳이에요.</p></div>
+<div class="chat"><h4>아이에게 화를 설명할 때</h4><p class="q">화가 나면 어떡해?</p><p class="n"><b>그대로 설명</b>참아야지.</p><p class="y"><b>비유로 설명</b>화는 물이 끓는 주전자 같아. 뚜껑을 꽉 막지 말고 김을 조금씩 빼자.</p><p class="why">참기만 하면 안 되는 까닭이 그림으로 보여요.</p></div>
+<div class="chat"><h4>급한 일정을 말릴 때</h4><p class="q">시험은 건너뛰고 바로 내보내죠.</p><p class="n"><b>그대로 설명</b>품질에 문제가 생깁니다.</p><p class="y"><b>비유로 설명</b>안전띠를 안 매고 출발하는 셈이에요. 매는 데 이틀이면 돼요.</p><p class="why">위험과 걸리는 시간을 함께 떠올리게 했어요.</p></div>
+<div class="chat"><h4>기술 빚을 설명할 때</h4><p class="q">잘 돌아가는데 왜 고쳐요?</p><p class="n"><b>그대로 설명</b>기술 부채가 쌓였어요.</p><p class="y"><b>비유로 설명</b>설거지를 미룬 부엌이에요. 요리는 되지만 갈수록 오래 걸려요.</p><p class="why">코드를 몰라도 ‘미룬 설거지’는 알아요.</p></div>
+<div class="chat"><h4>연습을 지루해하는 학생과</h4><p class="q">왜 맨날 같은 것만 해요?</p><p class="n"><b>그대로 설명</b>기초가 중요해.</p><p class="y"><b>비유로 설명</b>길이 없는 풀밭도 매일 걸으면 길이 되잖아. 지금 길을 내는 중이야.</p><p class="why">되풀이하는 까닭이 이야기로 남아요.</p></div>
+<div class="chat"><h4>나 자신에게</h4><p class="q">(속으로) 왜 이렇게 느리지?</p><p class="n"><b>그대로 설명</b>남들은 벌써 저만큼 갔는데.</p><p class="y"><b>비유로 설명</b>대나무는 뿌리부터 뻗는대. 지금은 뿌리 차례야.</p><p class="why">조급한 마음에 숨 쉴 틈을 줬어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>할아버지께 비밀번호를 설명할 때</b></p><p>설명은 한 번이었는데, 다음에 할 일은 할아버지가 먼저 말씀하셨어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">비밀번호를 왜 다 다르게 하라는 거냐?</p><p class="y"><b>1 한 줄로 줄이기</b>(전할 말: 하나가 새면 다 뚫린다)</p><p class="y"><b>2 아는 것 고르기 · 3 닮은 점 하나</b>집, 차, 금고를 열쇠 하나로 다 연다고 해 보세요. 그걸 잃어버리면요?</p><p class="q">큰일이지. 다 열리잖아.</p><p class="y">비밀번호도 똑같아요.</p><p class="y"><b>4 안 닮은 점도</b>다만 비밀번호는 잃어버린 줄도 모를 수 있어요. 그래서 더 나눠야 해요.</p><p class="q">그럼 은행 것부터 바꾸자.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 비유는 조금 더 설득력 있어요.</p>
+<p>비유로 쓴 글과 그대로 쓴 글을 비교한 연구들을 두 번(2002년, 2018년) 모아 봤어요. 두 번 다 비유 쪽이 더 설득력 있었지만 <b>차이는 작았어요.</b></p><p>2002년 분석에서는 조건이 맞을 때 차이가 커졌어요. 새로운 비유를, 잘 아는 것에 대해, 글 앞쪽에서, 하나만 쓸 때였어요.</p>
+<p class="src">Sopory와 Dillard(2002, 초록), Communication Studies에 실린 2018년 메타분석(초록)</p>
+</div><div class="chart"><h4>비유 하나를 앞에 쓸 때 가장 힘이 있었어요</h4><small>설득 효과의 크기(r). 숫자가 클수록 차이가 커요. 0이면 차이 없음, 1이 최대예요.</small><div class="b"><span>비유 전체 평균<b>0.07</b></span><i style="--w:7%"></i></div><div class="b hi"><span>조건이 가장 좋을 때<b>0.42</b></span><i style="--w:42%"></i></div><p class="src">Sopory와 Dillard(2002). 막대의 끝은 1이에요.</p><div class="watch"><b>이건 조심하세요</b><p>비유는 증거가 아니에요. “나라는 가정과 같다” 같은 말은 그럴듯해도 다른 점이 더 많을 수 있어요. 중요한 결정에서는 비유 다음에 꼭 사실을 확인하세요.</p></div></div></div>
+<div class="try" data-quiz="t11"></div>
+<p class="next"><a href="#t12">다음: 12 앵커링 <span aria-hidden="true">→</span></a></p>
+</div></section>
+</div>
+<div class="view" id="g3" data-view="g3">
+<div class="gh"><div class="wrap"><h1>감정과 상태</h1><p>떨림과 불편한 느낌을 다루는 법</p></div></div>
+<section id="t12"><div class="wrap">
+<div class="head"><span class="no">12</span><div><h2>앵커링</h2><p>신호 하나에 좋은 느낌을 묶어 두기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>급식 종이 울리면 갑자기 배가 고파지죠. 종소리와 밥이 <b>여러 번 함께</b> 있었기 때문이에요. 앵커링은 이런 종을 내가 직접 만드는 거예요. 자신 있던 순간을 떠올릴 때마다 엄지와 검지를 맞대면, 나중에 그 손동작이 종소리 구실을 하길 바라는 거예요. ‘앵커’는 배를 붙잡아 두는 닻이라는 뜻이에요.</p><p class="eg"><b>예를 들면</b> 시험장에 들어가기 전마다 같은 노래 한 곡을 듣는 것도 앵커예요. 그 노래가 “이제 집중할 시간”이라는 종이 돼요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 480 220" role="img" aria-label="감정의 세기가 산 모양으로 올라갔다 내려오고, 꼭대기 바로 앞에 신호를 주는 자리가 표시된 그림"><path d="M20 190H466M20 190V20" stroke="var(--gray)" stroke-width="2" fill="none"/><path d="M190 88C204 66 222 50 244 46V190H190Z" fill="var(--sun)"/><path d="M24 184C110 180 150 150 184 98C206 62 226 44 256 44C310 44 330 150 460 180" fill="none" stroke="var(--me)" stroke-width="8" stroke-linecap="round"/><g fill="var(--ink)" font-size="19" font-family="Jua,sans-serif"><text x="30" y="36">느낌의 세기</text><text x="286" y="50">가장 강할 때</text><text x="190" y="212">여기서 신호</text><text x="410" y="212">시간</text></g></svg><div class="three" style="margin-top:6px"><div><b>떠올리기</b><small>생생한 장면 하나</small></div><div><b>신호 주기</b><small>제일 강해지기 직전</small></div><div><b>떼기</b><small>느낌이 줄기 전에</small></div></div>
+<figcaption>직접 그린 설명용 그림이고 실제로 잰 값이 아니에요. NLP에서 권하는 ‘신호를 주는 때’를 나타냈어요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>자신 있던 장면을 하나 골라요</b>작아도 돼요. “발표가 끝나고 박수를 받았을 때.”</div></li>
+<li><div><b>그 장면으로 들어가요</b>보이던 것, 들리던 것, 몸의 느낌을 차례로 떠올려요.</div></li>
+<li><div><b>느낌이 커질 때 신호를 줘요</b>엄지와 검지를 맞대요. 평소에 잘 안 하는 동작이 좋아요.</div></li>
+<li><div><b>여러 날 되풀이하고 시험해요</b>신호만 줬을 때 느낌이 조금이라도 오는지 봐요. 안 오면 장면을 바꿔요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>발표하기 전</h4><p class="q">(속으로) 곧 내 차례야. 손에 땀이 나.</p><p class="n"><b>그냥 가기</b>(대본만 계속 넘긴다)</p><p class="y"><b>신호 쓰기</b>(엄지와 검지를 맞대고) 그때 잘했던 그 느낌으로.</p><p class="why">연습해 둔 신호가 시작 단추가 돼요.</p></div>
+<div class="chat"><h4>공부를 시작할 때</h4><p class="q">책상에 앉았는데 자꾸 딴생각이 나.</p><p class="n"><b>그냥 가기</b>집중해! 집중!</p><p class="y"><b>신호 쓰기</b>(늘 켜는 스탠드를 켜고) 불이 켜지면 25분만.</p><p class="why">스탠드는 공부할 때만 켜야 신호가 돼요.</p></div>
+<div class="chat"><h4>잠들기 전에</h4><p class="q">누워도 머리가 안 꺼져.</p><p class="n"><b>그냥 가기</b>(휴대폰을 본다)</p><p class="y"><b>신호 쓰기</b>(늘 같은 차를 마시고 같은 음악을 튼다)</p><p class="why">날마다 같은 순서가 “잘 시간”이라는 종이 돼요.</p></div>
+<div class="chat"><h4>운동 경기에서</h4><p class="q">방금 실수했어. 흔들린다.</p><p class="n"><b>그냥 가기</b>(실수를 계속 떠올린다)</p><p class="y"><b>신호 쓰기</b>(손목 밴드를 한 번 당기고) 다음 공.</p><p class="why">실수와 다음 공 사이에 선을 그었어요.</p></div>
+<div class="chat"><h4>나쁜 앵커를 알아차릴 때</h4><p class="q">회사 메신저 소리만 나면 가슴이 철렁해.</p><p class="n"><b>그냥 가기</b>예민해서 그래.</p><p class="y"><b>신호 쓰기</b>(소리를 다른 것으로 바꾼다)</p><p class="why">소리와 나쁜 일이 묶였어요. 새 소리로 새로 시작해요.</p></div>
+<div class="chat"><h4>가족과</h4><p class="q">(싸울 때마다 식탁에 앉아 이야기한다)</p><p class="n"><b>그냥 가기</b>(오늘도 식탁에서 따진다)</p><p class="y"><b>신호 쓰기</b>(어려운 이야기는 산책하며 한다)</p><p class="why">식탁이 ‘싸우는 자리’로 묶이지 않게 했어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>첫 출근 전날 밤, 혼자 연습하기</b></p><p>사이에 딴생각을 하는 까닭은, 신호만으로 느낌이 오는지 확인하려는 거예요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">내일 자기소개를 해야 하는데 떨려.</p><p class="y"><b>1 장면 고르기</b>동아리에서 처음 노래 부른 날. 끝나고 다들 웃었지.</p><p class="y"><b>2 들어가기</b>조명이 따뜻했고, 박수 소리가 들렸고, 가슴이 쫙 펴졌어.</p><p class="y"><b>3 신호 주기</b>(느낌이 커질 때 엄지와 검지를 맞댄다. 다섯까지 세고 뗀다)</p><p class="q">(물을 마시고 딴생각을 한다)</p><p class="y"><b>4 시험하기</b>(손가락만 맞대 본다) …어깨가 조금 펴지네. 세 번 더 해 보자.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">○ 신호와 느낌이 묶이는 건 사실이지만, NLP 방식의 효과는 확인이 부족해요.</p>
+<p>어떤 신호와 경험이 함께 되풀이되면 묶인다는 것은 오래전부터 알려진 학습 원리예요. NLP는 이것을 “앵커”라고 불러요.</p><p>하지만 손가락을 맞대는 식의 앵커링만 따로 떼어 효과를 확인한 믿을 만한 연구는 찾지 못했어요. NLP 치료 연구 12편을 모은 분석에서는 중간쯤 되는 효과가 나왔는데, 연구마다 방법이 많이 달랐고 심사를 거치지 않은 글도 섞여 있었어요.</p>
+<p class="src">NLP를 정리한 짧은 검토 논문(미국 국립의학도서관 PMC에서 읽음)</p>
+</div><div class="watch" style="margin:0;align-self:start"><b>이건 조심하세요</b><p>신호는 용기를 조금 보탤 뿐 연습을 대신하지 못해요. 그리고 다른 사람 몰래 신호를 심으려고 하지 마세요. 상대의 동의 없이 감정을 건드리는 일이에요.</p></div></div>
+<div class="try" data-quiz="t12"></div>
+<p class="next"><a href="#t13">다음: 13 앵커 붕괴 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t13"><div class="wrap">
+<div class="head"><span class="no">13</span><div><h2>앵커 붕괴</h2><p>불편한 신호와 든든한 신호를 한꺼번에 켜기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>아주 찬물에 따뜻한 물을 부으면 <b>미지근한 물</b>이 되죠. 앵커 붕괴는 떨리는 느낌과 든든한 느낌을 한 그릇에 부어 떨림을 덜 차갑게 만들려는 방법이에요. 이름은 무섭지만, 무너지는 것은 나쁜 느낌과 신호 사이의 끈이에요.</p><p class="eg"><b>예를 들면</b> 치과가 싫은 아이가 치과에 갈 때마다 제일 좋아하는 인형을 안고 좋아하는 노래를 들어요. ‘치과=무서움’에 ‘인형=포근함’이 섞여요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 480 170" role="img" aria-label="파란 찬물 컵과 빨간 따뜻한 물 컵을 섞어 보라색 미지근한 물 컵이 되는 그림"><path d="M30 40H126L116 156H40Z" fill="#5b8def"/><path d="M24 26H132L120 162H36Z" fill="none" stroke="var(--gray)" stroke-width="5" stroke-linejoin="round"/><path d="M46 56l5 60" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><path d="M190 40H286L276 156H200Z" fill="#f0785c"/><path d="M184 26H292L280 162H196Z" fill="none" stroke="var(--gray)" stroke-width="5" stroke-linejoin="round"/><path d="M206 56l5 60" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><path d="M350 40H446L436 156H360Z" fill="#a079c4"/><path d="M344 26H452L440 162H356Z" fill="none" stroke="var(--gray)" stroke-width="5" stroke-linejoin="round"/><path d="M366 56l5 60" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/><g fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"><path d="M148 96h24M160 84v24M310 90h24M310 104h24"/><path d="M226 34q-8-10 0-20M250 34q-8-10 0-20" stroke-width="4"/></g></svg><div class="three"><div><b>떨리는 기억</b><small>오른손 주먹</small></div><div><b>든든한 기억</b><small>왼손 주먹, 더 크게</small></div><div><b>함께 켜기</b><small>떨림이 옅어지는지 보기</small></div></div>
+<figcaption>직접 그린 설명용 그림이에요. 실제 감정이 물처럼 섞인다는 뜻은 아니에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>살짝 불편한 기억만 골라요</b>10점 만점에 3점쯤이에요. 큰 상처는 혼자 다루지 마세요.</div></li>
+<li><div><b>든든한 기억을 여러 개 모아요</b>불편한 것보다 훨씬 크게 만들어 둬요.</div></li>
+<li><div><b>두 신호를 함께 켜요</b>양손을 쥐고 두 느낌을 같이 두다가, 불편한 손부터 풀어요.</div></li>
+<li><div><b>다시 떠올려 봐요</b>3점이 그대로면 멈춰도 괜찮아요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>치과에 갈 때</h4><p class="q">치과 냄새만 맡아도 싫어.</p><p class="n"><b>피하기</b>(예약을 또 미룬다)</p><p class="y"><b>좋은 것 섞기</b>(좋아하는 노래를 이어폰으로 들으며 간다)</p><p class="why">냄새 하나에 싫은 기억만 붙어 있지 않게 했어요.</p></div>
+<div class="chat"><h4>전화가 무서울 때</h4><p class="q">모르는 번호가 오면 심장이 뛰어.</p><p class="n"><b>피하기</b>(안 받는다)</p><p class="y"><b>좋은 것 섞기</b>(친한 친구에게 하루 한 번 전화한다)</p><p class="why">‘전화’에 편안한 경험을 하나씩 더했어요.</p></div>
+<div class="chat"><h4>수학을 싫어하는 아이와</h4><p class="q">수학책만 봐도 배 아파.</p><p class="n"><b>피하기</b>참고 해.</p><p class="y"><b>좋은 것 섞기</b>(좋아하는 간식을 먹으며 쉬운 문제 두 개만)</p><p class="why">아주 쉬운 것과 좋은 것을 함께 뒀어요.</p></div>
+<div class="chat"><h4>실수했던 회의실에서</h4><p class="q">저 회의실만 가면 그날이 떠올라.</p><p class="n"><b>피하기</b>(다른 방을 잡는다)</p><p class="y"><b>좋은 것 섞기</b>(그 방에서 친한 동료와 커피를 마신다)</p><p class="why">같은 장소에 새 기억을 덧칠했어요.</p></div>
+<div class="chat"><h4>물이 무서운 아이와</h4><p class="q">수영장 싫어!</p><p class="n"><b>피하기</b>(물에 풍덩 넣는다)</p><p class="y"><b>좋은 것 섞기</b>(발만 담그고 물총 놀이를 한다)</p><p class="why">무서움이 작을 때 즐거움을 크게 섞었어요.</p></div>
+<div class="chat"><h4>어색한 친척 모임에서</h4><p class="q">명절만 되면 어깨가 굳어.</p><p class="n"><b>피하기</b>(방에 들어가 안 나온다)</p><p class="y"><b>좋은 것 섞기</b>(좋아하는 사촌과 전을 함께 부친다)</p><p class="why">그날의 모든 장면이 불편하지는 않게 됐어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>실수했던 회의실에 다시 들어가기 전</b></p><p>마지막은 상상이 아니라 실제로 들어가는 거예요. 새 경험이 가장 힘이 세요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">저 방에서 말이 꼬였지. 생각하면 3점쯤 불편해.</p><p class="y"><b>1 작은 것만 고르기</b>3점이면 혼자 해 볼 만해.</p><p class="y"><b>2 든든한 기억 모으기</b>고객이 고맙다고 한 날, 팀이 크게 웃은 날, 어제 연습이 잘된 것.</p><p class="y"><b>3 함께 켜기</b>(오른손에 그날을, 왼손에 세 장면을 두고 같이 쥔다. 오른손부터 편다)</p><p class="q">…음, 이상하게 그날 장면이 좀 싱거워.</p><p class="y"><b>4 다시 떠올리기</b>2점. 이 정도면 들어가서 물 한잔 마셔 보자.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 비슷한 방법을 연구한 결과가 엇갈려요.</p>
+<p>심리학에는 싫은 것에 좋은 것을 짝지어 주는 ‘역조건화’가 있어요. 싫다는 <b>느낌이나 취향</b>을 바꾸는 데는 도움이 되는 편이에요.</p><p>하지만 어른의 <b>두려움</b>을 오래 줄이는 데 더 낫다는 증거는 적어요. 거미 공포 연구에서는 좋은 것을 섞어도, 그냥 조금씩 마주하는 방법보다 낫지 않았어요. 손을 쥐는 NLP 방식을 따로 시험한 연구는 찾지 못했어요.</p>
+<p class="src">Keller 외(2020) 검토 논문</p>
+</div><div class="watch" style="margin:0;align-self:start"><b>혼자 하지 마세요</b><p>사고, 폭력, 큰 상실처럼 떠올리면 숨이 막히는 기억에는 쓰지 마세요. 두 느낌이 섞이는 대신 나쁜 느낌이 더 번질 수 있어요. 이런 기억은 전문가와 함께 다뤄요.</p></div></div>
+<div class="try" data-quiz="t13"></div>
+<p class="next"><a href="#t14">다음: 14 탁월성의 원 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t14"><div class="wrap">
+<div class="head"><span class="no">14</span><div><h2>탁월성의 원</h2><p>바닥에 원을 그리고 자신 있는 나로 들어가기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>만화 주인공은 <b>변신하는 자리</b>가 있죠. 탁월성의 원은 내 변신 자리예요. 바닥에 훌라후프만 한 원이 있다고 상상하고, 그 안을 자신 있던 순간으로 채운 다음 한 걸음 들어가요. 12번 앵커링의 신호가 손가락 대신 ‘자리’가 된 거예요.</p><p class="eg"><b>예를 들면</b> 무대 뒤에서 바닥에 테이프로 작은 동그라미를 붙여 두고, 숨을 한 번 쉰 뒤 그 안으로 들어가 어깨를 펴는 거예요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="pair"><div><svg viewBox="0 0 220 190" role="img" aria-label="한 사람이 바닥의 원 밖에 서 있는 그림"><ellipse cx="146" cy="166" rx="58" ry="15" fill="none" stroke="var(--gray)" stroke-width="4"/><g transform="translate(56 168) scale(1.05)"><path d="M-8 -36V0M8 -36V0" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-24 -54 -20 -38M15 -72Q24 -54 20 -38" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -88Q0 -92 5 -88" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g></svg><b>원 밖</b><small>자신 있던 순간을 떠올려 원을 채워요</small></div><div><svg viewBox="0 0 220 190" role="img" aria-label="한 사람이 빛나는 원 안에서 두 팔을 벌린 그림"><path d="M52 166L78 10H142L168 166Z" fill="var(--sun)" opacity=".75"/><ellipse cx="110" cy="166" rx="58" ry="15" fill="var(--sun)" stroke="light-dark(#e0a800,#f2c14e)" stroke-width="4"/><g transform="translate(110 168) scale(1.05)"><path d="M-8 -36V0M8 -36V0" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-34 -84 -36 -104M15 -72Q34 -84 36 -104" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -91Q0 -86 5 -91" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g></svg><b>원 안</b><small>느낌이 찼을 때 한 걸음 들어가요</small></div></div>
+<figcaption>직접 그린 설명용 그림이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>바닥에 원을 그려요</b>상상이어도 되고, 방석이나 테이프여도 돼요.</div></li>
+<li><div><b>잘했던 순간 세 개로 채워요</b>색도 정해 봐요. “노란 원.”</div></li>
+<li><div><b>느낌이 차면 한 걸음 들어가요</b>어깨를 펴고 숨을 천천히 두 번 쉬어요. 흐려지면 나와요.</div></li>
+<li><div><b>들어간 채로 첫 문장을 말해요</b>실제로 할 일을 원 안에서 한 번 해 보는 게 핵심이에요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>면접 대기실에서</h4><p class="q">(속으로) 내 이름 부르면 어떡하지.</p><p class="n"><b>그냥 시작</b>(다리를 떤다)</p><p class="y"><b>원에 들어가기</b>(발밑에 원을 그리고 한 걸음) 첫 문장, “안녕하세요.”</p><p class="why">불안한 시간에 할 일이 생겼어요.</p></div>
+<div class="chat"><h4>운동선수가</h4><p class="q">자유투가 자꾸 짧아.</p><p class="n"><b>그냥 시작</b>힘을 더 줘야지.</p><p class="y"><b>원에 들어가기</b>(선 앞에서 공을 두 번 튀기고 선다)</p><p class="why">날마다 같은 순서가 원의 구실을 해요.</p></div>
+<div class="chat"><h4>아이의 학예회 전</h4><p class="q">나 못 나가겠어.</p><p class="n"><b>그냥 시작</b>괜찮아, 빨리 나가!</p><p class="y"><b>원에 들어가기</b>여기 마법 방석이 있어. 밟으면 연습할 때처럼 되는 거야. 같이 밟아 볼까?</p><p class="why">‘용기 내’보다 할 수 있는 동작이 쉬워요.</p></div>
+<div class="chat"><h4>화상 회의 전에</h4><p class="q">카메라가 켜지면 얼어.</p><p class="n"><b>그냥 시작</b>(바로 접속한다)</p><p class="y"><b>원에 들어가기</b>(의자에서 일어나 원 안에 서서 인사 연습)</p><p class="why">앉은 채로는 바뀌지 않던 몸을 먼저 바꿨어요.</p></div>
+<div class="chat"><h4>어려운 전화를 걸기 전</h4><p class="q">거절해야 하는데 말이 안 나와.</p><p class="n"><b>그냥 시작</b>(내일로 미룬다)</p><p class="y"><b>원에 들어가기</b>(창가 자리로 가서) 여기는 또렷하게 말하는 자리.</p><p class="why">자리 하나를 그 일에만 써요.</p></div>
+<div class="chat"><h4>하루를 마칠 때</h4><p class="q">집에 와도 회사 생각이 나.</p><p class="n"><b>그냥 시작</b>(소파에서 메일을 본다)</p><p class="y"><b>원에 들어가기</b>(현관 매트를 밟으며) 여기부터는 집.</p><p class="why">들어가는 원뿐 아니라 나오는 선도 만들 수 있어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>결혼식 축사를 하기 전, 복도에서</b></p><p>떨림이 없어진 것이 아니에요. 떨리는 채로 첫 문장을 말할 수 있게 됐어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">손이 떨려. 종이도 떨릴 것 같아.</p><p class="y"><b>1 원 그리기</b>저기 타일 한 칸. 저게 내 원이야.</p><p class="y"><b>2 채우기</b>친구가 배꼽 잡고 웃던 날, 졸업식 날, 어제 거울 앞에서 잘된 연습.</p><p class="y"><b>3 들어가기</b>(한 걸음. 어깨를 펴고 숨을 두 번)</p><p class="q">아직 떨리긴 하는데… 아까보단 나아.</p><p class="y"><b>4 첫 문장 말하기</b>“안녕하세요, 신부의 십 년 친구입니다.” 됐다. 가자.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ ‘짧은 의식’이 도움이 된 실험이 있어요.</p>
+<p>탁월성의 원을 직접 시험한 믿을 만한 연구는 찾지 못했어요. 대신 비슷한 연구가 있어요. 노래하기 전에 <b>정해진 순서의 짧은 의식</b>(느낌을 그리고, 소금을 뿌리고, 다섯을 세고, 종이를 구겨 버리기)을 한 학생이 조용히 앉아 있던 학생보다 덜 떨었고 더 정확히 불렀어요.</p><p>같은 행동도 ‘아무 행동’이라고 부르면 효과가 작았고 ‘의식’이라고 부르면 더 나았어요. 연구 규모는 작아요.</p>
+<p class="src">Brooks 외(2016)</p>
+</div><div class="chart"><h4>의식을 한 쪽이 노래를 더 정확하게 불렀어요</h4><small>노래방 게임 기계가 잰 정확도, 대학생 85명</small><div class="b hi"><span>짧은 의식을 함<b>78.5%</b></span><i style="--w:78.5%"></i></div><div class="b"><span>조용히 앉아 있음<b>65.7%</b></span><i style="--w:65.7%"></i></div><p class="src">Brooks 외(2016), 실험 1a. 막대는 0에서 시작해요.</p><div class="watch"><b>이건 조심하세요</b><p>의식이 길어지면 짐이 돼요. “그 매트가 없어서 못 했어”가 되지 않게 30초 안에, 어디서나 할 수 있게 만드세요.</p></div></div></div>
+<div class="try" data-quiz="t14"></div>
+<p class="next"><a href="#t15">다음: 15 하위양식 바꾸기 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t15"><div class="wrap">
+<div class="head"><span class="no">15</span><div><h2>하위양식 바꾸기</h2><p>떠오른 장면의 크기, 색, 거리를 조절하기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>같은 공포 영화도 <b>극장 큰 화면</b>으로 볼 때와 <b>작은 휴대폰</b>으로 볼 때 무서움이 달라요. 머릿속 장면도 비슷해요. 크고 가깝고 선명하면 느낌이 세고, 작고 멀고 흐리면 약해지기 쉬워요. 하위양식은 이런 화면 설정을 말해요. 머릿속 리모컨을 써 보는 거예요.</p><p class="eg"><b>예를 들면</b> 낮에 들은 싫은 말이 자꾸 떠오르면, 그 목소리를 만화 속 오리 목소리로 바꿔 들어 보세요. 말은 같은데 힘이 빠져요.</p></div>
+<div class="two">
+<figure class="fig">
+<p><b>리모컨을 눌러 화난 얼굴을 바꿔 보세요.</b></p><div class="tv"><svg id="sub" viewBox="0 0 200 230" role="img" aria-label="화난 얼굴 그림"></svg></div><div class="seg" role="group" aria-label="장면 설정" style="margin-top:12px"><button data-v="s">작게</button><button data-v="g">흑백</button><button data-v="b">흐리게</button></div><p id="subT" aria-live="polite" style="min-height:3.4em"></p>
+<figcaption>직접 그린 연습용 그림이에요. 화면을 바꿔도 있었던 일이 없어지지는 않아요. 떠오를 때의 힘을 조절하는 연습이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>떠오르는 장면을 그대로 봐요</b>크기, 색, 거리, 소리가 어떤지 살펴요.</div></li>
+<li><div><b>하나씩만 바꿔요</b>먼저 멀리, 그다음 작게, 그다음 흑백으로요.</div></li>
+<li><div><b>어느 것이 잘 듣는지 찾아요</b>사람마다 달라요. 소리를 줄이는 게 나은 사람도 있어요.</div></li>
+<li><div><b>좋은 장면은 거꾸로 해요</b>가깝게, 크게, 환하게 키워요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>싫은 말이 맴돌 때</h4><p class="q">“그것도 몰라?”라는 말이 계속 들려.</p><p class="n"><b>그냥 두기</b>(열 번 더 떠올린다)</p><p class="y"><b>리모컨 쓰기</b>(그 목소리를 오리 목소리로 바꿔 듣는다)</p><p class="why">내용은 같아도 무서운 말투가 사라져요.</p></div>
+<div class="chat"><h4>할 일이 산처럼 보일 때</h4><p class="q">할 일이 눈앞에 꽉 찼어.</p><p class="n"><b>그냥 두기</b>(이불을 덮는다)</p><p class="y"><b>리모컨 쓰기</b>(장면을 벽에 붙은 작은 메모지로 줄인다)</p><p class="why">작아지니 하나씩 떼어 볼 마음이 생겨요.</p></div>
+<div class="chat"><h4>무서운 장면을 본 아이와</h4><p class="q">영화 귀신이 자꾸 생각나.</p><p class="n"><b>그냥 두기</b>그건 가짜야.</p><p class="y"><b>리모컨 쓰기</b>그 귀신에게 분홍 치마를 입히고 콩알만 하게 줄여 볼까?</p><p class="why">아이가 장면의 주인이 됐어요.</p></div>
+<div class="chat"><h4>가고 싶은 여행을 떠올릴 때</h4><p class="q">저축이 재미없어.</p><p class="n"><b>그냥 두기</b>참아야지 뭐.</p><p class="y"><b>리모컨 쓰기</b>(바다 장면을 크고 환하게, 파도 소리도 켠다)</p><p class="why">좋은 장면은 키울수록 힘이 돼요.</p></div>
+<div class="chat"><h4>부끄러운 기억이 떠오를 때</h4><p class="q">아, 그때 왜 그랬지!</p><p class="n"><b>그냥 두기</b>(머리를 흔든다)</p><p class="y"><b>리모컨 쓰기</b>(오래된 흑백 사진처럼 앨범에 넣는다)</p><p class="why">지난 일이라는 느낌이 또렷해져요.</p></div>
+<div class="chat"><h4>늦잠 자고 싶을 때</h4><p class="q">5분만 더…</p><p class="n"><b>그냥 두기</b>(알람을 끈다)</p><p class="y"><b>리모컨 쓰기</b>(아침 햇살과 커피 냄새를 크게 떠올린다)</p><p class="why">일어난 뒤의 좋은 장면을 가까이 당겼어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>회의에서 무안당한 날 밤</b></p><p>이 사람에게는 거리보다 소리가 잘 들었어요. 나에게 맞는 단추를 찾는 게 중요해요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">눈만 감으면 부장님 얼굴이 떠올라.</p><p class="y"><b>1 그대로 보기</b>얼굴이 바로 코앞에 있네. 크고, 색도 진해.</p><p class="y"><b>2 하나씩 바꾸기: 거리</b>(얼굴을 복도 끝까지 밀어낸다)</p><p class="q">조금 낫다. 근데 목소리가 아직 커.</p><p class="y"><b>3 잘 듣는 것 찾기: 소리</b>(라디오 소리를 줄이듯 볼륨을 1로)</p><p class="q">…웅얼웅얼하네. 좀 웃겨.</p><p class="y"><b>4 좋은 장면 키우기</b>(내일 아침 산책길을 환하게 키운다)</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 장면을 멀리 보내면 느낌이 약해진다는 작은 실험이 있어요.</p>
+<p>싫은 장면이 <b>멀어지며 작아진다고 상상</b>하면 덜 나쁘고 덜 흥분되게 느꼈고, 다가오며 커진다고 상상하면 더 세게 느꼈어요. 다가올 때 더 세지는 것은 세 실험에서 모두 나왔고, 멀어질 때 덜 흥분되는 것은 세 번째 실험에서는 거의 차이가 없었어요. 참가자는 한 번에 18~25명으로 적었어요.</p><p>실험실에서 그 순간의 느낌을 물은 것이라, 실제 생활에서 오래 가는지는 아직 몰라요.</p>
+<p class="src">Davis 외(2011)</p>
+</div><div class="chart"><h4>싫은 장면이 멀어진다고 상상하면 덜 흥분됐어요</h4><small>흥분된 정도, 0점(차분함)에서 6점(매우 흥분)</small><div class="b hi"><span>멀어지고 작아짐<b>3.09</b></span><i style="--w:51.6%"></i></div><div class="b"><span>그대로<b>3.70</b></span><i style="--w:61.7%"></i></div><div class="b"><span>다가오고 커짐<b>3.89</b></span><i style="--w:64.9%"></i></div><p class="src">Davis 외(2011), 실험 1, 18명. 막대는 0에서 시작해요.</p><div class="watch"><b>이건 조심하세요</b><p>지금 위험하거나 고쳐야 할 일을 작게 줄여서 못 본 척하면 안 돼요. 괴롭힘을 당하고 있다면 장면이 아니라 상황을 바꿔야 해요. 도움을 청하세요.</p></div></div></div>
+<div class="try" data-quiz="t15"></div>
+<p class="next"><a href="#t16">다음: 16 분리와 몰입 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t16"><div class="wrap">
+<div class="head"><span class="no">16</span><div><h2>분리와 몰입</h2><p>장면을 밖에서 보거나, 안에서 느끼기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>놀이공원에서 <b>롤러코스터를 타는 것</b>과 <b>아래에서 구경하는 것</b>은 아주 달라요. 타면 비명이 나오고, 구경하면 “저기서 꺾이네” 하고 보이죠. 힘든 기억은 내려서 구경하고(분리), 좋은 기억은 올라타서 느끼는(몰입) 것이 요령이에요.</p><p class="eg"><b>예를 들면</b> 친구와 싸운 일을 떠올릴 때, 내 눈이 아니라 천장에 달린 카메라로 두 사람을 내려다본다고 상상해요. “아, 둘 다 배고팠네.”</p></div>
+<div class="two">
+<figure class="fig">
+<div class="pair"><div><svg viewBox="0 0 220 160" role="img" aria-label="무대에 선 사람의 눈으로 본 관객들"><rect width="220" height="160" rx="12" fill="#3a3560"/><circle cx="20" cy="44" r="8" fill="#eab48b"/><path d="M10 64q10 -14 20 0" fill="#7b74a8"/><circle cx="50" cy="44" r="8" fill="#f3c8a4"/><path d="M40 64q10 -14 20 0" fill="#b0687a"/><circle cx="80" cy="44" r="8" fill="#c98f68"/><path d="M70 64q10 -14 20 0" fill="#5f8fb8"/><circle cx="110" cy="44" r="8" fill="#eab48b"/><path d="M100 64q10 -14 20 0" fill="#7b74a8"/><circle cx="140" cy="44" r="8" fill="#f3c8a4"/><path d="M130 64q10 -14 20 0" fill="#b0687a"/><circle cx="170" cy="44" r="8" fill="#c98f68"/><path d="M160 64q10 -14 20 0" fill="#5f8fb8"/><circle cx="200" cy="44" r="8" fill="#eab48b"/><path d="M190 64q10 -14 20 0" fill="#7b74a8"/><circle cx="35" cy="68" r="10" fill="#f3c8a4"/><path d="M23 88q12 -14 24 0" fill="#5f8fb8"/><circle cx="65" cy="68" r="10" fill="#c98f68"/><path d="M53 88q12 -14 24 0" fill="#7b74a8"/><circle cx="95" cy="68" r="10" fill="#eab48b"/><path d="M83 88q12 -14 24 0" fill="#b0687a"/><circle cx="125" cy="68" r="10" fill="#f3c8a4"/><path d="M113 88q12 -14 24 0" fill="#5f8fb8"/><circle cx="155" cy="68" r="10" fill="#c98f68"/><path d="M143 88q12 -14 24 0" fill="#7b74a8"/><circle cx="185" cy="68" r="10" fill="#eab48b"/><path d="M173 88q12 -14 24 0" fill="#b0687a"/><circle cx="20" cy="92" r="12" fill="#c98f68"/><path d="M6 112q14 -14 28 0" fill="#b0687a"/><circle cx="50" cy="92" r="12" fill="#eab48b"/><path d="M36 112q14 -14 28 0" fill="#5f8fb8"/><circle cx="80" cy="92" r="12" fill="#f3c8a4"/><path d="M66 112q14 -14 28 0" fill="#7b74a8"/><circle cx="110" cy="92" r="12" fill="#c98f68"/><path d="M96 112q14 -14 28 0" fill="#b0687a"/><circle cx="140" cy="92" r="12" fill="#eab48b"/><path d="M126 112q14 -14 28 0" fill="#5f8fb8"/><circle cx="170" cy="92" r="12" fill="#f3c8a4"/><path d="M156 112q14 -14 28 0" fill="#7b74a8"/><circle cx="200" cy="92" r="12" fill="#c98f68"/><path d="M186 112q14 -14 28 0" fill="#b0687a"/><path d="M40 160L62 118H158L180 160Z" fill="#fff"/><path d="M74 130h72M70 140h80M66 150h60" stroke="#b9b5c4" stroke-width="3"/><circle cx="50" cy="146" r="14" fill="#f3c8a4"/><circle cx="170" cy="146" r="14" fill="#f3c8a4"/></svg><b>몰입</b><small>내 눈으로 봐요. 느낌이 세요</small></div><div><svg viewBox="0 0 220 160" role="img" aria-label="멀리서 무대 위의 나를 바라보는 그림"><rect width="220" height="160" rx="12" fill="#3a3560"/><path d="M110 0L70 100H150Z" fill="#ffd43b" opacity=".35"/><rect x="50" y="98" width="120" height="14" rx="4" fill="#b9814f"/><g transform="translate(110 98) scale(0.6)"><path d="M-8 -36V0M8 -36V0" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72L-38 -64M15 -72L38 -64" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -91Q0 -86 5 -91" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g><circle cx="16" cy="146" r="13" fill="#2b2740"/><circle cx="48" cy="146" r="13" fill="#2b2740"/><circle cx="80" cy="146" r="13" fill="#2b2740"/><circle cx="112" cy="146" r="13" fill="#2b2740"/><circle cx="144" cy="146" r="13" fill="#2b2740"/><circle cx="176" cy="146" r="13" fill="#2b2740"/><circle cx="208" cy="146" r="13" fill="#2b2740"/></svg><b>분리</b><small>멀리서 나를 봐요. 생각이 정리돼요</small></div></div>
+<figcaption>직접 그린 설명용 그림이에요. 같은 발표를 두 자리에서 본 모습이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>지금 어디서 보는지 알아차려요</b>내 눈으로 보이면 몰입, 내 모습이 보이면 분리예요.</div></li>
+<li><div><b>힘든 장면은 몇 걸음 물러나요</b>벽에 붙은 파리가 되어 나를 봐요.</div></li>
+<li><div><b>이름을 불러 “왜”를 물어요</b>“민지는 왜 그렇게 화가 났을까?”</div></li>
+<li><div><b>좋은 장면은 안으로 들어가요</b>그때의 냄새, 소리, 온기를 다시 느껴요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>싸우고 난 뒤</h4><p class="q">생각할수록 열받아!</p><p class="n"><b>안에서만 보기</b>(그 말을 되풀이해 떠올린다)</p><p class="y"><b>자리 옮기기</b>(천장 카메라로 본다) 저 둘은 배고프고 지쳤네.</p><p class="why">누가 옳은지보다 무슨 일이 있었는지가 보여요.</p></div>
+<div class="chat"><h4>실수가 자꾸 떠오를 때</h4><p class="q">얼굴이 화끈거려.</p><p class="n"><b>안에서만 보기</b>(혼자 소리를 지른다)</p><p class="y"><b>자리 옮기기</b>친구가 이랬다면 나는 뭐라고 해 줄까?</p><p class="why">친구를 볼 때처럼 나를 봤어요.</p></div>
+<div class="chat"><h4>좋은 추억을 떠올릴 때</h4><p class="q">작년 바다 여행 참 좋았는데.</p><p class="n"><b>안에서만 보기</b>(사진을 휙 넘긴다)</p><p class="y"><b>자리 옮기기</b>(눈을 감고 발밑 모래와 바람을 느낀다)</p><p class="why">좋은 기억은 몰입해야 맛이 나요.</p></div>
+<div class="chat"><h4>화난 아이와</h4><p class="q">동생이 내 거 부쉈어!</p><p class="n"><b>안에서만 보기</b>그만 울어.</p><p class="y"><b>자리 옮기기</b>새가 지붕에서 봤다면, 무슨 일이 있었다고 할까?</p><p class="why">아이도 할 수 있는 ‘떨어져 보기’예요.</p></div>
+<div class="chat"><h4>큰 결정을 앞두고</h4><p class="q">이직할까 말까 머리가 터져.</p><p class="n"><b>안에서만 보기</b>(밤새 뒤척인다)</p><p class="y"><b>자리 옮기기</b>(내 이름을 부르며) 민지야, 뭐가 제일 걱정돼?</p><p class="why">남에게 하듯 말하면 조금 차분해져요.</p></div>
+<div class="chat"><h4>식사할 때</h4><p class="q">(밥을 먹으며 내일 일을 걱정한다)</p><p class="n"><b>안에서만 보기</b>(무슨 맛인지 모르고 삼킨다)</p><p class="y"><b>자리 옮기기</b>(한 입만 천천히, 온기와 향을 느낀다)</p><p class="why">지금 좋은 것에는 올라타는 편이 좋아요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>팀장에게 화를 낸 날 저녁</b></p><p>떨어져 보니 ‘화’ 밑에 있던 ‘서운함’이 보였어요. 그래서 내일 할 말이 생겼어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">아까 왜 그렇게 소리를 질렀지. 창피해 죽겠어.</p><p class="y"><b>1 알아차리기</b>지금 그 회의실 안에 또 앉아 있네.</p><p class="y"><b>2 물러나기</b>(벽에 붙은 파리가 되어 본다) 저기 얼굴이 빨개진 사람이 나구나.</p><p class="y"><b>3 이름 불러 묻기</b>민지는 왜 그렇게 화가 났을까?</p><p class="q">…사흘 밤새운 걸 아무도 몰라줬으니까.</p><p class="y">화난 게 아니라 서운했던 거네. 내일 그 말을 하자.</p><p class="y"><b>4 좋은 장면은 안으로</b>(오늘 동료가 건네준 따뜻한 캔커피를 다시 느껴 본다)</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">● 한 걸음 떨어져서 까닭을 생각하면 덜 괴로웠어요.</p>
+<p>화났던 일을 떠올리게 한 실험에서, 내 눈으로 다시 본 사람보다 <b>떨어져서 까닭을 생각한</b> 사람이 그때의 감정을 덜 다시 느꼈어요.</p><p>대학생 56명을 7주쯤 뒤에 다시 만난 연구에서도, 힘든 일을 떨어져서 본 사람이 덜 힘들어했고 불쑥 떠오르는 일도 적었어요. 다만 이 연구는 관계를 본 것이라 원인이라고 단정할 수는 없어요.</p>
+<p class="src">Kross 외(2005), Ayduk와 Kross(2010)</p>
+</div><div class="chart"><h4>떨어져서 까닭을 생각한 쪽이 감정을 덜 다시 느꼈어요</h4><small>그때 감정을 다시 느낀 정도, 1점에서 7점. 막대는 1점에서 시작해요.</small><div class="b hi"><span>떨어져서 봄 (66명)<b>3.90</b></span><i style="--w:48.3%"></i></div><div class="b"><span>내 눈으로 봄 (57명)<b>4.58</b></span><i style="--w:59.7%"></i></div><p class="src">Kross 외(2005), 실험 2. 두 쪽 모두 ‘왜 그런 감정이 들었는지’를 생각했어요.</p><div class="watch"><b>이건 조심하세요</b><p>늘 떨어져서만 보면 기쁨도 멀어져요. 그리고 내가 내 몸 밖에 있는 것 같은 느낌이 저절로 자주 든다면 연습하지 말고 전문가와 이야기해 보세요.</p></div></div></div>
+<div class="try" data-quiz="t16"></div>
+<p class="next"><a href="#t17">다음: 17 공포증 빠른 치료 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t17"><div class="wrap">
+<div class="head"><span class="no">17</span><div><h2>공포증 빠른 치료</h2><p>무서운 기억을 영화관 뒤에서 되감아 보기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>무서운 장면도 <b>영화관 맨 뒤 영사실</b>에서 유리창 너머로, 흑백으로, 거꾸로 틀면 덜 무섭겠죠. 이 방법은 무서운 기억을 그렇게 봐요. 화면 속의 나를 객석의 내가 보고, 그 모습을 영사실의 내가 또 봐요. 두 번 떨어져 보는 셈이에요.</p><p class="eg"><b>예를 들면</b> 높은 곳이 무서운 사람이 상담실에서, 사다리에서 떨렸던 날을 짧은 흑백 영화로 보고, 끝나면 거꾸로 빨리 감아 봐요. 옆에서 전문가가 이끌어요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 480 230" role="img" aria-label="영화관 그림. 화면 속에 작은 내가 있고, 객석에 앉은 내가 화면을 보고, 뒤쪽 높은 영사실에서 또 다른 내가 지켜본다"><rect width="480" height="230" rx="12" fill="#2a2740"/><path d="M400 78L150 34V150Z" fill="#fff" opacity=".14"/><rect x="16" y="34" width="136" height="116" rx="4" fill="#d9d7e2"/><path d="M96 150V60M118 150V60M96 74h22M96 92h22M96 110h22M96 128h22" stroke="#8c899c" stroke-width="5"/><g transform="translate(107 76) scale(0.4)"><path d="M-8 -36V0M8 -36V0" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-34 -84 -36 -104M15 -72Q34 -84 36 -104" stroke="var(--you2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--you)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -88Q0 -92 5 -88" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g><path d="M196 230v-46q0-12 12-12h34q12 0 12 12v46Z" fill="#8f2f1d"/><g transform="translate(219 214) scale(1)"><path d="" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-24 -54 -20 -38M15 -72Q24 -54 20 -38" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><path d="M-15 -96C-17 -118 17 -118 15 -96C14 -84 -14 -84 -15 -96Z" fill="#2b2333"/></g><rect x="372" y="40" width="98" height="100" rx="6" fill="#4b4670"/><rect x="380" y="50" width="70" height="56" rx="4" fill="#ffe9a0"/><g transform="translate(414 116) scale(0.6)"><path d="" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-24 -54 -20 -38M15 -72Q24 -54 20 -38" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -91Q0 -86 5 -91" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g><path d="M372 140h98v90h-98Z" fill="#3a3560"/></svg><div class="three" style="margin-top:10px"><div><b>화면 속의 나</b><small>그때 그 장면</small></div><div><b>객석의 나</b><small>화면을 봐요</small></div><div><b>영사실의 나</b><small>객석까지 지켜봐요</small></div></div>
+<figcaption>직접 그린 설명용 그림이에요. ‘두 번 떨어져 보기’를 나타냈어요.</figcaption>
+</figure>
+<div>
+<h3>전문가와 하면 이런 순서예요</h3>
+<ol class="do">
+<li><div><b>안전한 때를 먼저 정해요</b>무서운 일이 생기기 전과, 다 끝나고 안전해진 뒤예요.</div></li>
+<li><div><b>영사실에서 흑백으로 봐요</b>객석의 내가 보는 모습을 뒤에서 지켜봐요.</div></li>
+<li><div><b>끝나면 거꾸로 되감아요</b>이번엔 색을 넣고 빠르게, 몇 번 되풀이해요.</div></li>
+<li><div><b>실제로 조금씩 확인해요</b>전문가와 함께 낮은 곳부터 가 봐요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>높은 곳이 무서운 친구에게</h4><p class="q">난 전망대는 절대 못 가.</p><p class="n"><b>흔한 실수</b>에이, 올라가면 괜찮아져!</p><p class="y"><b>도움이 되는 말</b>무서울 수 있지. 나는 1층 카페에서 같이 있을게. 어디까지가 괜찮아?</p><p class="why">밀어붙이지 않고 괜찮은 곳을 물었어요.</p></div>
+<div class="chat"><h4>이 방법을 해 보고 싶다는 친구에게</h4><p class="q">유튜브 보고 혼자 해 볼까?</p><p class="n"><b>흔한 실수</b>응, 금방 된대!</p><p class="y"><b>도움이 되는 말</b>전문가랑 하면 더 안전하대. 상담 예약하는 거 도와줄까?</p><p class="why">혼자 떠올리다가 더 힘들어질 수 있어요.</p></div>
+<div class="chat"><h4>거미가 무서운 아이와</h4><p class="q">거미 있어! 못 들어가!</p><p class="n"><b>흔한 실수</b>뭐가 무서워. 손으로 잡아 봐.</p><p class="y"><b>도움이 되는 말</b>아빠가 치울게. 나중에 작은 거미 그림부터 같이 볼까?</p><p class="why">지금은 도와주고, 연습은 따로 아주 작은 것부터예요.</p></div>
+<div class="chat"><h4>비행기가 무서운 가족에게</h4><p class="q">비행기 타면 죽을 것 같아.</p><p class="n"><b>흔한 실수</b>통계로 보면 안전해.</p><p class="y"><b>도움이 되는 말</b>그렇게까지 무서우면 힘들겠다. 여행 전에 상담을 같이 가 볼까?</p><p class="why">숫자는 두려움을 잘 못 이겨요.</p></div>
+<div class="chat"><h4>병원에서 물어볼 때</h4><p class="q">공포증 치료가 겁나요.</p><p class="n"><b>흔한 실수</b>(말하지 않고 돌아온다)</p><p class="y"><b>도움이 되는 말</b>한꺼번에 말고 조금씩 하는 방법이 있나요? 몇 번쯤 하나요?</p><p class="why">물어보면 내 속도에 맞출 수 있어요.</p></div>
+<div class="chat"><h4>나아지고 있는 친구에게</h4><p class="q">2층까지 갔어! 아직 떨리긴 했지만.</p><p class="n"><b>흔한 실수</b>3층도 가야지.</p><p class="y"><b>도움이 되는 말</b>떨리는데도 2층까지 갔네! 거기서 뭐가 보였어?</p><p class="why">더 하라는 말보다 해낸 것을 함께 봤어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>높은 곳이 무서운 사람과 상담사의 대화</b></p><p>이해를 돕기 위해 지어낸 대화예요. 상담사가 속도를 맞추고 언제든 멈출 수 있게 했다는 점이 중요해요.</p><p class="src">작은 글씨의 숫자는 위 ‘전문가와 하면 이런 순서예요’의 순서예요.</p></div><div class="chat"><p class="q">사다리에서 떨어질 뻔한 뒤로 2층 난간도 무서워요.</p><p class="y"><b>1 안전한 때 정하기</b>그날 사다리에 오르기 전과, 집에 돌아온 저녁을 먼저 떠올려 볼까요?</p><p class="q">저녁에 아내랑 국수를 먹었어요. 그땐 괜찮았죠.</p><p class="y"><b>2 영사실에서 보기</b>좋아요. 영화관 뒤에서, 아침부터 국수까지를 흑백으로 봅니다. 힘들면 바로 멈춰요.</p><p class="q">…보고 있어요. 작게 보이네요.</p><p class="y"><b>3 되감기</b>이제 국수에서 아침까지 거꾸로, 빠르게요.</p><p class="q">사람들이 뒤로 걸으니까 좀 웃기네요.</p><p class="y"><b>4 조금씩 확인하기</b>오늘은 2층 창가까지만 같이 가 볼까요?</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 24가지 가운데 드물게 직접 시험한 연구가 있어요.</p>
+<p>높은 곳을 무서워하는 사람 107명을 두 쪽으로 나눈 시험이 있어요. 한 번 이 방법을 쓴 쪽이 15분 명상을 한 쪽보다 8주 뒤에 기준만큼 나아진 사람이 많았어요. 연구자들은 “아마도 효과가 있다”고 했어요. 학회 발표 요약으로만 확인했고, 스스로 답한 설문이에요.</p><p>비슷한 방법을 외상 후 스트레스에 쓴 작은 시험도 있지만, 미국 군 보건 기관은 근거가 아직 부족해 권하지 않는다고 했어요. 공포증에는 <b>무서운 것을 안전하게 조금씩 마주하는 치료</b>가 가장 근거가 탄탄해요(연구 33편).</p>
+<p class="src">영국 일차의료학회 발표(2016), 미국 군 보건 기관 검토(2021), Wolitzky-Taylor 외(2008, 초록)</p>
+</div><div class="chart"><h4>8주 뒤, 기준만큼 나아진 사람의 비율</h4><small>높은 곳을 무서워하는 사람 98명의 설문</small><div class="b hi"><span>빠른 치료를 한 번 함 (52명 중 18명)<b>34.6%</b></span><i style="--w:34.6%"></i></div><div class="b"><span>15분 명상을 함 (46명 중 7명)<b>15.2%</b></span><i style="--w:15.2%"></i></div><p class="src">막대의 끝은 100%예요. 두 쪽 모두 절반 넘게는 기준만큼 나아지지 않았어요.</p><div class="watch"><b>혼자 하지 마세요</b><p>무서운 기억을 혼자 되살리면 더 힘들어질 수 있어요. 사고나 폭력을 겪었다면 특히 그래요. 정신건강의학과나 임상심리 전문가에게 “노출 치료를 하시나요?”라고 물어보세요.</p></div></div></div>
+<div class="try" data-quiz="t17"></div>
+<p class="next"><a href="#t18">다음: 18 스위시 패턴 <span aria-hidden="true">→</span></a></p>
+</div></section>
+</div>
+<div class="view" id="g4" data-view="g4">
+<div class="gh"><div class="wrap"><h1>습관과 변화</h1><p>버릇을 바꾸고 마음속 다툼을 푸는 법</p></div></div>
+<section id="t18"><div class="wrap">
+<div class="head"><span class="no">18</span><div><h2>스위시 패턴</h2><p>버릇이 시작되는 장면을 원하는 내 모습으로 휙 바꾸기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>텔레비전 채널을 <b>휙</b> 돌리듯, 버릇이 시작되는 장면을 원하는 내 모습으로 바꾸는 연습이에요. ‘스위시(swish)’는 휙 하는 소리예요. 기찻길의 갈림목을 미리 바꿔 두면 기차가 다른 길로 가듯, 버릇의 첫 장면 뒤에 새 길을 이어 두려는 거예요.</p><p class="eg"><b>예를 들면</b> 침대에 누워 휴대폰으로 손이 가는 장면이 떠오르면, 휙! 아침에 개운하게 기지개 켜는 내 모습으로 바꿔요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="sw" id="sw"><div class="pa"><svg viewBox="0 0 200 130" role="img" aria-label="어두운 방 침대에서 휴대폰을 보는 장면"><rect width="200" height="130" fill="#26304f"/><rect x="14" y="82" width="172" height="34" rx="8" fill="#50608f"/><rect x="22" y="66" width="46" height="22" rx="10" fill="#dfe4f3"/><circle cx="58" cy="62" r="17" fill="#f3c8a4"/><path d="M41 60a17 17 0 0 1 32-7q-14 2-20 10Z" fill="#2b2333"/><path d="M70 84Q90 62 104 62" stroke="#f3c8a4" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="104" y="38" width="20" height="34" rx="4" fill="#bfe3f5"/><path d="M104 40L70 50V66L104 70Z" fill="#bfe3f5" opacity=".35"/></svg></div><div class="pb"><svg viewBox="0 0 200 130" role="img" aria-label="밝은 아침 창가에서 기지개를 켜는 장면"><rect width="200" height="130" fill="#ffe9a8"/><rect x="116" y="14" width="66" height="70" rx="4" fill="#bfe3f5"/><circle cx="150" cy="44" r="16" fill="#ffd43b"/><path d="M149 14v70M116 49h66" stroke="#fff" stroke-width="5"/><rect y="116" width="200" height="14" fill="#d9a441"/><g transform="translate(56 118) scale(1)"><path d="M-8 -36V0M8 -36V0" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-34 -84 -36 -104M15 -72Q34 -84 36 -104" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -91Q0 -86 5 -91" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g></svg></div></div><p id="swT" aria-live="polite" style="margin-top:12px;min-height:3.4em">큰 그림은 버릇이 시작되는 장면, 구석의 작은 그림은 원하는 모습이에요.</p><button id="swB">스위시!</button>
+<figcaption>직접 그린 연습용 그림이에요. 다섯 번쯤 되풀이하는 방식이 흔히 소개돼요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>버릇이 시작되는 첫 장면을 찾아요</b>“소파에 앉아 리모컨을 집는 손.” 내 눈으로 본 모습이에요.</div></li>
+<li><div><b>원하는 내 모습을 만들어요</b>버릇이 없는 나를 멀리서 본 모습이에요. 진짜 될 것 같아야 해요.</div></li>
+<li><div><b>휙 바꾸고 화면을 비워요</b>빠르게 바꾼 뒤 눈을 떠요. 다시 처음부터 다섯 번쯤 해요.</div></li>
+<li><div><b>“~하면 ~한다”로 마무리해요</b>“소파에 앉으면 물부터 마신다.” 이 부분은 연구 근거가 있어요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>자기 전 휴대폰</h4><p class="q">누우면 손이 저절로 가.</p><p class="n"><b>참기만 하기</b>(오늘은 꼭 참자!)</p><p class="y"><b>휙 바꾸고 계획하기</b>누우면 휴대폰을 거실 충전기에 꽂는다.</p><p class="why">의지가 아니라 장소를 바꿨어요.</p></div>
+<div class="chat"><h4>손톱을 물어뜯을 때</h4><p class="q">영화 볼 때마다 입으로 손이 가.</p><p class="n"><b>참기만 하기</b>(손을 엉덩이로 깔고 앉는다)</p><p class="y"><b>휙 바꾸고 계획하기</b>손이 올라오면 주머니 속 고무공을 쥔다.</p><p class="why">손이 갈 새 길을 만들어 줬어요.</p></div>
+<div class="chat"><h4>야식이 당길 때</h4><p class="q">밤 11시만 되면 냉장고 앞이야.</p><p class="n"><b>참기만 하기</b>(문을 열고 한참 고민한다)</p><p class="y"><b>휙 바꾸고 계획하기</b>11시가 되면 따뜻한 차를 끓이고 이를 닦는다.</p><p class="why">시간을 신호로 삼았어요.</p></div>
+<div class="chat"><h4>욱하는 말버릇</h4><p class="q">동생이 놀리면 바로 소리쳐.</p><p class="n"><b>참기만 하기</b>(이번엔 참아야지)</p><p class="y"><b>휙 바꾸고 계획하기</b>놀리면 물컵을 들고 한 모금 마신다.</p><p class="why">한 모금 동안 말이 나가지 않아요.</p></div>
+<div class="chat"><h4>회의에서 딴짓할 때</h4><p class="q">지루하면 메신저를 열어.</p><p class="n"><b>참기만 하기</b>(안 봐야지, 안 봐야지)</p><p class="y"><b>휙 바꾸고 계획하기</b>메신저로 손이 가면 들은 말을 한 줄 적는다.</p><p class="why">같은 손으로 할 다른 일을 줬어요.</p></div>
+<div class="chat"><h4>운동을 자꾸 미룰 때</h4><p class="q">퇴근하면 소파로 직행해.</p><p class="n"><b>참기만 하기</b>(내일부터 하자)</p><p class="y"><b>휙 바꾸고 계획하기</b>현관에 들어서면 운동화로 갈아 신는다.</p><p class="why">소파보다 신발을 먼저 만나게 했어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>자기 전 휴대폰을 줄이고 싶은 밤</b></p><p>그림만 바꾸고 끝내지 않았어요. 실제로 충전기 자리를 옮긴 것이 가장 큰 도움이 돼요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">또 새벽 1시네. 난 왜 이럴까.</p><p class="y"><b>1 첫 장면 찾기</b>시작은… 이불을 덮고, 오른손이 머리맡으로 가는 순간.</p><p class="y"><b>2 원하는 모습</b>창가에서 기지개 켜는 나. 눈 밑이 환해.</p><p class="y"><b>3 휙 바꾸기</b>(머리맡의 손 → 휙! → 기지개. 눈 뜨기. 다섯 번)</p><p class="q">근데 막상 누우면 또 집을 것 같은데?</p><p class="y"><b>4 “~하면 ~한다”</b>그럼 충전기를 거실로 옮기자. ‘이를 닦으면 휴대폰을 거실에 꽂는다.’</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">○ 스위시는 확인이 안 됐고, “~하면 ~한다” 계획은 확인됐어요.</p>
+<p>스위시 패턴이 버릇을 고친다는 것을 제대로 시험한 연구는 찾지 못했어요. 그림을 바꾸는 연습은 결심을 다지는 정도로 생각하는 게 좋아요.</p><p>대신 “이런 때가 오면 이렇게 한다”를 미리 정하는 <b>‘만약에’ 계획</b>은 연구 94편을 모은 분석에서 중간보다 큰 도움이 됐어요. 그래서 이 안내서는 마지막 단계에 이 계획을 붙였어요.</p>
+<p class="src">Gollwitzer와 Sheeran의 분석과 정리 글</p>
+</div><div class="chart"><h4>계획을 한 줄 쓴 사람이 훨씬 많이 실천했어요</h4><small>건강 자가 검진을 실제로 한 사람의 비율</small><div class="b hi"><span>언제, 어디서 할지 정함<b>64%</b></span><i style="--w:64%"></i></div><div class="b"><span>정하지 않음<b>14%</b></span><i style="--w:14%"></i></div><p class="src">Orbell 외(1997). 연구를 정리한 책의 글에서 읽었어요.</p><div class="watch"><b>이건 조심하세요</b><p>술, 담배, 도박, 약처럼 몸이 매달리게 되는 것은 의지나 그림만으로 끊기 어려워요. 혼자 애쓰지 말고 보건소나 병원의 도움을 받으세요.</p></div></div></div>
+<div class="try" data-quiz="t18"></div>
+<p class="next"><a href="#t19">다음: 19 6단계 리프레이밍 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t19"><div class="wrap">
+<div class="head"><span class="no">19</span><div><h2>6단계 리프레이밍</h2><p>버릇이 나에게 해 주던 일을 찾아 다른 행동으로 채우기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>바다에 떠 있는 <b>빙산</b>은 물 위로 조금만 보여요. 손톱 물어뜯기 같은 버릇도 그래요. 물 위에는 버릇이, 물 아래에는 “긴장을 풀고 싶어” 같은 <b>숨은 뜻</b>이 있어요. 버릇만 잘라 내면 물 아래 마음이 다른 버릇을 밀어 올려요. 그래서 그 마음을 채워 줄 다른 방법을 찾아요.</p><p class="eg"><b>예를 들면</b> 회의 때마다 과자를 먹는다면 배고파서가 아니라 지루해서일 수 있어요. 그러면 과자 대신 메모지에 낙서를 해 볼 수 있어요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 360 250" role="img" aria-label="물 위로 작게 보이는 빙산과 물 아래의 큰 빙산. 위는 보이는 버릇, 아래는 숨은 뜻"><rect width="360" height="250" rx="12" fill="light-dark(#dff1fb,#22384a)"/><path d="M0 86q22-9 45 0t45 0 45 0 45 0 45 0 45 0 45 0 45 0V238a12 12 0 0 1-12 12H12A12 12 0 0 1 0 238Z" fill="#2f7fb8"/><path d="M128 86L160 30L186 48L214 26L236 86Z" fill="#fff"/><path d="M186 48L214 26L236 86H196Z" fill="#dbe8f0"/><path d="M96 88H262L286 142L232 226L168 236L88 158Z" fill="#a9d3ea"/><path d="M196 88H262L286 142L232 226Z" fill="#8bc0de"/><g font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#14304a"><text x="183" y="76">버릇</text><text x="184" y="136">숨은 뜻</text><text x="184" y="166" font-size="15">긴장 풀기, 쉬기,</text><text x="184" y="188" font-size="15">인정받기</text></g></svg>
+<figcaption>직접 그린 설명용 그림이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>버릇을 하나 정해요 (1단계)</b>“밤마다 쇼핑 앱을 본다.”</div></li>
+<li><div><b>혼내지 말고 물어봐요 (2~3단계)</b>“이걸 하면 무엇이 좋아지지?” 숨은 뜻을 찾아요.</div></li>
+<li><div><b>같은 뜻을 채울 행동을 세 개 찾아요 (4단계)</b>바보 같은 것도 좋아요. 고르기는 나중에 해요.</div></li>
+<li><div><b>하나를 정해 써 보고, 걸리는 게 없는지 봐요 (5~6단계)</b>“이렇게 하면 불편해지는 점은?” 있으면 다시 골라요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>손톱을 물어뜯을 때</h4><p class="q">또 물어뜯었어.</p><p class="n"><b>버릇만 혼내기</b>난 왜 이렇게 한심하지.</p><p class="y"><b>숨은 뜻 채우기</b>긴장될 때 그러네. 손이 할 다른 일을 주자.</p><p class="why">버릇 밑에 있던 ‘긴장을 풀고 싶은 마음’을 찾았어요.</p></div>
+<div class="chat"><h4>밤마다 쇼핑 앱을 볼 때</h4><p class="q">자기 전에 꼭 한 시간씩 봐.</p><p class="n"><b>버릇만 혼내기</b>앱을 지운다. (다음 날 다시 깐다)</p><p class="y"><b>숨은 뜻 채우기</b>하루 중 유일한 내 시간이었네. 만화책 20분은 어때?</p><p class="why">쇼핑이 아니라 ‘나만의 시간’이 필요했던 거예요.</p></div>
+<div class="chat"><h4>자꾸 미룰 때</h4><p class="q">보고서를 또 마지막 날에 썼어.</p><p class="n"><b>버릇만 혼내기</b>게을러서 그래.</p><p class="y"><b>숨은 뜻 채우기</b>못 썼다는 말을 들을까 봐 무서웠구나. 엉성한 초안부터 보여 주자.</p><p class="why">게으름이 아니라 ‘혼나고 싶지 않은 마음’이었어요.</p></div>
+<div class="chat"><h4>떼쓰는 아이와</h4><p class="q">마트에서 드러누워!</p><p class="n"><b>버릇만 혼내기</b>또 그러면 안 데려온다.</p><p class="y"><b>숨은 뜻 채우기</b>심심해서 그랬어? 다음엔 바나나 고르는 일을 맡길게.</p><p class="why">떼쓰기 밑에 ‘함께하고 싶은 마음’이 있었어요.</p></div>
+<div class="chat"><h4>회의마다 반대하는 동료와</h4><p class="q">그건 안 될 것 같은데요.</p><p class="n"><b>버릇만 혼내기</b>왜 맨날 반대만 하세요.</p><p class="y"><b>숨은 뜻 채우기</b>위험한 걸 먼저 보시는군요. 위험 목록을 맡아 주실래요?</p><p class="why">반대 밑에 ‘팀을 지키려는 마음’이 있었어요.</p></div>
+<div class="chat"><h4>늦게까지 일할 때</h4><p class="q">칼퇴를 못 하겠어.</p><p class="n"><b>버릇만 혼내기</b>일 중독이야.</p><p class="y"><b>숨은 뜻 채우기</b>인정받고 싶은 거였네. 끝낸 일을 매일 한 줄씩 공유해 보자.</p><p class="why">늦게 남는 대신 ‘인정받고 싶은 마음’을 채웠어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>밤마다 라면을 끓이는 사람의 혼잣말</b></p><p>배고픔이 아니라 조용함이 문제였어요. 참기만 했다면 몰랐을 거예요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="y"><b>1 버릇 정하기</b>밤 11시 라면. 이걸 바꿔 보고 싶어.</p><p class="y"><b>2 혼내지 않고 묻기</b>라면을 끓일 때 뭐가 좋지?</p><p class="q">배가 고픈 건 아니야. 음… 집이 조용한데 보글보글 소리가 나잖아.</p><p class="y">아, 외로움을 달래 준 거구나. 고마운 라면이네.</p><p class="y"><b>3 다른 방법 세 개</b>누나한테 전화, 라디오 켜기, 따뜻한 보리차 끓이기.</p><p class="q">보리차는 주전자 소리도 나네. 좋다.</p><p class="y"><b>4 걸리는 점 보기</b>화장실에 자주 가려나? 그럼 작은 컵으로.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ ‘대신할 행동’을 정하는 방법은 근거가 있어요.</p>
+<p>6단계 리프레이밍 전체를 시험한 믿을 만한 연구는 찾지 못했어요. 원래 방식에는 “무의식의 신호를 받는다”는 단계도 있는데, 이 안내서에서는 쉬운 질문으로 바꿨어요.</p><p>버릇이 나오려 할 때 <b>다른 동작으로 바꾸는 훈련</b>(습관 뒤집기 훈련)은 연구 18편, 575명을 모은 분석에서 효과가 컸어요. 틱이나 손톱 물어뜯기 같은 버릇을 다룬 연구들이에요.</p>
+<p class="src">Bate 외(2011, 초록)</p>
+</div><div class="watch" style="margin:0;align-self:start"><b>이건 조심하세요</b><p>“모든 행동에는 좋은 뜻이 있다”는 말이 남을 다치게 한 일을 봐주는 핑계가 되면 안 돼요. 뜻은 이해해도 행동은 멈춰야 할 때가 있어요. 몸에 상처를 내는 버릇은 전문가와 함께 다뤄요.</p></div></div>
+<div class="try" data-quiz="t19"></div>
+<p class="next"><a href="#t20">다음: 20 파트 통합 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t20"><div class="wrap">
+<div class="head"><span class="no">20</span><div><h2>파트 통합</h2><p>마음속에서 다투는 두 바람을 화해시키기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>차 안에서 한 명은 “쉬었다 가자”, 한 명은 “빨리 가자”라고 다퉈요. 그런데 물어보면 둘 다 <b>즐거운 여행</b>을 바라죠. 내 마음에도 이런 두 사람이 타고 있어요. 파트 통합은 둘에게 차례로 마이크를 주고, 함께 바라는 것을 찾는 방법이에요.</p><p class="eg"><b>예를 들면</b> “놀고 싶어”와 “공부해야 해”가 싸우면 둘에게 까닭을 물어요. 하나는 “지치지 않으려고”, 하나는 “후회하지 않으려고”래요. 둘 다 내가 잘 지내길 바라요. 그래서 50분 하고 10분 놀기로 해요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 360 250" role="img" aria-label="놀고 싶다와 해야 한다가 위쪽의 함께 바라는 것으로 이어지는 그림"><path d="M92 150Q100 104 146 84M268 150Q260 104 214 84" fill="none" stroke="var(--gray)" stroke-width="5" stroke-linecap="round"/><ellipse cx="180" cy="54" rx="104" ry="40" fill="var(--sun)"/><rect x="12" y="150" width="150" height="82" rx="20" fill="#ee5a3c"/><rect x="198" y="150" width="150" height="82" rx="20" fill="#2f5be0"/><g font-family="Jua,sans-serif" text-anchor="middle" font-size="19"><text x="180" y="50" fill="var(--ink)">둘 다 바라는 것</text><text x="180" y="74" font-size="16" fill="var(--ink)">내가 잘 지내기</text><g fill="#fff"><text x="87" y="186">“쉬고 싶어”</text><text x="87" y="212" font-size="15">지치지 않으려고</text><text x="273" y="186">“해야 해”</text><text x="273" y="212" font-size="15">후회 안 하려고</text></g></g></svg>
+<figcaption>직접 그린 설명용 그림이에요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>두 바람에 이름을 붙여요</b>양손을 펴고 왼손은 “쉬고 싶은 나”, 오른손은 “해내고 싶은 나.”</div></li>
+<li><div><b>한쪽씩 끝까지 들어요</b>“무엇을 지켜 주려고 해?” 끼어들지 않아요.</div></li>
+<li><div><b>둘 다 바라는 것을 찾아요</b>“그게 되면 또 뭐가 좋아?”를 두세 번 물어요.</div></li>
+<li><div><b>둘 다 조금씩 들어줄 약속을 정해요</b>손을 모으며 말해요. 약속은 작고 구체적으로요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>이직이 고민될 때</h4><p class="q">나가고 싶은데 무섭기도 해.</p><p class="n"><b>한쪽 누르기</b>겁쟁이. 그냥 나가!</p><p class="y"><b>둘 다 듣기</b>성장하고 싶은 나와 안전하고 싶은 나. 석 달 동안 준비하면서 알아볼까?</p><p class="why">둘 다 오래 잘 지내길 바랐어요.</p></div>
+<div class="chat"><h4>살까 말까 할 때</h4><p class="q">저 가방 갖고 싶어. 근데 돈이…</p><p class="n"><b>한쪽 누르기</b>사지 마. 낭비야.</p><p class="y"><b>둘 다 듣기</b>기분을 바꾸고 싶은 나와 걱정 없고 싶은 나. 한 달 뒤에도 사고 싶으면 사자.</p><p class="why">기다리는 약속이 둘을 다 들어줬어요.</p></div>
+<div class="chat"><h4>거절을 못 할 때</h4><p class="q">도와주고 싶은데 너무 바빠.</p><p class="n"><b>한쪽 누르기</b>(다 해 준다)</p><p class="y"><b>둘 다 듣기</b>좋은 사람이고 싶은 나와 쉬고 싶은 나. 30분만 도와준다고 하자.</p><p class="why">전부 아니면 전무에서 벗어났어요.</p></div>
+<div class="chat"><h4>두 아이가 다툴 때</h4><p class="q">난 축구! / 난 그림!</p><p class="n"><b>한쪽 누르기</b>가위바위보로 정해.</p><p class="y"><b>둘 다 듣기</b>둘 다 오늘 신나게 놀고 싶구나. 운동장에 분필로 그림을 그리는 건 어때?</p><p class="why">마음속뿐 아니라 사람 사이에도 쓸 수 있어요.</p></div>
+<div class="chat"><h4>팀에서 부딪칠 때</h4><p class="q">빨리 내자! / 더 고치자!</p><p class="n"><b>한쪽 누르기</b>팀장이 정하면 따라요.</p><p class="y"><b>둘 다 듣기</b>둘 다 고객이 실망하지 않길 바라네요. 핵심만 먼저 내고 나머지는 2주 뒤에요.</p><p class="why">위에 있는 같은 바람을 찾았어요.</p></div>
+<div class="chat"><h4>부모가 된 뒤</h4><p class="q">일도 잘하고 싶고 아이랑도 있고 싶어.</p><p class="n"><b>한쪽 누르기</b>하나는 포기해야지.</p><p class="y"><b>둘 다 듣기</b>둘 다 우리 가족을 위한 마음이네. 수요일 저녁만큼은 비워 두자.</p><p class="why">작은 약속 하나가 죄책감을 줄여요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>대학원에 갈지 고민하는 사람의 양손 대화</b></p><p>정답이 나온 것은 아니에요. 하지만 싸움이 ‘알아볼 일’로 바뀌었어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="y"><b>1 이름 붙이기</b>왼손은 ‘더 배우고 싶은 나’, 오른손은 ‘돈 벌고 싶은 나’.</p><p class="q"><b>2 왼손의 말</b>난 새로운 걸 배울 때 살아 있는 것 같아.</p><p class="q"><b>2 오른손의 말</b>난 또 부모님께 손 벌리는 게 싫어.</p><p class="y"><b>3 더 물어보기</b>배우면 또 뭐가 좋아? 돈을 벌면 또 뭐가 좋아?</p><p class="q"><b>왼손</b>내 힘으로 뭔가를 해내겠지.</p><p class="q"><b>오른손</b>나도… 내 힘으로 서고 싶은 거야.</p><p class="y"><b>4 약속 정하기</b>(손을 모으며) 둘 다 ‘내 힘으로 서기’구나. 야간 과정이 있는지 이번 주에 알아보자.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 비슷한 ‘두 의자 대화’에 작은 연구가 있어요.</p>
+<p>손을 모으는 NLP 방식을 따로 시험한 연구는 찾지 못했어요.</p><p>비슷한 방법으로 상담에서 쓰는 <b>두 의자 대화</b>가 있어요. 의자를 옮겨 앉으며 두 마음이 되어 번갈아 말해요. 결정을 못 하던 31명이 6주 동안 해 봤는데, 혼내던 마음이 누그러진 사람들은 덜 망설이고 덜 불안해했어요. 비교할 다른 집단이 없는 작은 연구예요.</p>
+<p class="src">Greenberg와 Webster(1982, 초록)</p>
+</div><div class="watch" style="margin:0;align-self:start"><b>이건 조심하세요</b><p>‘내 안의 여러 나’는 이해를 돕는 비유예요. 정말로 다른 사람의 목소리가 들리거나, 떠올릴수록 괴로워지면 멈추고 전문가와 이야기해 주세요.</p></div></div>
+<div class="try" data-quiz="t20"></div>
+<p class="next"><a href="#t21">다음: 21 타임라인 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t21"><div class="wrap">
+<div class="head"><span class="no">21</span><div><h2>타임라인</h2><p>과거와 미래를 바닥의 선 위에 놓고 걸어 보기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>지도에서 <b>지금 내 자리</b>와 <b>가고 싶은 곳</b>이 함께 보이면 길을 찾기 쉬워요. 타임라인은 시간의 지도예요. 바닥에 선을 하나 긋고 한쪽은 과거, 한쪽은 미래로 정해요. 그 위를 걸으며 “저기 있는 나는 뭐라고 할까?”를 물어요.</p><p class="eg"><b>예를 들면</b> 시험을 한 달 앞두고 바닥에 네 걸음을 그려요. 네 번째 칸에 가서 “끝났다! 셋째 주에 기출문제를 푼 게 컸어”라고 말해 봐요. 그럼 셋째 주에 할 일이 보여요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="seg" role="group" aria-label="시간 고르기"><button data-t="0">과거</button><button data-t="1" aria-pressed="true">지금</button><button data-t="2">미래</button></div><svg viewBox="0 0 480 190" role="img" aria-label="바닥의 선 위에 과거, 지금, 미래 세 자리가 있고 사람이 서 있는 그림"><path d="M20 160H446" stroke="var(--gray)" stroke-width="7" stroke-linecap="round"/><path d="M440 146l24 14-24 14Z" fill="var(--gray)"/><circle cx="80" cy="160" r="12" fill="var(--you)"/><circle cx="235" cy="160" r="12" fill="var(--ink)"/><circle cx="390" cy="160" r="12" fill="var(--me)"/><g id="tw" style="transform:translateX(155px)"><g transform="translate(80 148) scale(1.05)"><path d="M-8 -36V0M8 -36V0" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-15 -72Q-24 -54 -20 -38M15 -72Q24 -54 20 -38" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -91Q0 -86 5 -91" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g></g></svg><p id="tlT" aria-live="polite" style="min-height:5em;margin-top:8px"></p>
+<figcaption>직접 그린 설명용 그림이에요. 사람마다 시간을 놓는 방향은 다를 수 있어요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>바닥에 선을 정해요</b>종이에 그려도 돼요. 과거, 지금, 미래 자리를 표시해요.</div></li>
+<li><div><b>미래 자리에 가서 서요</b>다 이룬 날의 아침을 떠올려요. 무엇이 보이나요?</div></li>
+<li><div><b>뒤돌아 지금의 나를 봐요</b>“그때 무엇을 한 게 도움이 됐어?”라고 물어요.</div></li>
+<li><div><b>지금으로 돌아와 첫 일을 해요</b>들은 말 가운데 오늘 할 수 있는 것 하나만요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>자격증을 준비할 때</h4><p class="q">뭐부터 해야 할지 모르겠어.</p><p class="n"><b>제자리 고민</b>(책을 다섯 권 산다)</p><p class="y"><b>선 위를 걷기</b>(합격한 날에서 뒤돌아) “매일 아침 30분이 컸어.”</p><p class="why">거꾸로 보면 중요한 것이 먼저 보여요.</p></div>
+<div class="chat"><h4>저축이 안 될 때</h4><p class="q">이번 달도 다 썼네.</p><p class="n"><b>제자리 고민</b>다음 달엔 아껴야지.</p><p class="y"><b>선 위를 걷기</b>일흔 살의 내가 뭐라고 할까? “고마워, 만 원씩이라도.”</p><p class="why">먼 미래의 나를 가까운 사람처럼 만났어요.</p></div>
+<div class="chat"><h4>큰일을 치르고 난 뒤</h4><p class="q">그때 그 말만 안 했어도…</p><p class="n"><b>제자리 고민</b>(밤마다 되감는다)</p><p class="y"><b>선 위를 걷기</b>(과거 자리의 나에게) “그땐 그게 최선이었어. 이건 배웠고.”</p><p class="why">과거를 바꾸지 않고, 배운 것만 들고 왔어요.</p></div>
+<div class="chat"><h4>졸업을 앞둔 학생과</h4><p class="q">미래가 깜깜해요.</p><p class="n"><b>제자리 고민</b>요즘 다 그래.</p><p class="y"><b>선 위를 걷기</b>3년 뒤 화요일 아침이라고 해 보자. 어디로 가고 있어?</p><p class="why">‘꿈’보다 ‘화요일 아침’이 떠올리기 쉬워요.</p></div>
+<div class="chat"><h4>프로젝트를 시작할 때</h4><p class="q">일정이 될지 모르겠네요.</p><p class="n"><b>제자리 고민</b>일단 시작하죠.</p><p class="y"><b>선 위를 걷기</b>석 달 뒤 망했다고 쳐 봅시다. 까닭이 뭐였을까요?</p><p class="why">미래에서 위험을 미리 봤어요.</p></div>
+<div class="chat"><h4>아이와 이사할 때</h4><p class="q">친구랑 헤어지기 싫어.</p><p class="n"><b>제자리 고민</b>새 친구 사귀면 돼.</p><p class="y"><b>선 위를 걷기</b>여기 줄에 사진을 붙여 보자. 유치원, 지금, 새 학교. 새 학교 칸에는 뭘 그릴까?</p><p class="why">눈에 보이는 선이 있으면 덜 막막해요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>책을 쓰고 싶은 사람이 거실에서</b></p><p>미래의 내가 알려 준 비법은 ‘얇은 책’이었어요. 십 년 동안 두꺼운 책만 생각하고 있었거든요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">책 한 권 쓰고 싶은데 십 년째 말만 해.</p><p class="y"><b>1 선 정하기</b>소파가 지금, 창가가 1년 뒤.</p><p class="y"><b>2 미래에 서기</b>(창가에 선다) 책상에 책이 있네. 얇아. 표지는 초록색.</p><p class="y"><b>3 뒤돌아 묻기</b>“어떻게 썼어?”</p><p class="q">…“두꺼운 책을 포기했어. 토요일 아침마다 두 쪽씩만 썼지.”</p><p class="y"><b>4 돌아와 첫 일</b>(소파로 돌아온다) 이번 토요일 8시, 두 쪽. 달력에 적자.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 미래의 나를 생생하게 만나면 지금의 선택이 달라졌어요.</p>
+<p>선 위를 걷는 타임라인 방법 자체를 시험한 믿을 만한 연구는 찾지 못했어요. 과거의 감정을 빨리 지운다는 주장도 확인되지 않았어요.</p><p>비슷한 생각을 시험한 연구는 있어요. 컴퓨터로 만든 <b>나이 든 내 얼굴</b>을 본 사람은 지금 얼굴을 본 사람보다 노후 저축에 더 많은 돈을 넣겠다고 했어요. 실제 돈이 아니라 가상으로 나눈 것이고 참가자가 50명쯤으로 적어요.</p>
+<p class="src">Hershfield 외(2011)</p>
+</div><div class="chart"><h4>나이 든 나를 만난 사람이 두 배 넘게 저축했어요</h4><small>가상의 1,000달러 가운데 노후 저축에 넣은 돈</small><div class="b hi"><span>나이 든 내 모습을 봄<b>172달러</b></span><i style="--w:86%"></i></div><div class="b"><span>지금 내 모습을 봄<b>80달러</b></span><i style="--w:40%"></i></div><p class="src">Hershfield 외(2011), 실험 1. 막대는 0에서 시작하고 끝은 200달러예요.</p><div class="watch"><b>이건 조심하세요</b><p>아픈 과거로 혼자 깊이 들어가지 마세요. 과거 자리는 멀리서 바라보기만 해도 충분해요. 떠올린 미래는 예언이 아니라 계획을 짜기 위한 상상이에요.</p></div></div></div>
+<div class="try" data-quiz="t21"></div>
+<p class="next"><a href="#t22">다음: 22 목표 설정 <span aria-hidden="true">→</span></a></p>
+</div></section>
+</div>
+<div class="view" id="g5" data-view="g5">
+<div class="gh"><div class="wrap"><h1>목표와 관점</h1><p>갈 곳을 정하고, 다른 자리에서 보는 법</p></div></div>
+<section id="t22"><div class="wrap">
+<div class="head"><span class="no">22</span><div><h2>목표 설정</h2><p>원하는 결과를 또렷하고 내 힘으로 할 수 있게 정하기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>택시를 타고 “여기 말고 딴 데요”라고 하면 기사님이 갈 수 없죠. <b>주소</b>가 있어야 해요. “뚱뚱하지 않기, 게으르지 않기”는 주소가 아니에요. NLP의 목표 설정은 ‘피하고 싶은 것’을 ‘가고 싶은 주소’로 바꾸는 방법이에요. 주소에는 언제, 어디서, 어떻게 알지가 들어가요.</p><p class="eg"><b>예를 들면</b> “영어 못하는 거 싫어” 대신 “6월 가족 여행 때 식당에서 내가 주문한다”라고 적어요. 됐는지 안 됐는지 누구나 알 수 있어요.</p></div>
+<div class="two">
+<figure class="fig">
+<svg viewBox="0 0 480 170" role="img" aria-label="계단을 하나씩 올라 깃발에 이르는 그림"><path d="M30 156h90v-26h90v-26h90V78h90V52h60v104Z" fill="var(--me)" opacity=".85"/><path d="M120 130h90M210 104h90M300 78h90" stroke="#fff" stroke-width="3" opacity=".5"/><path d="M428 52V8" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M430 8l36 12-36 13Z" fill="var(--you)"/><g transform="translate(165 129) scale(0.62)"><path d="M-6 -36L-20 0M6 -36L18 -2" stroke="#3a3560" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-13 -72Q-28 -60 -28 -44M13 -72Q26 -62 32 -50" stroke="var(--me2)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="-17" y="-78" width="34" height="46" rx="12" fill="var(--me)"/><circle cy="-96" r="15" fill="#f3c8a4"/><circle cx="-5" cy="-97" r="1.9" fill="#1d1b26"/><circle cx="5" cy="-97" r="1.9" fill="#1d1b26"/><path d="M-5 -91Q0 -86 5 -91" fill="none" stroke="#1d1b26" stroke-width="2" stroke-linecap="round"/><path d="M-15 -96C-17 -118 17 -118 15 -96C10 -106 -8 -106 -15 -96Z" fill="#2b2333"/></g></svg><p style="margin-top:12px"><b>한 단계씩 눌러 목표를 고쳐 보세요.</b></p><p class="quote" id="gQ"></p><div data-tap="t22"></div>
+<figcaption>직접 그린 설명용 그림이에요. 조건은 NLP의 ‘잘 짜인 결과’ 조건을 쉽게 바꿨어요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>“싫어”를 “하고 싶어”로 바꿔요</b>“안 늦기”는 “10분 먼저 도착하기”예요.</div></li>
+<li><div><b>내가 할 수 있는 말로 써요</b>“1등 하기”보다 “매일 두 문제 풀기”예요.</div></li>
+<li><div><b>언제, 어디서, 무엇을 보면 알지 적어요</b>사진으로 찍을 수 있을 만큼 또렷하게요.</div></li>
+<li><div><b>눈에 띄게 기록해요</b>달력에 동그라미를 쳐요. 연구에서 가장 도움이 된 부분이에요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3><p class="src" style="margin:0 0 16px">빨간 말풍선은 떠오른 생각이나 상황, 파란 말풍선은 나에게 해 주는 말이나 행동이에요.</p>
+<div class="exs">
+<div class="chat"><h4>책을 읽고 싶을 때</h4><p class="q">올해는 책 좀 읽자.</p><p class="n"><b>흐릿한 목표</b>많이 읽기!</p><p class="y"><b>또렷한 목표</b>잠들기 전 침대에서 다섯 쪽. 달력에 동그라미.</p><p class="why">매일 됐는지 바로 알 수 있어요.</p></div>
+<div class="chat"><h4>용돈을 모을 때</h4><p class="q">돈이 자꾸 없어져.</p><p class="n"><b>흐릿한 목표</b>아껴 쓰자.</p><p class="y"><b>또렷한 목표</b>월요일마다 5천 원을 저금통에. 12월에 농구공 사기.</p><p class="why">까닭(농구공)까지 있으면 오래가요.</p></div>
+<div class="chat"><h4>팀 회의에서</h4><p class="q">고객 만족을 높입시다.</p><p class="n"><b>흐릿한 목표</b>네, 열심히 하겠습니다.</p><p class="y"><b>또렷한 목표</b>3월 말까지 문의 답변을 하루 안에. 매주 금요일에 숫자를 봐요.</p><p class="why">누가 봐도 같은 뜻이에요.</p></div>
+<div class="chat"><h4>사이가 좋아지고 싶을 때</h4><p class="q">엄마랑 덜 싸우고 싶어.</p><p class="n"><b>흐릿한 목표</b>안 싸우기.</p><p class="y"><b>또렷한 목표</b>일요일 저녁마다 10분, 이번 주 있었던 일 하나 이야기하기.</p><p class="why">엄마가 아니라 내가 할 일로 바꿨어요.</p></div>
+<div class="chat"><h4>달리기를 시작할 때</h4><p class="q">마라톤 완주할 거야!</p><p class="n"><b>흐릿한 목표</b>내일부터 매일 10킬로!</p><p class="y"><b>또렷한 목표</b>화, 목 저녁 7시에 공원 한 바퀴. 다음 달에 두 바퀴.</p><p class="why">첫 칸이 낮아야 계단을 올라요.</p></div>
+<div class="chat"><h4>일자리를 찾을 때</h4><p class="q">취직해야 하는데.</p><p class="n"><b>흐릿한 목표</b>꼭 붙기!</p><p class="y"><b>또렷한 목표</b>이번 주에 두 곳에 지원서를 내고, 친구에게 한 번 보여 주기.</p><p class="why">붙는 것은 남이 정하지만 내는 것은 내가 정해요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>기타를 배우고 싶은 아빠와 딸</b></p><p>‘기타 치는 사람’이라는 꿈이 ‘5월, 거실, 한 곡’이라는 주소가 됐어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="q">아빠, 나 기타 치는 사람 되고 싶어.</p><p class="y"><b>1 하고 싶은 것으로</b>멋지다. 어떤 장면이 떠올라?</p><p class="q">할머니 생신 때 노래 불러 드리는 거!</p><p class="y"><b>2 내 힘으로 · 3 언제, 어디서</b>그럼 5월 할머니 생신에, 거실에서 한 곡. 어떤 곡?</p><p class="q">제일 쉬운 거. 코드 세 개짜리.</p><p class="y"><b>3 무엇을 보면 알까</b>끝까지 안 멈추고 치면 성공. 어때?</p><p class="y"><b>4 기록하기</b>저녁마다 10분 치고, 냉장고 달력에 스티커를 붙이자.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">● 진행을 확인하고 적으면 목표를 더 잘 이뤄요.</p>
+<p>NLP의 목표 조건을 통째로 시험한 연구는 찾지 못했지만, 그 안의 요소들은 심리학에서 많이 연구됐어요.</p><p>연구 138편, 약 2만 명을 모은 분석에서 <b>얼마나 왔는지 자주 확인하게</b> 했더니 목표를 더 잘 이뤘어요. 종이에 적거나 남에게 알리면 효과가 더 컸어요.</p><p>바라는 것과 걸림돌을 함께 떠올리고 “~하면 ~한다” 계획을 세우는 방법도 연구 21편에서 작거나 중간쯤 되는 도움이 됐어요.</p>
+<p class="src">Harkin 외(2016), Wang 외(2021)</p>
+</div><div class="chart"><h4>확인만 자주 해도 목표에 더 가까워졌어요</h4><p class="stat">138편<small>약 2만 명의 실험을 모은 결과</small></p><p>효과의 크기는 0.40으로, 작지도 크지도 않은 정도예요. 오늘부터 달력에 동그라미를 치는 것만으로 써먹을 수 있어요.</p><p class="src">Harkin 외(2016)</p><div class="watch"><b>이건 조심하세요</b><p>못 지킨 날이 생기면 목표를 버리지 말고 줄이세요. 다섯 쪽이 힘들면 한 쪽이에요. 몸무게처럼 숫자에 매달리다 마음이 힘들어지면 다른 목표로 바꾸는 게 나아요.</p></div></div></div>
+<div class="try" data-quiz="t22"></div>
+<p class="next"><a href="#t23">다음: 23 지각적 위치 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t23"><div class="wrap">
+<div class="head"><span class="no">23</span><div><h2>지각적 위치</h2><p>나, 상대, 제삼자의 자리에 번갈아 앉아 보기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>축구 경기를 <b>선수</b>가 볼 때, <b>상대 선수</b>가 볼 때, <b>관중석</b>에서 볼 때 다 달라요. 관중석에서는 비어 있는 곳이 보이죠. 지각적 위치는 다툼을 이 세 자리에서 차례로 보는 방법이에요. 의자 세 개만 있으면 돼요.</p><p class="eg"><b>예를 들면</b> 동생과 리모컨으로 싸웠다면 내 의자, 동생 의자, 거실 강아지의 의자에 차례로 앉아 봐요. 강아지는 “둘 다 저녁을 안 먹었네”라고 할지도 몰라요.</p></div>
+<div class="two">
+<figure class="fig">
+<div class="seg" role="group" aria-label="자리 고르기"><button data-p="0" aria-pressed="true">나</button><button data-p="1">상대</button><button data-p="2">제삼자</button></div><svg id="pos" viewBox="0 0 480 250" role="img" aria-label="탁자에 마주 앉은 두 사람과 뒤에서 지켜보는 한 사람"></svg><p id="posT" aria-live="polite" style="min-height:5em;margin-top:10px"></p>
+<figcaption>직접 그린 설명용 그림이에요. 파란 옷이 나, 빨간 옷이 상대, 가운데 초록 옷이 제삼자예요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>내 자리에서 솔직하게 말해요</b>“나는 서운했어.” 참지 말고 다 말해요.</div></li>
+<li><div><b>상대 자리로 옮겨 앉아요</b>말투까지 상대가 되어 “나는…”으로 시작해요.</div></li>
+<li><div><b>제삼자 자리에서 둘을 봐요</b>둘 다 잘되길 바라는 이웃의 눈이에요.</div></li>
+<li><div><b>내 자리로 돌아와 진짜로 물어봐요</b>상상은 틀릴 수 있어요. “혹시 이런 마음이었어?”</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>설거지로 다툴 때</h4><p class="q">또 나만 해!</p><p class="n"><b>내 자리에서만</b>넌 손이 없어?</p><p class="y"><b>자리 옮겨 보기</b>(제삼자) 둘 다 야근한 날이네. 이번 주만 접시를 줄여 볼까?</p><p class="why">누가 나쁜지보다 무슨 날이었는지가 보였어요.</p></div>
+<div class="chat"><h4>답장이 늦은 친구</h4><p class="q">하루가 지났는데 답이 없어.</p><p class="n"><b>내 자리에서만</b>나를 무시하는 거야.</p><p class="y"><b>자리 옮겨 보기</b>(친구 자리) 시험 기간이었지. 나라도 까먹었겠다.</p><p class="why">틀릴 수도 있지만, 화가 조금 식어요.</p></div>
+<div class="chat"><h4>고객이 화낼 때</h4><p class="q">왜 이렇게 까다로워.</p><p class="n"><b>내 자리에서만</b>규정이 그렇습니다.</p><p class="y"><b>자리 옮겨 보기</b>(고객 자리) 세 번째 설명하는 거라면 나도 지치겠다. “제가 앞 기록부터 볼게요.”</p><p class="why">고객이 되어 보니 필요한 말이 떠올랐어요.</p></div>
+<div class="chat"><h4>사춘기 아이와</h4><p class="q">방문을 쾅 닫네!</p><p class="n"><b>내 자리에서만</b>버릇없이 어디서!</p><p class="y"><b>자리 옮겨 보기</b>(제삼자) 저 집 아이는 오늘 말할 사람이 필요했나 봐.</p><p class="why">혼내기 전에 물을 말이 생겼어요.</p></div>
+<div class="chat"><h4>회의를 준비할 때</h4><p class="q">내 제안은 완벽해.</p><p class="n"><b>내 자리에서만</b>(바로 발표한다)</p><p class="y"><b>자리 옮겨 보기</b>(예산 담당자 자리) “그래서 얼마예요?”가 첫 질문이겠네.</p><p class="why">받을 질문을 미리 준비했어요.</p></div>
+<div class="chat"><h4>나에게 엄격할 때</h4><p class="q">난 왜 이것밖에 못 하지.</p><p class="n"><b>내 자리에서만</b>더 해야 해.</p><p class="y"><b>자리 옮겨 보기</b>(제삼자) 저 사람, 오늘 밥도 거르고 했네. 쉬라고 말해 주고 싶다.</p><p class="why">남에게는 해 줄 말을 나에게도 해 줬어요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>여행 짐 때문에 다툰 부부, 그날 밤 혼자</b></p><p>기차는 맞혔지만 배가 아픈 건 몰랐어요. 그래서 마지막에는 꼭 물어봐야 해요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="y"><b>1 내 자리</b>혼자 다 챙기는데 “빨리 좀 해”라니. 서운해.</p><p class="q"><b>2 상대 자리에 앉아 보기</b>나는… 기차를 놓칠까 봐 조마조마했어. 작년에도 놓쳤잖아.</p><p class="y"><b>3 제삼자 자리</b>두 사람 다 이 여행을 망치기 싫었네. 한 명은 짐으로, 한 명은 시계로.</p><p class="y"><b>4 돌아와 물어보기</b>아까 혹시 기차 놓칠까 봐 그랬어?</p><p class="q"><b>진짜 상대의 말</b>응… 그리고 사실 배도 아팠어. 소리쳐서 미안.</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">● 제삼자의 눈으로 다툼을 본 부부는 사이가 덜 나빠졌어요.</p>
+<p>부부 120쌍을 2년 동안 지켜본 연구가 있어요. 첫해에는 모두 만족도가 조금씩 떨어졌어요. 둘째 해에 절반에게만 <b>“모두가 잘되길 바라는 제삼자라면 이 다툼을 어떻게 볼까?”</b>를 7분씩 세 번 쓰게 했더니, 그 부부들은 더 떨어지지 않았어요. 나머지는 계속 떨어졌어요.</p><p>다만 상대의 자리를 상상하는 것만으로는 마음을 정확히 알 수 없어요. 4번에서 본 커플 실험처럼, 상상한 사람은 오히려 더 틀렸어요.</p>
+<p class="src">Finkel 외(2013), Eyal 외(2018)</p>
+</div><div class="chart"><h4>1년에 21분을 썼더니 부부 사이가 지켜졌어요</h4><p class="stat">21분<small>7분씩 세 번, 제삼자의 눈으로 쓴 시간</small></p><p>부부 120쌍을 반으로 나눠 비교했어요. 다툼으로 받는 괴로움이 줄어든 것이 까닭으로 보였어요.</p><p class="src">Finkel 외(2013)</p><div class="watch"><b>이건 조심하세요</b><p>폭력이나 괴롭힘을 당하고 있다면 상대의 자리에 앉아 이해하려 애쓰지 마세요. 그때는 안전한 곳으로 가고 도움을 받는 것이 먼저예요.</p></div></div></div>
+<div class="try" data-quiz="t23"></div>
+<p class="next"><a href="#t24">다음: 24 모델링과 신경논리 수준 <span aria-hidden="true">→</span></a></p>
+</div></section>
+<section id="t24"><div class="wrap">
+<div class="head"><span class="no">24</span><div><h2>모델링과 신경논리 수준</h2><p>잘하는 사람을 따라 배우고, 어디가 막혔는지 층별로 찾기</p></div></div>
+<div class="easy"><h3>쉽게 말하면</h3><p>맛집의 요리를 배우려면 <b>요리법</b>을 알아야죠. 모델링은 잘하는 사람의 요리법을 알아내는 거예요. 무엇을 하는지, 어떤 순서로 하는지, 무슨 생각을 하는지까지요. 신경논리 수준은 <b>6층 건물</b>이에요. 잘 안될 때 몇 층에 불이 꺼졌는지 층마다 살펴봐요.</p><p class="eg"><b>예를 들면</b> 발표를 잘하는 친구에게 “어떻게 잘해?”라고 묻는 대신 “무대에 올라가기 1분 전에 뭐 해?”라고 물어요. “첫 줄에 앉은 사람과 눈인사해.” 이건 나도 따라 할 수 있어요.</p></div>
+<div class="two">
+<figure class="fig">
+<p><b>아래층부터 눌러 보세요.</b> “아침 운동이 안 돼요”를 층마다 살펴봐요.</p><div class="pyr" data-tap="t24"></div>
+<figcaption>여섯 층은 로버트 딜츠가 정리한 이름을 쉽게 바꾼 거예요. ‘뇌에 이런 층이 있다’는 뜻이 아니라 빠짐없이 살펴보는 점검표예요.</figcaption>
+</figure>
+<div>
+<h3>이렇게 해 보세요</h3>
+<ol class="do">
+<li><div><b>따라 배울 사람을 하나 골라요</b>아주 유명한 사람보다 가까이 있는 사람이 좋아요.</div></li>
+<li><div><b>작은 장면을 물어요</b>“시작하기 직전에 뭐 해요?”, “막히면 어떻게 해요?”</div></li>
+<li><div><b>딱 하나만 따라 해 봐요</b>전부 베끼지 말고, 나에게 맞는지 시험해요.</div></li>
+<li><div><b>안 되면 아래층부터 살펴요</b>환경과 행동이 바꾸기 가장 쉬워요.</div></li>
+</ol>
+</div>
+</div>
+<div class="row"><h3>예시로 보기</h3>
+<div class="exs">
+<div class="chat"><h4>일찍 일어나는 친구에게</h4><p class="q">난 아침형이 아니야.</p><p class="n"><b>막연하게</b>넌 원래 부지런하잖아.</p><p class="y"><b>층을 찾아서</b>알람 울리고 나서 첫 1분에 뭐 해?</p><p class="why">타고난 것이 아니라 하는 행동을 물었어요.</p></div>
+<div class="chat"><h4>요리를 배울 때</h4><p class="q">엄마 김치찌개 맛이 안 나.</p><p class="n"><b>막연하게</b>손맛이지 뭐.</p><p class="y"><b>층을 찾아서</b>(옆에서 보며) 김치를 먼저 볶네요? 언제까지 볶아요?</p><p class="why">‘손맛’을 순서와 시간으로 풀었어요.</p></div>
+<div class="chat"><h4>새 팀장이 됐을 때</h4><p class="q">회의를 잘 이끌고 싶어요.</p><p class="n"><b>막연하게</b>카리스마가 있어야지.</p><p class="y"><b>층을 찾아서</b>박 팀장님은 회의 처음 2분에 늘 목표를 쓰시더라. 나도 해 보자.</p><p class="why">보이는 행동 하나만 가져왔어요.</p></div>
+<div class="chat"><h4>책상이 늘 지저분할 때</h4><p class="q">난 정리를 못하는 사람이야.</p><p class="n"><b>막연하게</b>성격이 그런가 봐.</p><p class="y"><b>층을 찾아서</b>쓰레기통이 멀리 있네. 책상 옆으로 옮겨 보자.</p><p class="why">5층의 문제인 줄 알았는데 1층의 문제였어요.</p></div>
+<div class="chat"><h4>수영을 배우는 아이와</h4><p class="q">난 물이랑 안 맞아.</p><p class="n"><b>막연하게</b>용기를 내!</p><p class="y"><b>층을 찾아서</b>숨 내쉬는 법을 아직 안 배웠구나. 물속에서 “음” 해 볼까?</p><p class="why">3층, 능력의 문제였어요.</p></div>
+<div class="chat"><h4>나쁜 예에서도 배울 때</h4><p class="q">저 사람 발표는 졸려.</p><p class="n"><b>막연하게</b>(함께 존다)</p><p class="y"><b>층을 찾아서</b>어디서 졸렸지? 글씨를 그대로 읽을 때네. 난 그러지 말자.</p><p class="why">잘하는 예와 못하는 예를 함께 보면 더 잘 배워요.</p></div>
+</div>
+<div class="long"><div><h3>처음부터 끝까지 이어 보면</h3><p><b>글을 잘 쓰는 선배에게 배우기</b></p><p>선배는 “그냥 써”라고 할 뻔했어요. 작은 장면을 물으니 따라 할 수 있는 요리법이 나왔어요.</p><p class="src">작은 글씨의 숫자는 위 ‘이렇게 해 보세요’의 순서예요.</p></div><div class="chat"><p class="y"><b>1 고르기 · 2 작은 장면 묻기</b>선배, 글 쓰려고 앉으면 맨 처음 뭐 해요?</p><p class="q">음… 제목은 안 써. 친구한테 말하듯이 한 줄 써.</p><p class="y">막히면요?</p><p class="q">일어나서 물 떠 와. 그리고 소리 내서 읽어 봐.</p><p class="y"><b>3 하나만 따라 하기</b>(그날 밤) 친구한테 말하듯이 한 줄. “야, 오늘 이런 일이 있었어.” …써지네!</p><p class="y"><b>4 층 살피기</b>(일주일 뒤) 자꾸 빼먹네. 방법은 아는데… 책상에 게임기가 있어서야. 1층, 환경!</p></div></div></div>
+<div class="ev"><div>
+<h3>연구로 보면</h3>
+<p class="verdict">◐ 보고 따라 하는 훈련은 효과가 있어요. 층 이론은 근거가 약해요.</p>
+<p>잘하는 모습을 보여 주고, 연습하고, 의견을 듣는 <b>행동 모델링 훈련</b>은 연구 117편을 모은 분석에서 지식과 기술을 늘리는 데 도움이 됐어요. 일터에서의 행동까지 바꾸는 힘은 그보다 작았어요. 좋은 예와 나쁜 예를 함께 보여 주는 것도 도움이 됐어요.</p><p>신경논리 수준은 NLP 안에서도 비판을 받았어요. 바탕이 된 이론을 섞어 썼고, 신경의 층과 이어진다는 말에 근거가 없다는 지적이에요. 그래서 진리가 아니라 점검표로 쓰는 게 좋아요.</p>
+<p class="src">Taylor 외(2005)를 정리한 글 두 편, Woodsmall의 비판 글</p>
+</div><div class="chart"><h4>보고 따라 하는 훈련은 여러 번 시험됐어요</h4><p class="stat">117편<small>4,200명 넘게 참여한 연구를 모은 결과</small></p><p>가장 크게 는 것은 아는 것과 할 줄 아는 것이었어요. 배운 것을 실제로 쓰게 하려면 연습과 응원이 더 필요해요.</p><p class="src">Taylor 외(2005)</p><div class="watch"><b>이건 조심하세요</b><p>성공한 사람의 모든 행동이 성공의 까닭은 아니에요. 새벽 4시에 일어난다고 다 잘되지는 않아요. 하나씩 따라 해 보고 나에게 맞는 것만 남기세요. “정체성을 바꿔야 한다”며 비싼 과정을 권하면 의심해 보세요.</p></div></div></div>
+<div class="try" data-quiz="t24"></div>
+<p class="next"><a href="#start">처음으로 돌아가기</a></p>
+</div></section>
+</div>
+<div class="view" id="v-refs" data-view="refs">
+<section id="refs"><div class="wrap">
+<h2>출처</h2>
+<p style="margin:12px 0 16px">차트의 숫자는 아래 연구에 실린 값이에요. 비유, 대화 예시, 연습 문제는 모두 이 안내서를 위해 지어낸 것이고 실제 대화가 아니에요. 2026년 12월 26일에 확인했어요.</p>
+<ol class="refs">
+<li>Ayduk, Kross (2010). From a distance. <i>Journal of Personality and Social Psychology</i>.</li>
+<li>Barrett 외 (2019). Emotional Expressions Reconsidered. <i>Psychological Science in the Public Interest</i>.</li>
+<li>Bate 외 (2011). The efficacy of habit reversal therapy for tics, habit disorders, and stuttering. <i>Clinical Psychology Review</i>. (초록)</li>
+<li>Bond, DePaulo (2006). Accuracy of Deception Judgments. <i>Personality and Social Psychology Review</i>. (초록)</li>
+<li>Brooks (2014). Get excited. <i>Journal of Experimental Psychology: General</i>. (미국심리학회 보도자료)</li>
+<li>Brooks 외 (2016). Don’t stop believing: Rituals improve performance by decreasing anxiety. <i>Organizational Behavior and Human Decision Processes</i>.</li>
+<li>Chartrand, Bargh (1999). The Chameleon Effect. <i>Journal of Personality and Social Psychology</i>.</li>
+<li>Davis, Gross, Ochsner (2011). Psychological distance and emotional experience. <i>Emotion</i>.</li>
+<li>Epley. Misunderstanding What Others Think, Believe, Feel, and Want. <i>Chicago Booth Review</i>. (Ickes의 연구 소개)</li>
+<li>Eyal, Steffel, Epley (2018). Perspective Mistaking. <i>Journal of Personality and Social Psychology</i>.</li>
+<li>Finkel 외 (2013). A brief intervention to promote conflict reappraisal preserves marital quality over time. <i>Psychological Science</i>.</li>
+<li>Forer (1949). The fallacy of personal validation. (백과사전의 바넘 효과 글로 확인)</li>
+<li>Gollwitzer, Sheeran (2006)의 분석과 두 저자의 정리 글. Orbell 외(1997)의 숫자는 Parks-Stamm, Gollwitzer(2009)의 글에서 읽음.</li>
+<li>Greenberg, Webster (1982). Resolving decisional conflict by Gestalt two-chair dialogue. <i>Journal of Counseling Psychology</i>. (초록)</li>
+<li>Hale, Hamilton (2016). 가상 인물의 따라 하기와 라포, 신뢰 실험. <i>Scientific Reports</i>.</li>
+<li>Harkin 외 (2016). Does monitoring goal progress promote goal attainment? <i>Psychological Bulletin</i>. (초록)</li>
+<li>Hershfield 외 (2011). Increasing saving behavior through age-progressed renderings of the future self. <i>Journal of Marketing Research</i>.</li>
+<li>Huang 외 (2017). It Doesn’t Hurt to Ask: Question-Asking Increases Liking. <i>Journal of Personality and Social Psychology</i>.</li>
+<li>Keller, Hennings, Dunsmoor (2020). Behavioral and neural processes in counterconditioning. <i>Behaviour Research and Therapy</i>.</li>
+<li>Kross, Ayduk, Mischel (2005). When asking “why” does not hurt. <i>Psychological Science</i>.</li>
+<li>Kruger 외 (2005). Egocentrism over e-mail. <i>Journal of Personality and Social Psychology</i>. (미국심리학회 소개 글)</li>
+<li>Marconi 외 (2023). Eye movements in response to different cognitive activities. <i>Journal of Eye Movement Research</i>.</li>
+<li>NLP를 정리한 짧은 검토 논문. 미국 국립의학도서관 PMC.</li>
+<li>Pashler 외 (2008). Learning Styles: Concepts and Evidence. <i>Psychological Science in the Public Interest</i>. (초록)</li>
+<li>Sopory, Dillard (2002). The persuasive effects of metaphor. <i>Human Communication Research</i>. (초록)와 2018년 메타분석, <i>Communication Studies</i>. (초록)</li>
+<li>Sturt 외 (2012). Neurolinguistic programming: a systematic review of the effects on health outcomes. <i>British Journal of General Practice</i>.</li>
+<li>Taylor, Russ-Eft, Chan (2005). A meta-analytic review of behavior modeling training. <i>Journal of Applied Psychology</i>. (정리 글 두 편)</li>
+<li>Tickle-Degnen, Rosenthal (1990). The Nature of Rapport and Its Nonverbal Correlates. <i>Psychological Inquiry</i>.</li>
+<li>van Baaren 외 (2003). Mimicry for money. <i>Journal of Experimental Social Psychology</i>.</li>
+<li>Wang 외 (2021). 정신적 대조와 실행 계획 메타분석. <i>Frontiers in Psychology</i>.</li>
+<li>Webb, Miles, Sheeran (2012). Dealing with feeling. <i>Psychological Bulletin</i>.</li>
+<li>Weger 외 (2010, 2014). 되짚어 말하기와 적극적 듣기 실험. <i>International Journal of Listening</i>. (2010년은 초록)</li>
+<li>Wessler 외 (2024). The Too-Much-Mimicry Effect. <i>Journal of Nonverbal Behavior</i>.</li>
+<li>Wiseman 외 (2012). The Eyes Don’t Have It. <i>PLoS ONE</i>.</li>
+<li>Witkowski (2012). A Review of Research Findings on Neuro-Linguistic Programming. <i>The Scientific Review of Mental Health Practice</i>. (Sharpley 1984, 1987과 Heap 1988의 검토 결과를 여기서 읽음)</li>
+<li>Wolitzky-Taylor 외 (2008). Psychological approaches in the treatment of specific phobias. <i>Clinical Psychology Review</i>. (초록)</li>
+<li>Woodsmall. 신경논리 수준에 대한 비판 글. <i>NLP World</i>.</li>
+<li>Yeomans 외 (2020). Conversational receptiveness. <i>Organizational Behavior and Human Decision Processes</i>. (초록)</li>
+<li>미국 군 보건 기관 PHCoE (2021). Reconsolidation of Traumatic Memories 근거 요약.</li>
+<li>영국 일차의료학회(SAPC) 2016년 발표 요약. 고소공포에 대한 공포증 빠른 치료의 무작위 시험.</li>
+</ol>
+</div></section>
+</div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* 옆모습 사람: 팔 두 개(앞, 뒤)의 경로만 바꿔 자세를 만든다 */
+const ARMS={rest:['M-8 -92Q-26 -44 40 -36','M16 -92Q14 -48 56 -38'],chin:['M-8 -92Q-8 -40 34 -46Q50 -80 30 -116','M16 -92Q14 -48 58 -38'],
+open:['M-8 -92Q-10 -46 34 -54L62 -72','M16 -92Q34 -60 74 -90'],cross:['M-20 -92Q-40 -48 0 -50L36 -58','M22 -92Q42 -56 6 -44L-20 -48']};
+const MOUTH={smile:'M13 -138Q22 -129 30 -139',flat:'M14 -136H29'};
+const HAIR={me:['#2b2333','M-27 -146C-38 -196 30 -206 37 -167C22 -176 8 -174 -4 -164C-7 -150 -11 -144 -17 -136C-24 -136 -26 -142 -27 -146Z'],
+you:['#6b3822','M-28 -112C-46 -190 20 -212 38 -166C22 -178 6 -174 -4 -160C-8 -140 -6 -126 -10 -112Z']};
+const SKIN={me:'#f3c8a4',you:'#eab48b'};
+const person=(who,{x,y=230,f=1,lean=0,arm='rest',mouth='smile',s=1})=>{
+ const c=`var(--${who})`,d=`var(--${who}2)`,k=SKIN[who];
+ const limb=p=>{const [hx,hy]=p.match(/-?[\d.]+/g).slice(-2);return `<path d="${p}" fill="none" stroke="${d}" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${hx}" cy="${hy}" r="11" fill="${k}"/>`};
+ return `<g transform="translate(${x} ${y}) scale(${f*s} ${s}) rotate(${lean})">${limb(ARMS[arm][1])}
+ <path d="M-40 6C-46 -60 -42 -104 -16 -112H16C42 -104 46 -60 40 6Z" fill="${c}"/><path d="M-8 -132H14V-108Q3 -98 -8 -108Z" fill="${k}"/>
+ <circle cx="6" cy="-152" r="31" fill="${k}"/><path d="${HAIR[who][1]}" fill="${HAIR[who][0]}"/><circle cx="-8" cy="-149" r="6" fill="${k}"/>
+ <circle cx="15" cy="-153" r="3.2" fill="#1d1b26"/><circle cx="29" cy="-153" r="3.2" fill="#1d1b26"/><path d="${MOUTH[mouth]}" fill="none" stroke="#1d1b26" stroke-width="3" stroke-linecap="round"/>${limb(ARMS[arm][0])}</g>`};
+const table=(w,y,x=0)=>`<rect x="${x}" y="${y}" width="${w}" height="12" rx="6" fill="var(--wood)"/><rect x="${x+10}" y="${y+12}" width="${w-20}" height="60" fill="var(--wood)" opacity=".55"/>`;
+$('#hero').innerHTML=person('you',{x:170,y:236,lean:8,arm:'chin',mouth:'flat',s:1.12})+person('me',{x:470,y:236,f:-1,lean:8,arm:'open',s:1.12})+table(640,214)
+ +'<g transform="translate(300 186)"><rect width="30" height="28" rx="5" fill="#fff"/><path d="M30 6q14 2 0 16" fill="none" stroke="#fff" stroke-width="5"/></g>';
+const duo=(id,a,b)=>$(id).innerHTML=person('you',{x:46,y:178,s:.76,...a})+person('me',{x:174,y:178,f:-1,s:.76,...b})+table(220,166);
+duo('#r1',{lean:9},{lean:9});duo('#r2',{arm:'open'},{arm:'open'});duo('#r3',{lean:4,arm:'chin'},{lean:4,arm:'chin'});
+/* 2 미러링 */
+const MIR=[[{lean:-10,arm:'cross',mouth:'flat'},'<b>안 맞춤:</b> 상대는 몸을 기울였는데 나는 팔짱을 끼고 뒤로 기댔어요. 관심이 없어 보일 수 있어요.'],
+[{lean:8,arm:'rest'},'<b>살짝:</b> 몸을 기울인 정도만 비슷해요. 손은 내 방식대로 편하게 뒀어요. 상대가 의식하지 않을 만큼이 알맞아요.'],
+[{lean:12,arm:'chin'},'<b>똑같이:</b> 턱을 괸 손까지 그대로예요. 상대가 알아채면 놀림받는 느낌이 들고, 실험에서도 호감이 떨어졌어요.']];
+const mir=i=>{$('#mir').innerHTML=person('you',{x:112,y:222,lean:12,arm:'chin'})+person('me',{x:328,y:222,f:-1,...MIR[i][0]})+table(440,206);$('#mirT').innerHTML=MIR[i][1];$$('[data-m]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$$('[data-m]').forEach((b,i)=>b.onclick=()=>mir(i));mir(1);
+/* 앞모습 얼굴 (4, 6번) */
+const face=({px=0,py=0,brow=0,mouth='M78 146Q100 164 122 146',sh=0,c='you'})=>`<path d="M8 236C10 ${200-sh} 48 ${190-sh} 76 ${186-sh}H124C152 ${190-sh} 190 ${200-sh} 192 236Z" fill="var(--${c})"/>
+<path d="M82 158H118V192Q100 206 82 192Z" fill="#d99f76"/><circle cx="42" cy="108" r="10" fill="#eab48b"/><circle cx="158" cy="108" r="10" fill="#eab48b"/>
+<path d="M44 92C44 20 156 20 156 92V116C156 192 44 192 44 116Z" fill="#eab48b"/><path d="M40 96C30 6 170 6 160 96C150 84 146 66 140 58C112 70 80 68 62 56C54 68 50 84 40 96Z" fill="#6b3822"/>
+${[76,124].map((x,i)=>`<ellipse cx="${x}" cy="106" rx="15" ry="10.5" fill="#fff"/><circle cx="${x+px}" cy="${106+py}" r="6.5" fill="#1d1b26"/><path d="M${x-15} ${86+(i?-brow:brow)}Q${x} ${79} ${x+15} ${86+(i?brow:-brow)}" fill="none" stroke="#4a2616" stroke-width="5" stroke-linecap="round"/>`).join('')}
+<path d="M100 112Q94 128 101 130" fill="none" stroke="#b97a50" stroke-width="3.5" stroke-linecap="round"/><path d="${mouth}" fill="none" stroke="#7a2a1c" stroke-width="5" stroke-linecap="round"/>`;
+$('#fa').innerHTML=face({});$('#fb').innerHTML=face({brow:7,mouth:'M80 152Q100 144 120 152',sh:16});
+/* 4 다른 곳 찾기: [이름, 왼쪽%, 위%, 너비%, 높이%, 정답] (그림 높이 기준) */
+const SP=[['머리',18,7,64,18,0],['눈썹',20,26,60,16,1],['코',36,46,28,11,0],['입꼬리',24,58,52,16,1],['어깨',2,75,96,24,1]];
+const got=new Set;
+const box=document.createElement('div');box.style.cssText='position:absolute;inset:0 0 auto;aspect-ratio:200/230';$('#spots').append(box);
+box.innerHTML=SP.map(([n,x,y,w,h],i)=>`<button class="spot" data-s="${i}" aria-label="${n}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button>`).join('');
+const spot=i=>{const [n,,,,,ok]=SP[i];if(!ok){$('#fT').textContent=`${n}은(는) 그대로예요. 다른 곳을 볼까요?`.replace('머리은(는)','머리는').replace('코은(는)','코는');return}
+ got.add(i);box.children[i].classList.add('ok');const names=[...got].map(j=>SP[j][0]).join(', ');
+ $('#fT').innerHTML=got.size<3?`${got.size}곳을 찾았어요: ${names}`:'<b>3곳을 모두 찾았어요:</b> 눈썹, 입꼬리, 어깨. 그럼 이 사람은 슬플까요, 추울까요, 배가 아플까요? 얼굴만으로는 몰라요. 그래서 물어봐야 해요.'};
+box.onclick=e=>{const b=e.target.closest('[data-s]');if(b)spot(+b.dataset.s)};
+$('#fR').onclick=()=>SP.forEach((s,i)=>s[5]&&spot(i));
+/* 6 눈 방향: 화면 왼쪽 단추 = 그림 속 사람의 오른쪽 */
+const EY=[[-7,-4,'오른쪽 위','본 적 없는 장면을 새로 그리는 중'],[-8,0,'오른쪽 옆','들은 적 없는 소리를 새로 만드는 중'],[-7,4,'오른쪽 아래','몸의 느낌이나 감정을 느끼는 중'],[7,-4,'왼쪽 위','본 장면을 기억하는 중'],[8,0,'왼쪽 옆','들은 소리를 기억하는 중'],[7,4,'왼쪽 아래','속으로 혼잣말하는 중']];
+const eye=i=>{const [x,y,d,t]=EY[i];$('#eye').innerHTML=face({px:x,py:y,c:'me'});$('#eT').innerHTML=`<b>${d}</b>를 보면 “${t}”이라는 게 NLP의 주장이에요. <b>실험에서는 확인되지 않았어요.</b>`.replace('옆</b>를','옆</b>을');$$('[data-e]').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j)})};
+$$('[data-e]').forEach((b,i)=>{b.setAttribute('aria-label',EY[i][2]);b.onclick=()=>eye(i)});eye(0);
+/* 상황 문제 */
+const QZ={t1:['동생이 “학원 그만두고 싶어”라고 말해요. 어떻게 답할까요?',[['이유가 뭔데? 돈이 얼마인 줄 알아?',0,'질문 모양이지만 혼내는 말로 들려요. 연결이 먼저예요.'],['그만두고 싶을 만큼 힘들었구나. 언제부터 그런 생각이 들었어?',1,'마음을 받고, 방금 들은 말에서 질문을 만들었어요.'],['나도 예전에 학원 진짜 싫었어. 내가 다닌 데는 말이야…',0,'공감하려는 마음은 좋지만 이야기의 주인공이 나로 바뀌었어요.']]],
+t2:['상대가 물을 한 모금 마시고 의자에 기대앉았어요. 나는요?',[['곧바로 물을 마시고 똑같이 기대앉는다',0,'바로, 그대로 따라 하면 눈에 띄어요.'],['잠시 뒤 나도 어깨 힘을 빼고 조금 편하게 앉는다',1,'시간을 두고 분위기만 맞췄어요.'],['더 바짝 다가앉아 열심히 말한다',0,'상대는 쉬어 가는데 나만 속도를 올렸어요.']]],
+t3:['팀원이 “이 도구는 너무 복잡해요”라고 해요. 다음 말로 알맞은 것은요?',[['익숙해지면 괜찮아요. 일단 쓰세요.',0,'맞추지 않고 바로 이끌었어요. 바통이 떨어지기 쉬워요.'],['복잡하죠. 정말 복잡해요. 그렇죠.',0,'맞추기만 하고 끝났어요. 작은 제안이 필요해요.'],['처음 보면 단추가 너무 많죠. 자주 쓰는 세 개만 같이 볼까요?',1,'되짚은 다음, 거절할 수 있는 작은 제안을 했어요.']]],
+t4:['늘 농담하던 동료가 오늘은 짧게만 대답해요. 알맞은 말은요?',[['기분 안 좋은 일 있죠? 얼굴에 다 써 있어요.',0,'짐작을 사실처럼 말했어요.'],['오늘은 말수가 적어 보여요. 괜찮으면 제가 도울 일이 있을까요?',1,'본 것만 말하고, 답할지 말지는 상대에게 맡겼어요.'],['(아무 말도 하지 않고) 나한테 화난 게 분명하다고 생각한다',0,'묻지 않은 짐작은 틀릴 때가 많아요.']]],
+t6:['지원자가 대답 중에 자꾸 오른쪽 위를 봐요. 어떻게 할까요?',[['지어내는 중이라고 적는다',0,'눈 방향은 거짓말의 증거가 아니에요.'],['같은 질문을 갑자기 다시 해서 떠본다',0,'긴장만 높아져요. 확인할 수 있는 사실을 묻는 편이 나아요.'],['기다린 뒤, 그때 맡은 일과 결과를 구체적으로 묻는다',1,'시간을 주고, 눈 대신 사실로 확인했어요.']]]};
+Object.assign(QZ,{"t7": ["친구가 “요즘 되는 일이 하나도 없어”라고 해요. 뭐라고 할까요?", [["하나도 없다고? 어제 점심은 맛있었다며.", 0, "말꼬리를 잡았어요. 마음은 그대로 남아 있어요."], ["많이 지쳤구나. 오늘은 어떤 일이 제일 안 풀렸어?", 1, "마음을 받고, ‘하나도’를 ‘오늘 이 일’로 좁혔어요."], ["왜 그렇게 부정적이야?", 0, "‘왜’로 시작하면 혼나는 느낌이 들어요."]]], "t8": ["여백을 두면 안 되는 상황은 어느 것일까요?", [["친구에게 어떻게 쉬고 싶은지 물을 때", 0, "여기서는 여백이 도움이 돼요. 답은 친구가 알고 있어요."], ["약을 하루에 몇 번 먹는지 알려 줄 때", 1, "맞아요. 약은 숫자로 또렷하게 말해야 해요. 여백은 위험해요."], ["아이에게 그리고 싶은 그림을 물을 때", 0, "아이가 스스로 채우게 두는 게 좋아요."]]], "t9": ["소풍날 비가 와서 아이가 울어요. 뭐라고 할까요?", [["비 오는 게 얼마나 좋은 건데! 울지 마.", 0, "슬픈 마음을 건너뛰었어요. 액자를 억지로 씌운 셈이에요."], ["많이 기다렸는데 속상하지. 비 오는 날만 할 수 있는 놀이가 뭐가 있을까?", 1, "마음을 먼저 받고, 새 액자는 아이가 찾게 했어요."], ["어쩔 수 없지. 집에 있자.", 0, "틀린 말은 아니지만 액자가 그대로예요."]]], "t10": ["동료가 “나는 영어를 못하니까 해외 팀이랑은 일 못 해”라고 해요.", [["아니야, 너 영어 잘해!", 0, "응원은 고맙지만 믿음과 정면으로 부딪쳤어요."], ["지난달에 메일로 일정 맞춘 건 어떻게 했어?", 1, "믿음과 다른 장면을 스스로 떠올리게 했어요."], ["그런 생각이 널 가두는 거야. 의도, 결과, 기준을 다 따져 보자.", 0, "손전등을 한꺼번에 켜면 눈이 부셔요. 하나면 돼요."]]], "t11": ["요리사인 이모에게 “파일 백업”을 설명해요. 어느 비유가 좋을까요?", [["RAID 1 구성으로 미러링하는 거예요.", 0, "비유가 아니라 더 어려운 말이에요."], ["육수를 한 냄비 더 끓여 얼려 두는 거예요. 하나를 엎어도 괜찮게요.", 1, "이모가 잘 아는 부엌에서 닮은 점 하나만 골랐어요."], ["보험이자 우산이자 비상식량 같은 거예요.", 0, "비유가 셋이면 다리도 셋이에요. 어디로 건널지 헷갈려요."]]], "t12": ["공부 신호로 쓰기에 가장 좋은 것은 무엇일까요?", [["휴대폰을 만지는 것", 0, "하루에도 수십 번 하는 행동이라 공부와만 묶이지 않아요."], ["공부할 때만 앉는 자리와 공부할 때만 켜는 스탠드", 1, "그 일에만 쓰는 것이라 신호가 또렷해요."], ["기분이 나쁠 때마다 손가락 맞대기", 0, "나쁜 기분과 손동작이 묶여 버릴 수 있어요."]]], "t13": ["개를 조금 무서워하는 아이가 있어요. 무엇부터 할까요?", [["큰 개를 갑자기 안겨 준다", 0, "두려움이 훨씬 커서 좋은 느낌이 섞일 틈이 없어요."], ["좋아하는 간식을 먹으며 멀리서 강아지를 구경한다", 1, "무서움은 작게, 좋은 것은 크게 했어요."], ["개 이야기는 평생 꺼내지 않는다", 0, "피하기만 하면 새 기억이 생길 기회가 없어요."]]], "t14": ["면접 전에 쓸 ‘원’으로 가장 좋은 것은요?", [["집에 있는 노란 러그 위에서만 되는 10분짜리 의식", 0, "면접장에는 러그가 없어요. 어디서나 되는 게 좋아요."], ["어디서든 발밑 한 칸을 정하고, 숨 두 번 쉬고 첫 문장 말하기", 1, "짧고, 어디서나 되고, 실제 할 일로 이어져요."], ["떨림이 완전히 사라질 때까지 원 안에 서 있기", 0, "떨림은 남아 있어도 돼요. 첫 문장을 말하는 게 목표예요."]]], "t15": ["내일이 기다려지게 하고 싶어요. 소풍 장면을 어떻게 할까요?", [["작게, 멀리, 흑백으로", 0, "이건 힘을 빼는 설정이에요. 싫은 장면에 써요."], ["크게, 가까이, 환하게", 1, "좋은 장면은 키워요. 웃음소리까지 켜면 더 좋아요."], ["아예 떠올리지 않는다", 0, "좋은 장면은 써먹을수록 이득이에요."]]], "t16": ["어느 때 ‘몰입’이 어울릴까요?", [["어제 싸운 장면을 정리할 때", 0, "이때는 떨어져서 보는 편이 좋아요."], ["아이가 처음 걸은 날을 떠올릴 때", 1, "좋은 기억은 안으로 들어가 다시 느껴요."], ["실수한 까닭을 찾을 때", 0, "까닭은 구경하는 자리에서 더 잘 보여요."]]], "t17": ["친구가 “영상 보고 내 교통사고 기억에 이걸 혼자 해 보려고”라고 해요.", [["좋다! 금방 낫는대. 해 봐.", 0, "큰 사고의 기억은 혼자 떠올리면 위험할 수 있어요."], ["얼마나 힘들었으면. 그런 기억은 전문가랑 같이 하는 게 안전하대. 알아보는 거 도울까?", 1, "마음을 받고, 안전한 길을 함께 찾았어요."], ["지난 일은 그냥 잊어.", 0, "잊으려 애쓴다고 잊히지 않는 기억도 있어요."]]], "t18": ["과자를 줄이고 싶어요. 어느 계획이 가장 좋을까요?", [["과자를 절대 안 먹는다", 0, "언제 무엇을 할지가 없어요. ‘안 한다’만으로는 손이 갈 곳이 없어요."], ["오후 3시에 배가 고프면 가방에 넣어 둔 견과를 먹는다", 1, "때와 행동이 또렷해요. 견과도 미리 준비했고요."], ["건강한 사람이 된다", 0, "좋은 마음이지만 오늘 3시에 할 일이 안 보여요."]]], "t19": ["아이가 숙제 시간마다 물을 마시러 나와요. 무엇부터 할까요?", [["물병을 치운다", 0, "버릇만 잘라 냈어요. 이번엔 화장실에 갈지도 몰라요."], ["“나와서 물 마시면 뭐가 좋아져?”라고 물어본다", 1, "숨은 뜻을 찾는 질문이에요. 쉬고 싶은 것일 수도 있어요."], ["나올 때마다 벌점을 준다", 0, "혼나는 것이 싫어 숨기게 될 수 있어요."]]], "t20": ["“헬스장 가야지”와 “눕고 싶어”가 다퉈요. 첫 질문으로 좋은 것은요?", [["어느 쪽이 옳지?", 0, "이긴 쪽과 진 쪽이 생기면 싸움이 이어져요."], ["눕고 싶은 마음은 무엇을 지켜 주려는 걸까?", 1, "한쪽을 끝까지 들어 보는 질문이에요. 몸살 기운일지도 몰라요."], ["왜 난 늘 이 모양일까?", 0, "둘 다 혼내는 질문이에요."]]], "t21": ["미래 자리에서 돌아온 뒤 가장 먼저 할 일은요?", [["더 멋진 미래를 하나 더 상상한다", 0, "상상만 하면 이미 한 것 같은 기분이 들 수 있어요."], ["오늘 할 수 있는 일을 하나 정해 시작한다", 1, "미래는 오늘 한 걸음으로 이어져야 해요."], ["과거로 가서 실수를 다 찾아본다", 0, "괴로움만 커질 수 있어요. 배운 것 하나면 충분해요."]]], "t22": ["가장 또렷한 목표는 어느 것일까요?", [["올해는 건강해지기", 0, "주소가 없어요. 무엇을 하면 되는지 안 보여요."], ["매주 토요일 오전 9시, 동네 공원을 30분 걷고 달력에 표시하기", 1, "언제, 어디서, 얼마나, 어떻게 알지가 다 있어요."], ["게으름 피우지 않기", 0, "피할 것만 있어요. 그 대신 무엇을 할지 적어 보세요."]]], "t23": ["친구와 다퉜어요. 상대 자리에 앉아 본 다음엔 무엇을 할까요?", [["“네 마음 다 알아. 질투한 거지?”라고 말한다", 0, "상상을 사실처럼 말했어요. 틀리면 더 크게 다퉈요."], ["“혹시 내가 먼저 가서 서운했어?”라고 물어본다", 1, "상상을 질문으로 바꿨어요. 틀려도 괜찮아요."], ["내가 다 잘못했다고 한다", 0, "내 자리의 마음도 소중해요. 세 자리 모두 필요해요."]]], "t24": ["기타 연습을 자꾸 빼먹어요. 어디부터 볼까요?", [["나는 음악적인 사람이 아니라고 결론 내린다", 0, "5층부터 올라갔어요. 아래층이 비어 있을 수 있어요."], ["기타가 케이스 안에 있는지, 거실에 나와 있는지 본다", 1, "1층, 환경부터 봤어요. 가장 쉽게 바꿀 수 있는 곳이에요."], ["유명한 기타리스트의 하루를 통째로 따라 한다", 0, "한 번에 하나만 따라 해야 무엇이 맞는지 알 수 있어요."]]]});
+$$('[data-quiz]').forEach(el=>{const [q,o]=QZ[el.dataset.quiz];
+ el.innerHTML=`<h3>1분 연습</h3><p>${q}</p><div class="opts">${o.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join('')}</div><p class="msg" aria-live="polite">하나를 골라 보세요.</p>`;
+ const bs=[...el.querySelectorAll('button')];
+ bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.className='');b.className=o[i][1]?'ok':'no';el.querySelector('.msg').innerHTML=`<b>${o[i][1]?'좋아요.':'다시 골라 볼까요?'}</b> ${o[i][2]}`})});
+/* 5 감각 낱말 나누기 */
+const CH=['눈','귀','몸'],ST=[['이제야 큰 그림이 보여요.',0,'보여 주는 자료로 이어 가기 좋아요.'],['그 말이 자꾸 귀에 맴돌아요.',1,'어떤 말이 남았는지 물어보세요.'],['마음이 무거워요.',2,'무엇이 무겁게 하는지 물어보세요.'],['앞이 깜깜해요.',0,'다음에 할 일 하나만 보여 주면 도움이 돼요.'],['솔깃한 제안이네요.',1,'어느 부분이 솔깃했는지 물어보세요.'],['일이 손에 잡히질 않아요.',2,'아주 작은 일부터 함께 시작해 보세요.']];
+let si=0;const sort=()=>{const [t,a,m]=ST[si];$('#sQ').textContent=`“${t}”`;$('#sM').textContent=`${ST.length}문장 중 ${si+1}번째예요.`;
+ $('#sO').innerHTML=CH.map(c=>`<button style="text-align:center">${c}</button>`).join('');
+ [...$('#sO').children].forEach((b,i)=>b.onclick=()=>{[...$('#sO').children].forEach(x=>x.className='');b.className=i===a?'ok':'no';$('#sM').innerHTML=i===a?`<b>좋아요.</b> ${m}`:'<b>다시 볼까요?</b> 문장 속 낱말이 눈, 귀, 몸 중 어디에 쓰는 말인지 보세요.'})};
+$('#sN').onclick=()=>{si=(si+1)%ST.length;sort()};sort();
+const TAP={"t7": [["항상, 절대", "<b>빠진 것:<\/b> 예외. <b>물어볼 말:<\/b> “안 그랬던 적이 한 번이라도 있었어?”"], ["다들, 사람들이", "<b>빠진 것:<\/b> 누구인지. <b>물어볼 말:<\/b> “누가 그렇게 말했어?”"], ["못 해, 해야 해", "<b>빠진 것:<\/b> 무엇이 막는지. <b>물어볼 말:<\/b> “무엇이 있으면 할 수 있을까?”"], ["더 나아, 별로야", "<b>빠진 것:<\/b> 비교할 대상. <b>물어볼 말:<\/b> “무엇과 비교해서?”"], ["나를 싫어해", "<b>빠진 것:<\/b> 어떻게 알았는지. <b>물어볼 말:<\/b> “어떤 모습을 보고 그렇게 느꼈어?”"], ["너 때문에 화나", "<b>빠진 것:<\/b> 사이에 있던 일. <b>물어볼 말:<\/b> “내가 한 어떤 행동이 걸렸어?”"]], "t10": [["의도", "“그만큼 잘하고 싶은 마음이 크구나.” <small>믿음 뒤의 좋은 뜻을 봐요.<\/small>"], ["다시 이름 붙이기", "“못하는 게 아니라 아직 익숙하지 않은 거야.” <small>낱말을 바꿔요.<\/small>"], ["결과", "“그렇게 믿으면 연습을 피하게 되지 않을까?” <small>믿음이 데려가는 곳을 봐요.<\/small>"], ["작게 쪼개기", "“처음 1분이 떨린 거야, 끝까지 떨린 거야?” <small>부분으로 나눠요.<\/small>"], ["크게 묶기", "“떨림은 새로운 일을 하는 사람 모두에게 와.” <small>더 큰 무리로 봐요.<\/small>"], ["비유", "“자전거도 처음엔 흔들리잖아.” <small>비슷한 것에 빗대요.<\/small>"], ["틀 크기 바꾸기", "“스무 번 발표한 뒤에 돌아보면, 그건 한 번일 뿐이야.” <small>시간이나 범위를 넓혀요.<\/small>"], ["다른 결과", "“떨었는지보다, 듣는 사람이 이해했는지가 궁금해.” <small>다른 결과를 봐요.<\/small>"], ["다른 눈", "“떨림을 준비 신호로 여기는 사람도 있어.” <small>다른 사람의 눈으로 봐요.<\/small>"], ["근거 확인", "“못했다는 걸 어떻게 알았어?” <small>믿음이 생긴 과정을 물어요.<\/small>"], ["반대 예", "“친구들 앞에서 여행 이야기는 잘하던데?” <small>안 맞는 경우를 찾아요.<\/small>"], ["더 중요한 것", "“완벽한 것과 네 생각을 나누는 것, 뭐가 더 중요해?” <small>더 큰 기준을 꺼내요.<\/small>"], ["스스로에게 대 보기", "“한 번으로 정할 수 있다면, 잘한 한 번으로도 정할 수 있겠네.” <small>믿음의 규칙을 그 믿음에 써요.<\/small>"], ["한 층 위에서 보기", "“‘한 번이면 다 안다’는 생각이 너를 힘들게 하는 건 아닐까?” <small>믿음에 대한 믿음을 봐요.<\/small>"]], "t22": [["처음", "<b>“영어 못하는 게 싫어.”<\/b> 피하고 싶은 것만 있고 갈 곳이 없어요."], ["하고 싶은 것으로", "<b>“영어로 주문하고 싶어.”<\/b> ‘싫어’를 ‘하고 싶어’로 바꿨어요."], ["내 힘으로", "<b>“내가 영어로 음식을 주문한다.”<\/b> 선생님이나 운에 달린 일이 아니라 내가 할 일이에요."], ["언제 어디서", "<b>“6월 가족 여행 때, 식당에서 내가 영어로 주문한다.”<\/b> 때와 곳이 생겼어요."], ["무엇을 보면 알까", "<b>“…내가 시킨 음식이 그대로 나온다.”<\/b> 됐는지 눈으로 알 수 있어요."], ["괜찮은지 살피기", "<b>“하루 15분, 저녁 설거지 뒤에.”<\/b> 가족과 잠을 해치지 않는지 봤어요."]], "t24": [["6 더 큰 뜻", "<b>누구를 위해?<\/b> “아이와 오래 뛰놀고 싶어.”"], ["5 나는 누구", "<b>나는 어떤 사람?<\/b> “나는 몸을 돌보는 사람이야.”"], ["4 믿음", "<b>무엇을 믿지?<\/b> “10분은 소용없어”라고 믿고 있었네. 정말 그럴까?"], ["3 능력", "<b>할 줄 아나?<\/b> 집에서 하는 스트레칭 순서를 몰라요. 영상을 보고 배워요."], ["2 행동", "<b>무엇을 하지?<\/b> 일어나자마자 휴대폰부터 봐요. 물 한 잔으로 바꿔요."], ["1 환경", "<b>언제, 어디서?<\/b> 운동복이 옷장 깊숙이 있어요. 침대 옆에 꺼내 둬요."]]};
+/* 눌러 보는 설명 (7, 10, 22, 24번) */
+$$('[data-tap]').forEach(el=>{const L=TAP[el.dataset.tap],py=el.classList.contains('pyr');
+ el.innerHTML=`<div class="taps">${L.map((a,i)=>`<button${py?` style="width:${46+i*10}%"`:''}>${a[0]}</button>`).join('')}</div><p class="tp" aria-live="polite"></p>`;
+ const bs=[...el.querySelectorAll('button')],go=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));el.querySelector('.tp').innerHTML=L[i][1]};
+ bs.forEach((b,i)=>b.onclick=()=>go(i));go(py?L.length-1:0)});
+$('#gQ').textContent='“영어 못하는 게 싫어.”에서 출발해요.';
+/* 9 액자 */
+const RF=[['0 0 480 240','비 오는 날의 풍경 전체예요. 액자를 옮겨 보세요.'],['0 100 280 140','<b>소풍 액자:</b> 자리가 다 젖었어요. 비가 밉죠.'],['240 125 230 115','<b>새싹 액자:</b> 며칠 만에 물을 마셨어요. 비가 반갑죠.']];
+const rf=i=>{$('#rf').setAttribute('viewBox',RF[i][0]);$('#rfT').innerHTML=RF[i][1];$$('[data-f]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$$('[data-f]').forEach((b,i)=>b.onclick=()=>rf(i));rf(0);
+/* 15 머릿속 리모컨 */
+$('#sub').innerHTML=face({brow:-8,mouth:'M80 154Q100 142 120 154',c:'you'});
+const subT=()=>{const n=$$('[data-v][aria-pressed=true]').length;$('#subT').textContent=['크고 선명한 장면이에요. 하나씩 바꿔 보세요.','하나를 바꿨어요. 느낌이 어떻게 달라졌나요?','두 개를 바꿨어요. 어느 쪽이 더 잘 듣나요?','다 바꿨어요. 있었던 일은 그대로지만 화면은 달라졌어요.'][n]};
+$$('[data-v]').forEach(b=>{b.setAttribute('aria-pressed',false);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('#sub').classList.toggle(b.dataset.v,on);subT()}});subT();
+/* 18 스위시 */
+let sw=0,swn=0;$('#swB').onclick=()=>{const c=$('#sw').classList;sw=(sw+1)%3;c.toggle('on',sw===1);c.toggle('off',sw===2);if(sw===1)swn++;
+ $('#swB').textContent=['스위시!','화면 비우기','다시 처음 장면으로'][sw];$('#swT').textContent=sw===1?`휙! 원하는 모습이 커졌어요. ${swn}번 했어요.`:sw===2?'눈을 뜨고 주위를 한 번 둘러봐요. 거꾸로 돌아가지 않게 비우는 거예요.':swn>4?'다섯 번을 넘겼어요. 이제 “~하면 ~한다” 계획을 한 줄 적어 보세요.':'큰 그림은 버릇이 시작되는 장면, 구석의 작은 그림은 원하는 모습이에요.'};
+/* 21 타임라인 */
+const TL=['<b>과거:</b> “그때의 나는 무엇을 몰랐지? 지금 가져갈 것 하나만 고르면?” 아픈 일이라면 멀리서 보기만 해요.','<b>지금:</b> “내 발밑에는 무엇이 있지?” 시간, 돈, 도와줄 사람을 살펴봐요.','<b>미래:</b> “다 이룬 날 아침, 무엇이 보여? 뒤돌아보니 무엇이 가장 도움이 됐어?”'];
+const tl=i=>{$('#tw').style.transform=`translateX(${i*155}px)`;$('#tlT').innerHTML=TL[i];$$('[data-t]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$$('[data-t]').forEach((b,i)=>b.onclick=()=>tl(i));tl(1);
+/* 23 세 자리 */
+const PT=['<b>나의 자리:</b> “나는 약속에 늦은 게 서운했어. 삼십 분이나 혼자 서 있었거든.”','<b>상대의 자리:</b> “나는 버스가 안 와서 계속 뛰었어. 화낼까 봐 연락도 못 했어.”','<b>제삼자의 자리:</b> “둘 다 만나고 싶어서 애썼네. 다음엔 늦을 때 한 줄만 보내면 되겠다.”'];
+const pos=i=>{const o=k=>`<g opacity="${i===k?1:.35}">`;$('#pos').innerHTML=o(2)+`<g style="--me:#3f8f5a;--me2:#2c6b41">${person('me',{x:236,y:178,s:.72,mouth:'smile'})}</g></g>`+o(1)+person('you',{x:104,y:236,lean:6,mouth:'flat'})+'</g>'+o(0)+person('me',{x:376,y:236,f:-1,lean:6,mouth:'flat'})+'</g>'+table(480,220);$('#posT').innerHTML=PT[i];$$('[data-p]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$$('[data-p]').forEach((b,i)=>b.onclick=()=>pos(i));pos(0);
+/* 묶음 보여 주기: 주소의 #이름으로 고른다 */
+const show=()=>{const id=location.hash.slice(1),el=id&&document.getElementById(id),v=(el&&el.closest('[data-view]')||$('.view')).dataset.view;
+ $$('[data-view]').forEach(x=>x.hidden=x.dataset.view!==v);$$('[data-sub]').forEach(x=>x.hidden=x.dataset.sub!==v);
+ $$('nav a').forEach(a=>{const on=a.dataset.g===v||a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ if(id&&id!=='start'&&!/^g\d$/.test(id)&&el)el.scrollIntoView();else if(id)scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
