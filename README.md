@@ -14,6 +14,7 @@
 | `index.html`, `style.css`, `app.js` | 화면 |
 | `book.json` | 책 본문과 사실 확인 |
 | `videos.json` | 영상별 요약 |
+| `points.json` | 일반 영상 1,532편의 핵심 내용 3~5가지 |
 | `books.json` | 책 정리: 『불변의 법칙』(서문과 23가지 법칙), 『퓨처 셀프』(위협 7, 진실 7, 단계 7), 『누가 내 치즈를 옮겼을까?』(모임, 이야기 9꼭지, 토론), 『시크릿』(들어가는 말, 열 장, 독자들의 의견과 경험) |
 | `people.json`, `channels.json`, `stat.json` | 인물, 채널, 통계 |
 | `refs.json` | 연구와 통계 자료 출처 |
