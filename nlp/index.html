@@ -1371,6 +1371,9 @@ const show=()=>{const id=location.hash.slice(1),el=id&&document.getElementById(i
  $$('nav a').forEach(a=>{const on=a.dataset.g===v||a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
  if(id&&id!=='start'&&!/^g\d$/.test(id)&&el)el.scrollIntoView();else if(id)scrollTo(0,0)};
 addEventListener('hashchange',show);show();
+/* 서재 화면 위에 펼쳐진 경우: 돌아가기와 밝기를 서재와 맞춘다 */
+if(parent!==self&&$('a.up')){$('a.up').onclick=e=>{e.preventDefault();parent.postMessage('jaram-up','*')};
+ addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.jaramTheme==='string'&&/^(dark|light)$/.test(e.data.jaramTheme))document.documentElement.dataset.theme=e.data.jaramTheme})}
 }
 </script>
 </body>

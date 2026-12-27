@@ -389,10 +389,21 @@ function vChannels() {
 
 /* 길 찾기 */
 const pos = {}; let cur = null, linked = false, ret = null, first = true;
-/* 빗금으로 끝나면 따로 만든 페이지, 아니면 이 화면 안의 주소 */
-const to = r => r.endsWith('/') ? r : '#' + r;
+/* 빗금으로 끝나면 따로 만든 페이지. 깃허브 밖에서는 그 페이지를 화면 위에 펼친다 */
+const GH = /\.github\.io$/.test(location.hostname), to = r => !r.endsWith('/') ? '#' + r : GH ? r : '#' + r.slice(0, -1);
+let nlpF = null, subFrom = 'home';
+function openSub() {
+  if (nlpF) return; closePop(); closeSide(); const d = document.getElementById('d-nlp');
+  nlpF = document.createElement('iframe'); nlpF.className = 'subpage'; nlpF.title = L('NLP 기법 그림 안내서', 'NLP techniques, illustrated guide in Korean');
+  nlpF.src = d ? URL.createObjectURL(new Blob([JSON.parse(d.textContent).replace('/*글꼴*/', $('#fonts').textContent)], { type: 'text/html;charset=utf-8' })) : 'nlp/index.html';
+  nlpF.onload = () => { nlpF?.contentWindow.postMessage({ jaramTheme: document.documentElement.dataset.theme || '' }, '*'); nlpF?.focus(); };
+  document.body.append(nlpF); $('.app').inert = true; document.documentElement.style.overflow = 'hidden'; document.title = L('NLP 기법 · 자람 서재', 'NLP techniques · Jaram Library');
+}
+function closeSub() { if (!nlpF) return; if (nlpF.src.startsWith('blob:')) URL.revokeObjectURL(nlpF.src); nlpF.remove(); nlpF = null; $('.app').inert = false; document.documentElement.style.overflow = ''; }
+addEventListener('message', e => { if (nlpF && e.source === nlpF.contentWindow && e.data === 'jaram-up') location.hash = subFrom; });
 const NAV = [['home', 'home', '홈', 'Home'], ['contents', 'list', '목차', 'Contents', 41], ['books', 'book', '책', 'Books', 4], ['nlp/', 'talk', 'NLP 기법', 'NLP (Korean)', 24], ['channels', 'chan', '채널', 'Channels', 6], ['videos', 'play', '영상 사전', 'Videos', '2,684'], ['people', 'people', '인물', 'People'], ['checks', 'check', '사실 확인', 'Fact checks'], ['plan', 'plan', '실천 계획', '30-day plan'], ['notes', 'note', '주석과 출처', 'Sources']];
 function route() {
+  if (location.hash === '#nlp') { if (GH) location.replace('nlp/'); else openSub(); return; } closeSub(); subFrom = location.hash.slice(1) || 'home';
   const h = location.hash.slice(1) || 'home', m = h.match(/^ch(\d+)(?:-(\d+))?$/), bm = h.match(/^book-([a-z]+)(?:-(\d+|fact|ask|voice))?$/), link = linked; linked = false; closePop(); closeSide();
   let nav = h, html = null, after = null, jump = null;
   if (m && C[m[1]]) { const n = +m[1]; nav = 'contents'; jump = m[2] ? 's' + m[2] : null; if (cur?.n !== n) { html = vChapter(n); after = () => { mem.seen = [n, ...mem.seen.filter(x => x !== n)].slice(0, 8); save(); }; } cur = { n, h }; document.title = `${cht(n)} · ${L('자람 서재', 'Jaram Library')}`; }
